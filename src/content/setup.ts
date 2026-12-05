@@ -23,6 +23,7 @@ export interface RoundInfo {
 export const ROUND_INFO: Record<RoundKey, RoundInfo> = {
   trivia: { packType: 'trivia', defaultCount: 12, minCount: 3, maxCount: 30, secondsPerItem: 30 },
   closest: { packType: 'closest', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 35 },
+  geo: { packType: 'geo', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 45 },
   pass: { packType: 'pass', defaultCount: 2, minCount: 1, maxCount: 4, perPlayer: true, secondsPerItem: 40 },
   proverbs: { packType: 'letters', variant: 'proverbs', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 50 },
   themes: { packType: 'letters', variant: 'themes', defaultCount: 10, minCount: 3, maxCount: 20, secondsPerItem: 30 },
@@ -31,7 +32,7 @@ export const ROUND_INFO: Record<RoundKey, RoundInfo> = {
 }
 
 /** Every round in its default order. */
-export const ROUND_KEYS: RoundKey[] = ['trivia', 'closest', 'pass', 'proverbs', 'themes', 'musicRace', 'musicBuzzer']
+export const ROUND_KEYS: RoundKey[] = ['trivia', 'closest', 'geo', 'pass', 'proverbs', 'themes', 'musicRace', 'musicBuzzer']
 
 /** Intro + standings per round. */
 export const ROUND_OVERHEAD_SECONDS = 60

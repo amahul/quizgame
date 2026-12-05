@@ -3,12 +3,13 @@
 import type { RoundSetup } from '../rounds'
 import { normalizeAnswer } from '../game/matcher'
 import type { ClosestQuestion } from '../rounds/closest/logic'
+import type { GeoQuestion } from '../rounds/geo/logic'
 import type { LettersItem } from '../rounds/letters/logic'
 import { MAX_OPTIONS, type MusicChoiceQuestion, type MusicField } from '../rounds/music-race/logic'
 import type { MusicTrack } from '../rounds/music/track'
 import type { PassQuestion } from '../rounds/pass/logic'
 import type { TriviaQuestion } from '../rounds/trivia/logic'
-import type { ClosestItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, TriviaItem } from './schema'
+import type { ClosestItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, TriviaItem } from './schema'
 import { ROUND_INFO, type GameSetup, type RoundConfig } from './setup'
 
 /** What the used-question history stores per item. */
@@ -16,8 +17,8 @@ export const usageKey = (packId: string, itemId: string) => `${packId}/${itemId}
 
 export interface PlanContext {
   packs: readonly Pack[]
-  /** usageKeys of questions played in earlier games. */
-  used: ReadonlySet<string>
+  /** usageKeys of questions played in earlier games → when each was last played (ms). */
+  used: ReadonlyMap<string, number>
   playerCount: number
   random: () => number
   /** "Lokal musik": replaces the music packs when set. */
@@ -74,43 +75,59 @@ interface Picked {
 }
 
 /**
- * Picks `count` items, unused ones first (in random order), then previously used
- * ones. With several packs it alternates between them so themes get mixed.
+ * Picks `count` items. Unused ones come first, in random order, alternating
+ * between packs so themes get mixed. Then previously played ones, those that
+ * have rested longest first (items from the same game in random order), so
+ * nothing comes back until everything else has had its turn.
  */
 export function pickItems(packs: readonly Pack[], count: number, filter: (item: PackItem, pack: Pack) => boolean, ctx: PlanContext): Picked[] {
   const queues = shuffle(packs, ctx.random)
     .map((pack) => {
       const items = pack.items.filter((item) => filter(item, pack))
       const fresh = items.filter((item) => !ctx.used.has(usageKey(pack.id, item.id)))
-      const stale = items.filter((item) => ctx.used.has(usageKey(pack.id, item.id)))
-      return {
-        fresh: shuffle(fresh, ctx.random).map((item) => ({ pack, item })),
-        stale: shuffle(stale, ctx.random).map((item) => ({ pack, item })),
-      }
+      return { pack, fresh: shuffle(fresh, ctx.random).map((item) => ({ pack, item })) }
     })
-    .filter((q) => q.fresh.length + q.stale.length > 0)
+    .filter((q) => q.fresh.length > 0)
 
   const picked: Picked[] = []
-  // Fresh items from all packs first, then the stale ones, each round-robin.
-  for (const kind of ['fresh', 'stale'] as const) {
-    let progress = true
-    while (picked.length < count && progress) {
-      progress = false
-      for (const queue of queues) {
-        const next = queue[kind].shift()
-        if (!next) continue
-        picked.push(next)
-        progress = true
-        if (picked.length === count) break
-      }
+  let progress = true
+  while (picked.length < count && progress) {
+    progress = false
+    for (const queue of queues) {
+      const next = queue.fresh.shift()
+      if (!next) continue
+      picked.push(next)
+      progress = true
+      if (picked.length === count) break
     }
   }
-  return picked
+  if (picked.length === count) return picked
+
+  const lastPlayed = (p: Picked) => ctx.used.get(usageKey(p.pack.id, p.item.id)) ?? 0
+  const stale = shuffle(
+    packs.flatMap((pack) =>
+      pack.items.filter((item) => filter(item, pack) && ctx.used.has(usageKey(pack.id, item.id))).map((item) => ({ pack, item })),
+    ),
+    ctx.random,
+  ).sort((a, b) => lastPlayed(a) - lastPlayed(b))
+  return [...picked, ...stale.slice(0, count - picked.length)]
 }
 
 const toTrivia = ({ question, options, correct, fact }: TriviaItem): TriviaQuestion => ({ question, options, correct, fact })
 const toClosest = ({ question, answer, unit, year, fact }: ClosestItem): ClosestQuestion => ({ question, answer, unit, year, fact })
-const toPass =({ category, question, answers, fact }: PassItem): PassQuestion => ({ category, question, answers, fact })
+/** Commons thumbnails come in fixed widths; this one is sharp on a 1080p screen. */
+const COMMONS_WIDTH = 1920
+export const commonsUrl = (file: string) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}?width=${COMMONS_WIDTH}`
+const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion => ({
+  image: { src: item.commonsFile ? commonsUrl(item.commonsFile) : item.imageUrl!, author: item.author, license: item.license },
+  answer: { lat: item.lat, lng: item.lng },
+  place: item.place,
+  map: pack.map,
+  hint: item.hint,
+  fact: item.fact,
+})
+const toPass = ({ category, question, answers, fact }: PassItem): PassQuestion => ({ category, question, answers, fact })
 const toLetters = (pack: Pack & { roundType: 'letters' }, item: LettersPackItem): LettersItem => ({
   prompt: item.prompt,
   answer: item.answer,
@@ -228,6 +245,13 @@ export function buildGamePlan(setup: GameSetup, ctx: PlanContext): GamePlan {
         break
       case 'closest':
         rounds.push({ type: 'closest', titleKey, questions: items.map(({ item }) => toClosest(item as ClosestItem)) })
+        break
+      case 'geo':
+        rounds.push({
+          type: 'geo',
+          titleKey,
+          questions: items.map(({ pack, item }) => toGeo(pack as Pack & { roundType: 'geo' }, item as GeoItem)),
+        })
         break
       case 'pass':
         rounds.push({

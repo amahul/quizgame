@@ -21,6 +21,8 @@ export type HostMessage =
   | { type: 'kicked' }
   /** The same playerId connected from another tab or device; this connection is closed. */
   | { type: 'replaced' }
+  /** The host ended the game and closed the room. */
+  | { type: 'closed' }
   /** What this phone should show now, plus its current score. Sent whenever either changes. */
   | { type: 'view'; view: PhoneView; score: number }
   | { type: 'pong' }

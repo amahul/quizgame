@@ -29,7 +29,7 @@ npm run validate-content   # schema + duplicate check of every pack; lists items
 |---|---|
 | `src/net` | Networking. `transport.ts` defines the `HostTransport` and `ClientTransport` interfaces, `protocol.ts` defines the messages, and `peerjs.ts` is the only file that imports PeerJS. |
 | `src/game` | Pure game logic: the lobby (`lobby.ts`), the game flow (`game.ts`), the `RoundDefinition` interface (`round.ts`), the free-text matcher (`matcher.ts`), scoring and room codes. No React, DOM, PeerJS or timers. |
-| `src/rounds/<round-type>` | One folder per round type (`trivia` is "Allmänbildning", `closest` is "Närmast vinner", `pass` is "Skicka vidare", `letters` is "Bokstavsjakt"). Each holds `logic.ts` (pure, implements `RoundDefinition`, tested in `logic.test.ts`), `*Host.tsx` for the big screen and `*Phone.tsx` for the phone. `src/rounds/index.ts` registers the round types. |
+| `src/rounds/<round-type>` | One folder per round type (`trivia` is "Allmänbildning", `closest` is "Närmast vinner", `geo` is "Var ligger det?", `pass` is "Skicka vidare", `letters` is "Bokstavsjakt"). Each holds `logic.ts` (pure, implements `RoundDefinition`, tested in `logic.test.ts`), `*Host.tsx` for the big screen and `*Phone.tsx` for the phone. `src/rounds/index.ts` registers the round types. |
 | `src/content` | Content packs (`packs/**/*.json`) and the code around them: `schema.ts` (Zod), `validate.ts`, `catalog.ts` (glob import), `setup.ts` (builder presets and estimates), `plan.ts` (picks the questions for a game) and `usage.ts` (used-question history). See "Content packs" below. |
 | `src/host` | The big-screen UI. |
 | `src/player` | The phone UI. |
@@ -47,7 +47,8 @@ Session wiring lives in Zustand stores: `src/host/hostStore.ts` and `src/player/
 - Randomness inside round logic must be seeded so it stays pure. The letters round shuffles its flip order with a PRNG seeded from the question's start time.
 - Round logic implements `RoundDefinition` (`src/game/round.ts`). It returns `scoreDeltas` rather than touching scores, and `game.ts` applies them. Totals may go negative.
 - **"Närmast vinner"** (`closest`): everyone types one number. Exact scores 500, the closest distance 200 and the second closest 100; ties share a place (`placings` in `logic.ts`). It reveals like trivia: after a drumroll once everyone has guessed, or on "Visa svar".
-- **Timers:** trivia (20 s) and closest (30 s) have a `deadline` per question; when it passes, the reveal starts and late answers are ignored. In pass the answerer gets 30 s (`answerDeadline`) and running out counts as wrong. Views carry `msLeft` (not a timestamp, since phone clocks differ) and phones count down from when the view arrived (`useCountdown` in `src/ui/Countdown.tsx`).
+- **"Var ligger det?"** (`geo`): the host shows a photo, phones show a map (`GeoMap.tsx`): one finger places and drags the pin, two fingers pinch-zoom and pan (a touch that becomes a pinch puts the pin back), the mouse wheel and ± buttons zoom too. The host's reveal map is a viewer: wheel zooms, drag pans, double-click shows the whole map. Window math (`windowAround`, `zoomWindow`) is pure and tested in `geo.ts`. Scored like closest by reusing its `placings`: every pin within `MAPS[map].bullseyeKm` (Sverige 10 km, Europa 50 km) counts as exact (500), then closest 200 and runner-up 100 by great-circle distance. Maps live in `src/rounds/geo/geo.ts` (Mercator projection, bounds) and `mapData.ts`, which `npx tsx scripts/build-maps.ts` generates from Natural Earth via world-atlas (never edit it by hand). Photos are hotlinked from Wikimedia Commons through `Special:FilePath` (`commonsUrl` in `plan.ts`); `scripts/geo-images.ts` drafts items from Wikipedia/Wikidata with free licenses only. Phones never get the photo or place before the reveal.
+- **Timers:** trivia (20 s), closest (30 s) and geo (40 s) have a `deadline` per question; when it passes, the reveal starts and late answers are ignored. In pass the answerer gets 30 s (`answerDeadline`) and running out counts as wrong. Views carry `msLeft` (not a timestamp, since phone clocks differ) and phones count down from when the view arrived (`useCountdown` in `src/ui/Countdown.tsx`).
 - Time-based behavior, such as the trivia auto-reveal, goes in `onTick`. The host store calls `game.tick` every 250 ms with `Date.now()`.
 - **Phones are dumb views.** After every state change the host computes `phoneView(room, playerId)` for each phone and sends it as `{ type: 'view', view, score }`, skipping unchanged views. A reconnecting phone gets its current screen back the same way. `playerView` must never include answers before they're revealed.
 - Intents carry a `questionIndex`, so late or stale taps are ignored.
@@ -57,15 +58,16 @@ Session wiring lives in Zustand stores: `src/host/hostStore.ts` and `src/player/
 ## Content packs
 
 - **One JSON file per pack** anywhere under `src/content/packs/`. `catalog.ts` bundles them all with `import.meta.glob`.
-- **Pack fields:** `id`, `name`, `roundType` (`trivia` | `closest` | `pass` | `letters` | `music`), `language`, `region` (`sverige` | `internationellt` | `blandat`), `difficulty` (`easy` | `medium` | `hard`) and `items`.
+- **Pack fields:** `id`, `name`, `roundType` (`trivia` | `closest` | `geo` | `pass` | `letters` | `music`), `language`, `region` (`sverige` | `internationellt` | `blandat`), `difficulty` (`easy` | `medium` | `hard`) and `items`.
   - Letters packs also have `variant` (`proverbs` | `themes`) and `theme`.
+  - Geo packs have `map` (`sverige` | `europa`). Items have `place`, `lat`, `lng` and either `commonsFile` (with `author` and `license`, shown under the photo) or `imageUrl`. `validate-content` checks the point lies on the pack's map.
   - Closest items have a numeric `answer`, an optional `unit` ("km", "%") and `year: true` for years (printed without a thousands separator).
   - Items can override `region` and `difficulty`. A `blandat` pack should set `region` on each item, so the "Sverige" filter can find them.
 - **Every item has a stable `id`.** The used-question history (`localStorage` `quizgame.usedItems`) stores `packId/itemId`, so never rename ids.
 - **Uncertain facts** get `"verify": true`. `npm run validate-content` lists them for a human to check.
 - **Validation:** run `npm run validate-content` after editing content. It applies the Zod schema and flags duplicate pack ids, item ids, questions (per round type, normalized) and Deezer IDs. `validate.test.ts` also fails `npm test` on any error.
 - **Music packs** store a verified `deezerId` plus a `search` fallback. Resolve IDs against the API rather than guessing them. Search results are full of covers and live versions, and artist names must match exactly.
-- **Picking questions:** `buildGamePlan` takes unused items first (random order), then reuses old ones. It alternates between packs so themes mix, never repeats an item within a game, and skips rounds with nothing available. The host store marks the picked items as used when a game starts.
+- **Picking questions:** `buildGamePlan` takes unused items first (random order, alternating between packs so themes mix), then reuses old ones, those that have rested longest first. The history (`quizgame.usedItems`) maps `packId/itemId` to when it was last played; the old plain-list format still loads, as played long ago. It never repeats an item within a game, and skips rounds with nothing available. The host store marks the picked items as used when a game starts.
 
 ## Game builder
 
@@ -103,7 +105,9 @@ Music plays only on the host. Phones never receive audio or track metadata befor
 
 ## Host controls
 
-The host's control bar (`src/host/HostControls.tsx`, top center, faint until hovered) has fullscreen (F), pause (P), skip question (needs a second click to confirm), adjust score (±10/±100), volume and mute (M), and help.
+The host's control bar (`src/host/HostControls.tsx`, top center, faint until hovered) has fullscreen (F), pause (P), skip question (needs a second click to confirm), adjust score (±10/±100), volume and mute (M), help, and quit (✕).
+
+- **Quit:** after a confirm dialog, `close()` in the host store broadcasts `{ type: 'closed' }` (phones show "Värden har avslutat spelet" and forget the room instead of reconnecting), closes the transport shortly after, clears the saved room, returns to the builder state and navigates to `#/`.
 
 - **Pause:** sets `game.pausedAt`. While paused, `tick` and phone intents are ignored, phones show `{ kind: 'paused' }` and music stops. On resume, `game.ts` calls the round's `shiftTime(state, pausedMs)`, so reveal timers, tile flips, clip time and buzzer countdowns lose nothing. Every round must implement `shiftTime` correctly.
 - **Skip:** calls the round's `skip()`. It moves to the next question without awarding anything more; points already given stay, and the host can fix them with adjust score.

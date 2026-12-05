@@ -10,6 +10,7 @@ Ett partyquiz i tv-programstil. En dator visar spelet på en stor skärm (tv ell
 |---|---|
 | Allmänbildning | Flervalsfrågor. Rätt svar ger 100 poäng. |
 | Närmast vinner | Gissa en siffra. Exakt rätt ger 500 poäng, närmast 200 och näst närmast 100. |
+| Var ligger det? | En bild visas – sätt ut en nål på kartan där du tror att den är tagen. Mitt i prick ger 500 poäng, närmast 200 och näst närmast 100. |
 | Skicka vidare | Ta frågan själv eller skicka den till någon annan. Svaret skrivs fritt. |
 | Gissa ordspråket | Bokstäverna vänds en i taget – ju tidigare du gissar rätt, desto fler poäng. |
 | Gissa ordet – teman | Som ordspråken, men med ett tema och en ledtråd. |
@@ -65,6 +66,7 @@ Ett paket med flervalsfrågor (`src/content/packs/trivia/mitt-paket.json`):
 Andra rundor har egna fält:
 
 - **Närmast vinner** (`"roundType": "closest"`): `"question"`, `"answer"` (ett tal), valfritt `"unit"` som `"km"` och `"year": true` för årtal.
+- **Var ligger det?** (`"roundType": "geo"`): paketet har `"map"` (`"sverige"` eller `"europa"`). Varje plats har `"place"` (namnet som visas i facit), `"lat"` och `"lng"`, och en bild: antingen `"commonsFile"` (ett filnamn på Wikimedia Commons, med `"author"` och `"license"`) eller `"imageUrl"`. `npx tsx scripts/geo-images.ts sv "Kalmar slott" …` tar fram utkast från Wikipedia/Wikidata – titta alltid på bilderna så att ingen skylt avslöjar platsen.
 - **Skicka vidare** (`"roundType": "pass"`): `"category"`, `"question"` och `"answers"` – en lista med godkända svar där det första visas.
 
 Kontrollera alltid paketen efteråt:

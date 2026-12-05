@@ -56,6 +56,11 @@ export const sv = {
     musicOn: 'Slå på bakgrundsmusiken (B)',
     musicOff: 'Stäng av bakgrundsmusiken (B)',
     help: 'Så spelar du',
+    quit: 'Avsluta spelet',
+    quitTitle: 'Avsluta spelet?',
+    quitBody: 'Spelet avslutas och alla spelare kopplas bort. Poängen sparas inte.',
+    quitConfirm: 'Avsluta',
+    quitCancel: 'Fortsätt spela',
   },
   help: {
     title: 'Så spelar du',
@@ -91,7 +96,8 @@ export const sv = {
       'Musik spelas som 30-sekundersklipp från Deezer, eller från dina egna filer – de lämnar aldrig din dator.',
     ],
     creditsTitle: 'Byggt med',
-    credits: 'React, Vite, Tailwind CSS, Framer Motion, Zustand, PeerJS, Zod och Deezers öppna API. Alla ljudeffekter är syntetiserade i webbläsaren.',
+    credits:
+      'React, Vite, Tailwind CSS, Framer Motion, Zustand, PeerJS, Zod och Deezers öppna API. Alla ljudeffekter är syntetiserade i webbläsaren. Kartorna bygger på Natural Earth och bilderna i ”Var ligger det?” kommer från Wikimedia Commons – fotografen och licensen visas under varje bild.',
     back: 'Tillbaka',
   },
   builder: {
@@ -141,6 +147,11 @@ export const sv = {
       title: 'Närmast vinner',
       rules:
         'Skriv in din gissning på mobilen – du har 30 sekunder. Exakt rätt ger 500 poäng, närmast ger 200 och näst närmast 100. Alla andra får noll – så våga gissa!',
+    },
+    geo: {
+      title: 'Var ligger det?',
+      rules:
+        'En bild visas på skärmen – var är den tagen? Sätt ut din nål på kartan i mobilen inom 40 sekunder. Mitt i prick ger 500 poäng, närmast ger 200 och näst närmast 100.',
     },
     pass: {
       title: 'Skicka vidare',
@@ -244,6 +255,20 @@ export const sv = {
     places: { exact: '🎯 Exakt!', closest: '🥇 Närmast', runnerUp: '🥈 Näst närmast' },
     off: (diff: string) => `${diff} ifrån`,
   },
+  geo: {
+    where: 'Var är bilden tagen?',
+    photoAlt: 'Bilden att placera på kartan',
+    imageFailed: 'Bilden kunde inte laddas. Hoppa över frågan med värdkontrollerna.',
+    credit: (author: string, license: string) => `Foto: ${author} · ${license}`,
+    mapLabel: 'Karta med allas gissningar',
+    rightPlace: 'Rätt plats',
+    reveal: 'Visa svar',
+    next: 'Nästa bild',
+    toStandings: 'Visa ställningen',
+    answeredCount: (n: number, total: number) => `${n} av ${total} har gissat`,
+    noGuesses: 'Ingen hann gissa',
+    places: { exact: '🎯 Mitt i prick!', closest: '🥇 Närmast', runnerUp: '🥈 Näst närmast' },
+  },
   pass: {
     category: 'Kategori',
     choosing: (name: string) => `${name}: ta den själv eller skicka vidare?`,
@@ -288,6 +313,21 @@ export const sv = {
       places: { exact: 'Exakt rätt!', closest: 'Närmast!', runnerUp: 'Näst närmast!' },
       noPlace: 'Inte tillräckligt nära',
       noGuess: 'Du gissade inte',
+    },
+    geo: {
+      where: 'Var är bilden tagen?',
+      mapLabel: 'Karta – tryck för att sätta ut din nål',
+      tapHint: 'Tryck där du tror att bilden är tagen. Nyp med två fingrar för att zooma och flytta kartan.',
+      lock: 'Lås gissningen',
+      zoomIn: 'Zooma in',
+      zoomOut: 'Zooma ut',
+      sent: 'Nålen är satt!',
+      waiting: 'Väntar på de andra…',
+      places: { exact: 'Mitt i prick!', closest: 'Närmast!', runnerUp: 'Näst närmast!' },
+      noPlace: 'Inte tillräckligt nära',
+      noGuess: 'Du satte ingen nål',
+      off: (distance: string) => `${distance} ifrån`,
+      rightPlace: 'Rätt plats',
     },
     music: {
       loading: 'Musiken laddas…',
@@ -354,8 +394,11 @@ export const sv = {
     watchScreen: 'Titta på skärmen',
     lateJoin: 'Spelet har redan börjat, men du hoppar in direkt!',
     reconnecting: 'Tappade anslutningen – återansluter…',
-    kicked: 'Värden har tagit bort dig från spelet.',
-    replaced: 'Du har anslutit till spelet från en annan flik eller enhet.',
+    ended: {
+      kicked: 'Värden har tagit bort dig från spelet.',
+      replaced: 'Du har anslutit till spelet från en annan flik eller enhet.',
+      closed: 'Värden har avslutat spelet. Tack för att du var med!',
+    },
     joinAgain: 'Gå med igen',
     errors: {
       'room-not-found': 'Rummet hittades inte. Kontrollera koden och att spelet är igång på storbildsskärmen.',

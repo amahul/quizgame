@@ -1,0 +1,499 @@
+{
+  "id": "musik-internationella-hits",
+  "name": "Musik – internationella hits",
+  "roundType": "music",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "medium",
+  "description": "Internationella hits från rock’n’roll till i dag. Ljudet är Deezers 30-sekundersklipp.",
+  "items": [
+    {
+      "id": "chuck-berry-johnny-b-goode",
+      "artist": "Chuck Berry",
+      "title": "Johnny B. Goode",
+      "year": 1958,
+      "deezerId": 2689636,
+      "search": "Chuck Berry Johnny B. Goode"
+    },
+    {
+      "id": "elvis-presley-can-t-help-falling-in-love",
+      "artist": "Elvis Presley",
+      "title": "Can't Help Falling in Love",
+      "year": 1961,
+      "deezerId": 551383,
+      "search": "Elvis Presley Can't Help Falling in Love"
+    },
+    {
+      "id": "ben-e-king-stand-by-me",
+      "artist": "Ben E. King",
+      "title": "Stand by Me",
+      "year": 1961,
+      "deezerId": 136710424,
+      "search": "Ben E. King Stand by Me"
+    },
+    {
+      "id": "the-rolling-stones-i-can-t-get-no-satisfaction",
+      "artist": "The Rolling Stones",
+      "title": "(I Can't Get No) Satisfaction",
+      "year": 1965,
+      "deezerId": 7677778,
+      "search": "The Rolling Stones (I Can't Get No) Satisfaction"
+    },
+    {
+      "id": "the-beach-boys-good-vibrations",
+      "artist": "The Beach Boys",
+      "title": "Good Vibrations",
+      "year": 1966,
+      "deezerId": 3091992,
+      "search": "The Beach Boys Good Vibrations"
+    },
+    {
+      "id": "aretha-franklin-respect",
+      "artist": "Aretha Franklin",
+      "title": "Respect",
+      "year": 1967,
+      "deezerId": 904732,
+      "search": "Aretha Franklin Respect"
+    },
+    {
+      "id": "simon-garfunkel-mrs-robinson",
+      "artist": "Simon & Garfunkel",
+      "title": "Mrs. Robinson",
+      "year": 1968,
+      "deezerId": 16148946,
+      "search": "Simon & Garfunkel Mrs. Robinson"
+    },
+    {
+      "id": "the-beatles-here-comes-the-sun",
+      "artist": "The Beatles",
+      "title": "Here Comes the Sun",
+      "year": 1969,
+      "deezerId": 116348464,
+      "search": "The Beatles Here Comes the Sun"
+    },
+    {
+      "id": "the-beatles-let-it-be",
+      "artist": "The Beatles",
+      "title": "Let It Be",
+      "year": 1970,
+      "deezerId": 116348656,
+      "search": "The Beatles Let It Be"
+    },
+    {
+      "id": "led-zeppelin-stairway-to-heaven",
+      "artist": "Led Zeppelin",
+      "title": "Stairway to Heaven",
+      "year": 1971,
+      "deezerId": 88003859,
+      "search": "Led Zeppelin Stairway to Heaven"
+    },
+    {
+      "id": "stevie-wonder-superstition",
+      "artist": "Stevie Wonder",
+      "title": "Superstition",
+      "year": 1972,
+      "deezerId": 596034702,
+      "search": "Stevie Wonder Superstition"
+    },
+    {
+      "id": "eagles-hotel-california",
+      "artist": "Eagles",
+      "title": "Hotel California",
+      "year": 1976,
+      "deezerId": 426703682,
+      "search": "Eagles Hotel California"
+    },
+    {
+      "id": "queen-we-will-rock-you",
+      "artist": "Queen",
+      "title": "We Will Rock You",
+      "year": 1977,
+      "deezerId": 4092312801,
+      "search": "Queen We Will Rock You"
+    },
+    {
+      "id": "fleetwood-mac-dreams",
+      "artist": "Fleetwood Mac",
+      "title": "Dreams",
+      "year": 1977,
+      "deezerId": 63480987,
+      "search": "Fleetwood Mac Dreams"
+    },
+    {
+      "id": "queen-don-t-stop-me-now",
+      "artist": "Queen",
+      "title": "Don't Stop Me Now",
+      "year": 1978,
+      "deezerId": 4092329741,
+      "search": "Queen Don't Stop Me Now"
+    },
+    {
+      "id": "gloria-gaynor-i-will-survive",
+      "artist": "Gloria Gaynor",
+      "title": "I Will Survive",
+      "year": 1978,
+      "deezerId": 725636482,
+      "search": "Gloria Gaynor I Will Survive"
+    },
+    {
+      "id": "boney-m-rasputin",
+      "artist": "Boney M.",
+      "title": "Rasputin",
+      "year": 1978,
+      "deezerId": 364962,
+      "search": "Boney M. Rasputin"
+    },
+    {
+      "id": "dire-straits-sultans-of-swing",
+      "artist": "Dire Straits",
+      "title": "Sultans of Swing",
+      "year": 1978,
+      "deezerId": 2263033,
+      "search": "Dire Straits Sultans of Swing"
+    },
+    {
+      "id": "earth-wind-fire-september",
+      "artist": "Earth, Wind & Fire",
+      "title": "September",
+      "year": 1978,
+      "deezerId": 487484142,
+      "search": "Earth, Wind & Fire September"
+    },
+    {
+      "id": "village-people-y-m-c-a",
+      "artist": "Village People",
+      "title": "Y.M.C.A.",
+      "year": 1978,
+      "deezerId": 3809086042,
+      "search": "Village People YMCA"
+    },
+    {
+      "id": "ac-dc-highway-to-hell",
+      "artist": "AC/DC",
+      "title": "Highway to Hell",
+      "year": 1979,
+      "deezerId": 92719900,
+      "search": "AC/DC Highway to Hell"
+    },
+    {
+      "id": "journey-don-t-stop-believin",
+      "artist": "Journey",
+      "title": "Don't Stop Believin'",
+      "year": 1981,
+      "deezerId": 625643,
+      "search": "Journey Don't Stop Believin'"
+    },
+    {
+      "id": "survivor-eye-of-the-tiger",
+      "artist": "Survivor",
+      "title": "Eye of the Tiger",
+      "year": 1982,
+      "deezerId": 576431,
+      "search": "Survivor Eye of the Tiger"
+    },
+    {
+      "id": "david-bowie-let-s-dance",
+      "artist": "David Bowie",
+      "title": "Let's Dance",
+      "year": 1983,
+      "deezerId": 565656032,
+      "search": "David Bowie Let's Dance"
+    },
+    {
+      "id": "cyndi-lauper-girls-just-want-to-have-fun",
+      "artist": "Cyndi Lauper",
+      "title": "Girls Just Want to Have Fun",
+      "year": 1983,
+      "deezerId": 72194071,
+      "search": "Cyndi Lauper Girls Just Want to Have Fun"
+    },
+    {
+      "id": "eurythmics-sweet-dreams-are-made-of-this",
+      "artist": "Eurythmics",
+      "title": "Sweet Dreams (Are Made of This)",
+      "year": 1983,
+      "deezerId": 561836,
+      "search": "Eurythmics Sweet Dreams (Are Made of This)"
+    },
+    {
+      "id": "prince-purple-rain",
+      "artist": "Prince",
+      "title": "Purple Rain",
+      "year": 1984,
+      "deezerId": 374283061,
+      "search": "Prince Purple Rain"
+    },
+    {
+      "id": "kenny-loggins-footloose",
+      "artist": "Kenny Loggins",
+      "title": "Footloose",
+      "year": 1984,
+      "deezerId": 134012978,
+      "search": "Kenny Loggins Footloose"
+    },
+    {
+      "id": "bryan-adams-summer-of-69",
+      "artist": "Bryan Adams",
+      "title": "Summer of '69",
+      "year": 1984,
+      "deezerId": 88902741,
+      "search": "Bryan Adams Summer of '69"
+    },
+    {
+      "id": "kate-bush-running-up-that-hill-a-deal-with-god",
+      "artist": "Kate Bush",
+      "title": "Running Up That Hill (A Deal with God)",
+      "year": 1985,
+      "deezerId": 2173954687,
+      "search": "Kate Bush Running Up That Hill (A Deal with God)"
+    },
+    {
+      "id": "guns-n-roses-sweet-child-o-mine",
+      "artist": "Guns N' Roses",
+      "title": "Sweet Child O' Mine",
+      "year": 1987,
+      "deezerId": 518458172,
+      "search": "Guns N' Roses Sweet Child O' Mine"
+    },
+    {
+      "id": "u2-with-or-without-you",
+      "artist": "U2",
+      "title": "With or Without You",
+      "year": 1987,
+      "deezerId": 912486,
+      "search": "U2 With or Without You"
+    },
+    {
+      "id": "tina-turner-the-best",
+      "artist": "Tina Turner",
+      "title": "The Best",
+      "year": 1989,
+      "deezerId": 3142379,
+      "search": "Tina Turner The Best"
+    },
+    {
+      "id": "r-e-m-losing-my-religion",
+      "artist": "R.E.M.",
+      "title": "Losing My Religion",
+      "year": 1991,
+      "deezerId": 136334560,
+      "search": "R.E.M. Losing My Religion"
+    },
+    {
+      "id": "haddaway-what-is-love",
+      "artist": "Haddaway",
+      "title": "What Is Love",
+      "year": 1993,
+      "deezerId": 3786149242,
+      "search": "Haddaway What Is Love"
+    },
+    {
+      "id": "oasis-wonderwall",
+      "artist": "Oasis",
+      "title": "Wonderwall",
+      "year": 1995,
+      "deezerId": 985745702,
+      "search": "Oasis Wonderwall"
+    },
+    {
+      "id": "aqua-barbie-girl",
+      "artist": "Aqua",
+      "title": "Barbie Girl",
+      "year": 1997,
+      "deezerId": 1115044,
+      "search": "Aqua Barbie Girl"
+    },
+    {
+      "id": "cher-believe",
+      "artist": "Cher",
+      "title": "Believe",
+      "year": 1998,
+      "deezerId": 786717,
+      "search": "Cher Believe"
+    },
+    {
+      "id": "backstreet-boys-i-want-it-that-way",
+      "artist": "Backstreet Boys",
+      "title": "I Want It That Way",
+      "year": 1999,
+      "deezerId": 13141170,
+      "search": "Backstreet Boys I Want It That Way"
+    },
+    {
+      "id": "ricky-martin-livin-la-vida-loca",
+      "artist": "Ricky Martin",
+      "title": "Livin' la Vida Loca",
+      "year": 1999,
+      "deezerId": 13704591,
+      "search": "Ricky Martin Livin' la Vida Loca"
+    },
+    {
+      "id": "lou-bega-mambo-no-5-a-little-bit-of",
+      "artist": "Lou Bega",
+      "title": "Mambo No. 5 (A Little Bit of...)",
+      "year": 1999,
+      "deezerId": 434625962,
+      "search": "Lou Bega Mambo No. 5 (A Little Bit of...)"
+    },
+    {
+      "id": "eiffel-65-blue-da-ba-dee",
+      "artist": "Eiffel 65",
+      "title": "Blue (Da Ba Dee)",
+      "year": 1999,
+      "deezerId": 89629797,
+      "search": "Eiffel 65 Blue (Da Ba Dee)"
+    },
+    {
+      "id": "eminem-lose-yourself",
+      "artist": "Eminem",
+      "title": "Lose Yourself",
+      "year": 2002,
+      "deezerId": 1109731,
+      "search": "Eminem Lose Yourself"
+    },
+    {
+      "id": "outkast-hey-ya",
+      "artist": "Outkast",
+      "title": "Hey Ya!",
+      "year": 2003,
+      "deezerId": 628266,
+      "search": "Outkast Hey Ya!"
+    },
+    {
+      "id": "the-killers-mr-brightside",
+      "artist": "The Killers",
+      "title": "Mr. Brightside",
+      "year": 2004,
+      "deezerId": 953097,
+      "search": "The Killers Mr. Brightside"
+    },
+    {
+      "id": "amy-winehouse-rehab",
+      "artist": "Amy Winehouse",
+      "title": "Rehab",
+      "year": 2006,
+      "deezerId": 2176852,
+      "search": "Amy Winehouse Rehab"
+    },
+    {
+      "id": "shakira-hips-don-t-lie",
+      "artist": "Shakira",
+      "title": "Hips Don't Lie",
+      "year": 2006,
+      "deezerId": 88897841,
+      "search": "Shakira Hips Don't Lie"
+    },
+    {
+      "id": "rihanna-umbrella",
+      "artist": "Rihanna",
+      "title": "Umbrella",
+      "year": 2007,
+      "deezerId": 925106,
+      "search": "Rihanna Umbrella"
+    },
+    {
+      "id": "lady-gaga-poker-face",
+      "artist": "Lady Gaga",
+      "title": "Poker Face",
+      "year": 2008,
+      "deezerId": 734508762,
+      "search": "Lady Gaga Poker Face"
+    },
+    {
+      "id": "coldplay-viva-la-vida",
+      "artist": "Coldplay",
+      "title": "Viva la Vida",
+      "year": 2008,
+      "deezerId": 3157972,
+      "search": "Coldplay Viva la Vida"
+    },
+    {
+      "id": "katy-perry-firework",
+      "artist": "Katy Perry",
+      "title": "Firework",
+      "year": 2010,
+      "deezerId": 17135111,
+      "search": "Katy Perry Firework"
+    },
+    {
+      "id": "bruno-mars-just-the-way-you-are",
+      "artist": "Bruno Mars",
+      "title": "Just the Way You Are",
+      "year": 2010,
+      "deezerId": 8011850,
+      "search": "Bruno Mars Just the Way You Are"
+    },
+    {
+      "id": "gotye-somebody-that-i-used-to-know",
+      "artist": "Gotye",
+      "title": "Somebody That I Used to Know",
+      "year": 2011,
+      "deezerId": 1179329002,
+      "search": "Gotye Somebody That I Used to Know"
+    },
+    {
+      "id": "psy-gangnam-style",
+      "artist": "PSY",
+      "title": "Gangnam Style",
+      "year": 2012,
+      "deezerId": 60726278,
+      "search": "PSY Gangnam Style"
+    },
+    {
+      "id": "pharrell-williams-happy",
+      "artist": "Pharrell Williams",
+      "title": "Happy",
+      "year": 2013,
+      "deezerId": 701326562,
+      "search": "Pharrell Williams Happy"
+    },
+    {
+      "id": "taylor-swift-shake-it-off",
+      "artist": "Taylor Swift",
+      "title": "Shake It Off",
+      "year": 2014,
+      "deezerId": 89077555,
+      "search": "Taylor Swift Shake It Off"
+    },
+    {
+      "id": "luis-fonsi-despacito",
+      "artist": "Luis Fonsi",
+      "title": "Despacito",
+      "year": 2017,
+      "deezerId": 623698142,
+      "search": "Luis Fonsi Despacito"
+    },
+    {
+      "id": "lewis-capaldi-someone-you-loved",
+      "artist": "Lewis Capaldi",
+      "title": "Someone You Loved",
+      "year": 2018,
+      "deezerId": 582143242,
+      "search": "Lewis Capaldi Someone You Loved"
+    },
+    {
+      "id": "billie-eilish-bad-guy",
+      "artist": "Billie Eilish",
+      "title": "bad guy",
+      "year": 2019,
+      "deezerId": 655095912,
+      "search": "Billie Eilish bad guy"
+    },
+    {
+      "id": "harry-styles-as-it-was",
+      "artist": "Harry Styles",
+      "title": "As It Was",
+      "year": 2022,
+      "deezerId": 1703487577,
+      "search": "Harry Styles As It Was"
+    },
+    {
+      "id": "miley-cyrus-flowers",
+      "artist": "Miley Cyrus",
+      "title": "Flowers",
+      "year": 2023,
+      "deezerId": 2105158337,
+      "search": "Miley Cyrus Flowers"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Which background tune the big screen should play right now, if any. Pure, so the
 // rules can be tested: the lobby tune while waiting for players, the question tune
-// while people are answering in the first three rounds, and silence everywhere
+// while people are answering in the quiz rounds, and silence everywhere
 // else (intros and standings have jingles, music rounds have their own music, and
 // a reveal has its drumroll).
 import type { BackgroundTrack } from '../audio/backgroundMusic'
@@ -15,6 +15,7 @@ export function backgroundTrackFor(room: RoomState | null, building: boolean): B
   switch (round.type) {
     case 'trivia':
     case 'closest':
+    case 'geo':
       return round.state.stage === 'question' && round.state.revealAt === null ? 'question' : null
     case 'pass':
       return round.state.stage === 'choosing' || round.state.stage === 'answering' ? 'question' : null

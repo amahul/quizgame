@@ -17,7 +17,14 @@ const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * ite
 const between = (min: number, max: number) => min + Math.random() * (max - min)
 
 /** What the right answer is right now, read from the host's own state. */
-function cheatSheet(room: RoomState | null): { choice?: number; number?: number; text?: string; artist?: string; title?: string } {
+function cheatSheet(room: RoomState | null): {
+  choice?: number
+  number?: number
+  place?: { lat: number; lng: number }
+  text?: string
+  artist?: string
+  title?: string
+} {
   const round = room?.game?.round
   if (!round) return {}
   switch (round.type) {
@@ -25,6 +32,8 @@ function cheatSheet(room: RoomState | null): { choice?: number; number?: number;
       return { choice: round.state.questions[round.state.index]?.correct }
     case 'closest':
       return { number: round.state.questions[round.state.index]?.answer }
+    case 'geo':
+      return { place: round.state.questions[round.state.index]?.answer }
     case 'pass':
       return { text: round.state.questions[round.state.index]?.answers[0] }
     case 'letters':
@@ -110,6 +119,13 @@ class Bot {
         return this.later(between(2000, 9000), () =>
           this.send({ type: 'closest-guess', questionIndex: view.questionIndex, value }),
         )
+      }
+      case 'geo-question': {
+        if (view.guessed !== null || !answer.place) return
+        // Good bots land within ~0.3°, the rest within ~3°.
+        const spread = this.knows() ? 0.3 : 3
+        const guess = { lat: answer.place.lat + between(-spread, spread) / 2, lng: answer.place.lng + between(-spread, spread) }
+        return this.later(between(3000, 15000), () => this.send({ type: 'geo-guess', questionIndex: view.questionIndex, guess }))
       }
       case 'pass-choose':
         return this.later(between(1500, 4000), () =>

@@ -1,7 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { getVolume, setVolume, subscribeVolume } from '../audio'
 import { getBackgroundMusicEnabled, setBackgroundMusicEnabled, subscribeBackgroundMusic } from '../audio/backgroundMusic'
+import { routeHref } from '../app/router'
 import { isPaused } from '../game/game'
+import { HostButton } from '../ui/HostButton'
 import { strings } from '../i18n'
 import { AvatarBadge } from '../ui/AvatarBadge'
 import { formatScore } from '../ui/format'
@@ -28,9 +30,16 @@ export function HostControls() {
   const volume = useSyncExternalStore(subscribeVolume, getVolume)
   const music = useSyncExternalStore(subscribeBackgroundMusic, getBackgroundMusicEnabled)
   const [confirmSkip, setConfirmSkip] = useState(false)
-  const [panel, setPanel] = useState<'scores' | 'help' | null>(null)
+  const [panel, setPanel] = useState<'scores' | 'help' | 'quit' | null>(null)
 
   const togglePause = () => act({ type: paused ? 'resume' : 'pause' })
+
+  /** Ends the game for everyone and goes back to the start page. */
+  const quit = () => {
+    setPanel(null)
+    useHostStore.getState().close()
+    window.location.hash = routeHref.landing
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -102,6 +111,9 @@ export function HostControls() {
         <ControlButton label={isFullscreen ? t.exitFullscreen : t.fullscreen} onClick={toggleFullscreen}>
           {isFullscreen ? '🗗' : '⛶'}
         </ControlButton>
+        <ControlButton label={t.quit} onClick={() => setPanel('quit')}>
+          ✕
+        </ControlButton>
       </nav>
 
       {panel === 'scores' && (
@@ -112,6 +124,21 @@ export function HostControls() {
       {panel === 'help' && (
         <Overlay title={strings.help.title} size="large" onClose={() => setPanel(null)}>
           <HelpContent large forHost />
+        </Overlay>
+      )}
+      {panel === 'quit' && (
+        <Overlay title={t.quitTitle} size="large" onClose={() => setPanel(null)}>
+          <div className="flex flex-col gap-8">
+            <p className="text-2xl text-indigo-100">{t.quitBody}</p>
+            <div className="flex flex-wrap justify-end gap-4">
+              <HostButton variant="neutral" onClick={() => setPanel(null)}>
+                {t.quitCancel}
+              </HostButton>
+              <HostButton variant="danger" onClick={quit}>
+                {t.quitConfirm}
+              </HostButton>
+            </div>
+          </div>
         </Overlay>
       )}
     </>

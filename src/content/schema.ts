@@ -1,6 +1,7 @@
 // The content pack format, as Zod schemas (runtime validation) with the TypeScript
 // types inferred from them. One pack = one JSON file anywhere under src/content.
 import { z } from 'zod'
+import { MAP_IDS, type MapId } from '../rounds/geo/geo'
 
 export const REGIONS = ['sverige', 'internationellt', 'blandat'] as const
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
@@ -81,6 +82,32 @@ export const musicItemSchema = z
     message: 'needs a deezerId or a search string',
   })
 
+export const geoItemSchema = z
+  .object({
+    ...itemBase,
+    /** The place's name, shown on the reveal. */
+    place: text,
+    /** Where the photo was taken. */
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
+    /** A file name on Wikimedia Commons, e.g. "Kalmar slott frontal.jpg". */
+    commonsFile: text.optional(),
+    /** Or any other image address, e.g. a file under public/. */
+    imageUrl: text.optional(),
+    /** Photographer and license, shown under the photo. Required for Commons photos. */
+    author: text.optional(),
+    license: text.optional(),
+    /** Optional nudge shown with the photo, e.g. "En borg". */
+    hint: text.optional(),
+    fact: text.optional(),
+  })
+  .refine((g) => (g.commonsFile === undefined) !== (g.imageUrl === undefined), {
+    message: 'needs exactly one of commonsFile and imageUrl',
+  })
+  .refine((g) => g.commonsFile === undefined || (g.author !== undefined && g.license !== undefined), {
+    message: 'Commons photos need author and license',
+  })
+
 const packBase = {
   id,
   name: text,
@@ -103,6 +130,13 @@ export const packSchema = z.discriminatedUnion('roundType', [
     items: z.array(lettersItemSchema).min(1),
   }),
   z.object({ ...packBase, roundType: z.literal('music'), items: z.array(musicItemSchema).min(1) }),
+  z.object({
+    ...packBase,
+    roundType: z.literal('geo'),
+    /** Which map the players pin on. */
+    map: z.enum(MAP_IDS as [MapId, ...MapId[]]),
+    items: z.array(geoItemSchema).min(1),
+  }),
 ])
 
 export type Pack = z.infer<typeof packSchema>
@@ -112,4 +146,5 @@ export type ClosestItem = z.infer<typeof closestItemSchema>
 export type PassItem = z.infer<typeof passItemSchema>
 export type LettersPackItem = z.infer<typeof lettersItemSchema>
 export type MusicItem = z.infer<typeof musicItemSchema>
+export type GeoItem = z.infer<typeof geoItemSchema>
 export type PackItem = Pack['items'][number]

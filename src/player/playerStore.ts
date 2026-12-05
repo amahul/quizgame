@@ -26,7 +26,7 @@ interface Draft {
 interface PlayerStore {
   screen: Screen
   error: PlayerError | null
-  endReason: 'kicked' | 'replaced' | null
+  endReason: EndReason | null
   reconnecting: boolean
   lateJoin: boolean
   me: PlayerView | null
@@ -41,6 +41,9 @@ interface PlayerStore {
   send(intent: RoundIntent): void
   backToForm(): void
 }
+
+/** Why the phone left the game: kicked, joined from elsewhere, or the host ended the game. */
+export type EndReason = 'kicked' | 'replaced' | 'closed'
 
 const HEARTBEAT_MS = 3_000
 /** No message from the host for this long means the connection is dead. */
@@ -158,10 +161,10 @@ export const usePlayerStore = create<PlayerStore>((set, get) => {
     set({ screen: 'form', error, reconnecting: false, me: null, view: null })
   }
 
-  function end(reason: 'kicked' | 'replaced') {
+  function end(reason: EndReason) {
     teardown()
     // A replaced tab leaves the session alone: it belongs to the tab that took over.
-    if (reason === 'kicked') forgetRoom()
+    if (reason !== 'replaced') forgetRoom()
     set({ screen: 'ended', endReason: reason, reconnecting: false, me: null, view: null })
   }
 
@@ -194,6 +197,9 @@ export const usePlayerStore = create<PlayerStore>((set, get) => {
         return
       case 'replaced':
         end('replaced')
+        return
+      case 'closed':
+        end('closed')
         return
       case 'view': {
         // The late-join notice lasts until the game moves on to another screen.

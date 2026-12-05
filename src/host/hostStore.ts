@@ -359,7 +359,7 @@ export const useHostStore = create<HostStore>((set, get) => {
       })
       if (plan.rounds.length === 0) return
       // Test runs don't use up questions for real games.
-      if (!testMode) markUsed(plan.picked)
+      if (!testMode) markUsed(plan.picked, Date.now())
       update((r) => game.beginGame(r, plan.rounds))
     },
 
@@ -372,9 +372,15 @@ export const useHostStore = create<HostStore>((set, get) => {
     },
 
     close() {
+      // Tell the phones the game is over, so they stop trying to reconnect. The
+      // connection stays up a moment so the message gets through.
+      const closing = host
+      host = null
+      closing?.broadcast({ type: 'closed' })
       teardown()
+      if (closing) setTimeout(() => closing.close(), KICK_CLOSE_DELAY_MS)
       saveRoom(null)
-      set({ status: 'idle', room: null })
+      set({ status: 'idle', room: null, building: true })
     },
   }
 })

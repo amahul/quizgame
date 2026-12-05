@@ -4,6 +4,7 @@ import { getHashParam } from '../app/router'
 import { strings } from '../i18n'
 import type { PhoneView } from '../game/game'
 import { ClosestPhone } from '../rounds/closest/ClosestPhone'
+import { GeoPhone } from '../rounds/geo/GeoPhone'
 import { LettersPhone } from '../rounds/letters/LettersPhone'
 import { BuzzerPhone } from '../rounds/music-buzzer/BuzzerPhone'
 import { MusicRacePhone } from '../rounds/music-race/MusicRacePhone'
@@ -122,6 +123,9 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
     case 'closest-question':
     case 'closest-result':
       return <ClosestPhone view={view} />
+    case 'geo-question':
+    case 'geo-result':
+      return <GeoPhone view={view} />
     case 'letters-guess':
     case 'letters-result':
       return <LettersPhone view={view} />
@@ -176,7 +180,7 @@ function Ended() {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-8 text-center">
-      <p className="text-2xl font-bold">{endReason === 'replaced' ? strings.player.replaced : strings.player.kicked}</p>
+      <p className="text-2xl font-bold">{endReason ? strings.player.ended[endReason] : null}</p>
       <button onClick={backToForm} className="w-full rounded-3xl bg-white/15 py-5 text-2xl font-bold active:scale-95">
         {strings.player.joinAgain}
       </button>

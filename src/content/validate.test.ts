@@ -35,6 +35,8 @@ describe('the bundled content', () => {
     expect(count((p) => p.roundType === 'pass')).toBeGreaterThanOrEqual(40)
     expect(count((p) => p.roundType === 'letters' && p.variant === 'proverbs')).toBeGreaterThanOrEqual(40)
     expect(count((p) => p.roundType === 'music')).toBeGreaterThanOrEqual(40)
+    expect(count((p) => p.roundType === 'geo' && p.map === 'sverige')).toBeGreaterThanOrEqual(25)
+    expect(count((p) => p.roundType === 'geo' && p.map === 'europa')).toBeGreaterThanOrEqual(25)
     for (const [id, min] of [['tema-yrken', 25], ['tema-artister', 25], ['tema-stader', 25], ['tema-filmcitat', 20]] as const) {
       expect(real.packs.find((p) => p.id === id)?.items.length).toBeGreaterThanOrEqual(min)
     }
@@ -48,6 +50,44 @@ describe('the bundled content', () => {
     expect(total - swedish.length).toBeGreaterThanOrEqual(30)
     const categories = new Set(real.packs.flatMap((p) => (p.roundType === 'pass' ? p.items.map((i) => i.category) : [])))
     expect(categories.size).toBeGreaterThanOrEqual(8)
+  })
+})
+
+const geoPack = (items: unknown[]) => ({
+  id: 'geo',
+  name: 'Geo',
+  roundType: 'geo',
+  map: 'sverige',
+  language: 'sv',
+  region: 'sverige',
+  difficulty: 'easy',
+  items,
+})
+const place = (id: string, extra: object = {}) => ({
+  id,
+  place: 'Kalmar slott',
+  lat: 56.66,
+  lng: 16.36,
+  commonsFile: `${id}.jpg`,
+  author: 'Fotograf',
+  license: 'CC BY 4.0',
+  ...extra,
+})
+
+describe('geo packs', () => {
+  it('accepts a good pack, with a Commons photo or an own image', () => {
+    expect(run(geoPack([place('a'), place('b', { commonsFile: undefined, author: undefined, license: undefined, imageUrl: './b.jpg' })])).errors).toEqual([])
+  })
+
+  it('needs exactly one image source, and credits for Commons photos', () => {
+    expect(run(geoPack([place('a', { imageUrl: './a.jpg' })])).errors).toHaveLength(1)
+    expect(run(geoPack([place('a', { commonsFile: undefined })])).errors).toHaveLength(1)
+    expect(run(geoPack([place('a', { author: undefined })])).errors).toHaveLength(1)
+  })
+
+  it('flags places outside the map and the same photo twice', () => {
+    expect(run(geoPack([place('a', { lat: 48.86, lng: 2.29 })])).errors[0]).toMatch(/outside the sverige map/)
+    expect(run(geoPack([place('a'), place('b', { commonsFile: 'a.jpg' })])).errors[0]).toMatch(/duplicates/)
   })
 })
 

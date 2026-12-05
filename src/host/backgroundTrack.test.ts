@@ -25,6 +25,11 @@ const pass: RoundSetup = {
   questions: [{ category: 'K', question: 'Q', answers: ['x'] }],
   questionsPerPlayer: 1,
 }
+const geo: RoundSetup = {
+  type: 'geo',
+  titleKey: 'geo',
+  questions: [{ image: { src: 'x.jpg' }, answer: { lat: 59, lng: 18 }, place: 'P', map: 'sverige' }],
+}
 const go = (room: RoomState) => handleHostAction(room, { type: 'continue' }, 0)
 
 describe('backgroundTrackFor', () => {
@@ -43,6 +48,15 @@ describe('backgroundTrackFor', () => {
     // Everyone answered: the drumroll is scheduled, so the music stops.
     expect(backgroundTrackFor(room, false)).toBeNull()
     room = tick(room, 10_000)
+    expect(backgroundTrackFor(room, false)).toBeNull()
+  })
+
+  it('plays the question tune while players place their pins', () => {
+    let room = go(beginGame(lobbyWith('anna', 'bo'), [geo]))
+    expect(backgroundTrackFor(room, false)).toBe('question')
+    room = handleIntent(room, 'anna', { type: 'geo-guess', questionIndex: 0, guess: { lat: 59, lng: 18 } }, 0)
+    expect(backgroundTrackFor(room, false)).toBe('question')
+    room = handleIntent(room, 'bo', { type: 'geo-guess', questionIndex: 0, guess: { lat: 59, lng: 18 } }, 0)
     expect(backgroundTrackFor(room, false)).toBeNull()
   })
 

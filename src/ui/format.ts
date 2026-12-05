@@ -23,3 +23,9 @@ export function formatNumber(value: number, opts: { unit?: string; year?: boolea
 export function formatScore(score: number): string {
   return score < 0 ? `−${-score}` : String(score)
 }
+
+/** A distance in Swedish style: "4,2 km" below 10 km, whole kilometres ("1 234 km") above. */
+export function formatKm(km: number): string {
+  const value = km < 10 ? Math.round(km * 10) / 10 : Math.round(km)
+  return `${value.toLocaleString('sv-SE', { maximumFractionDigits: 1 })} km`
+}

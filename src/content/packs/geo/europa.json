@@ -1,0 +1,402 @@
+{
+  "id": "geo-europa",
+  "name": "Var ligger det? – Europa",
+  "roundType": "geo",
+  "map": "europa",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "medium",
+  "description": "Kända byggnader och naturplatser runt om i Europa.",
+  "items": [
+    {
+      "id": "eiffeltornet",
+      "place": "Eiffeltornet, Paris",
+      "lat": 48.8583,
+      "lng": 2.2945,
+      "commonsFile": "Tour Eiffel Wikimedia Commons.jpg",
+      "author": "Benh LIEU SONG",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "colosseum",
+      "place": "Colosseum, Rom",
+      "lat": 41.8903,
+      "lng": 12.4922,
+      "commonsFile": "Colosseo 2020.jpg",
+      "author": "FeaturedPics",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tower-bridge",
+      "place": "Tower Bridge, London",
+      "lat": 51.5056,
+      "lng": -0.0753,
+      "commonsFile": "London - London Tower Bridge - 140806 171049.jpg",
+      "author": "Barcex",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lutande-tornet-i-pisa",
+      "place": "Lutande tornet i Pisa",
+      "lat": 43.723,
+      "lng": 10.3966,
+      "commonsFile": "Campanile Dôme - Pise (IT52) - 2022-08-31 - 20.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "big-ben",
+      "place": "Big Ben, London",
+      "lat": 51.5007,
+      "lng": -0.1246,
+      "commonsFile": "Elizabeth Tower and the north front of the Palace of Westminster, London.jpg",
+      "author": "Christian David",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "brandenburger-tor",
+      "place": "Brandenburger Tor, Berlin",
+      "lat": 52.5163,
+      "lng": 13.3777,
+      "commonsFile": "Brandenburger Tor morgens.jpg",
+      "author": "Thomas Wolf",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sagrada-familia",
+      "place": "Sagrada Família, Barcelona",
+      "lat": 41.4037,
+      "lng": 2.1743,
+      "commonsFile": "SF maig 2026.jpg",
+      "author": "Canaan",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "akropolis",
+      "place": "Akropolis, Aten",
+      "lat": 37.9717,
+      "lng": 23.7261,
+      "commonsFile": "Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vasilijkatedralen",
+      "place": "Vasilijkatedralen, Moskva",
+      "lat": 55.7525,
+      "lng": 37.6231,
+      "commonsFile": "00 0568 Saint Basil's Cathedral - Moscow.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "hagia-sofia",
+      "place": "Hagia Sofia, Istanbul",
+      "lat": 41.0083,
+      "lng": 28.98,
+      "commonsFile": "Hagia Sophia Mars 2013.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kolnerdomen",
+      "place": "Kölnerdomen, Köln",
+      "lat": 50.9414,
+      "lng": 6.9583,
+      "commonsFile": "Kölner Dom von Osten.jpg",
+      "author": "Thomas Wolf",
+      "license": "CC BY-SA 3.0 de",
+      "difficulty": "medium"
+    },
+    {
+      "id": "peterskyrkan",
+      "place": "Peterskyrkan, Vatikanstaten",
+      "lat": 41.9022,
+      "lng": 12.4534,
+      "commonsFile": "Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dubrovnik",
+      "place": "Dubrovnik, Kroatien",
+      "lat": 42.6403,
+      "lng": 18.1083,
+      "commonsFile": "The walls of the fortress and View of the old city. panorama.jpg",
+      "author": "Zysko serhii",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuschwanstein",
+      "place": "Neuschwanstein, Bayern",
+      "lat": 47.5575,
+      "lng": 10.7494,
+      "commonsFile": "Neuschwanstein Castle 2024-02.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "stonehenge",
+      "place": "Stonehenge, England",
+      "lat": 51.1789,
+      "lng": -1.8261,
+      "commonsFile": "Stonehenge Total.jpg",
+      "author": "Stefan Kühn",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "matterhorn",
+      "place": "Matterhorn, Alperna",
+      "lat": 45.9764,
+      "lng": 7.6586,
+      "commonsFile": "0 106 Walliser Alpen - Matterhorn.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "holmenkollbacken",
+      "place": "Holmenkollbakken, Oslo",
+      "lat": 59.9639,
+      "lng": 10.6678,
+      "commonsFile": "19-08-25-Oslo Holmenkollenbakken-RalfR.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY-SA 1.0 fi",
+      "difficulty": "medium"
+    },
+    {
+      "id": "edinburgh-castle",
+      "place": "Edinburgh Castle, Skottland",
+      "lat": 55.9487,
+      "lng": -3.2007,
+      "commonsFile": "Edinburgh Castle from the Grassmarket.jpg",
+      "author": "Stephencdickson",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "atomium",
+      "place": "Atomium, Bryssel",
+      "lat": 50.895,
+      "lng": 4.3414,
+      "commonsFile": "Laeken Atomium 06.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "hallgrimskirkja",
+      "place": "Hallgrímskirkja, Reykjavik",
+      "lat": 64.1419,
+      "lng": -21.9269,
+      "commonsFile": "Hallgrimskirkja mai 2026.jpg",
+      "author": "Steinninn",
+      "license": "CC BY 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mont-saint-michel",
+      "place": "Mont-Saint-Michel, Normandie",
+      "lat": 48.6358,
+      "lng": -1.5103,
+      "commonsFile": "Mont St Michel 3, Brittany, France - July 2011.jpg",
+      "author": "Diliff",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "nyhavn",
+      "place": "Nyhavn, Köpenhamn",
+      "lat": 55.6799,
+      "lng": 12.5904,
+      "commonsFile": "Nyhavn Copenhagen 2.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "belemtornet",
+      "place": "Belémtornet, Lissabon",
+      "lat": 38.6914,
+      "lng": -9.2158,
+      "commonsFile": "Belem Tower - April 2019 (2).jpg",
+      "author": "Rehman Abubakr",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kinderdijk",
+      "place": "Kinderdijk, Nederländerna",
+      "lat": 51.8833,
+      "lng": 4.6333,
+      "commonsFile": "KinderdijkMolens02.jpg",
+      "author": "Lucas Hirschegger",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rialtobron",
+      "place": "Rialtobron, Venedig",
+      "lat": 45.438,
+      "lng": 12.3356,
+      "commonsFile": "Rialto 2025 4.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ungerns-parlamentsbyggnad",
+      "place": "Parlamentet, Budapest",
+      "lat": 47.5069,
+      "lng": 19.0456,
+      "commonsFile": "Budapest-Parliament-0001.jpg",
+      "author": "Godot13, MathKnight",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ponte-vecchio",
+      "place": "Ponte Vecchio, Florens",
+      "lat": 43.768,
+      "lng": 11.2532,
+      "commonsFile": "Ponte Vecchio sobre el río Arno, Florencia, Italia, 2022-09-19, DD 02.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sveaborg",
+      "place": "Sveaborg, Helsingfors",
+      "lat": 60.1436,
+      "lng": 24.9844,
+      "commonsFile": "Suomenlinna.jpg",
+      "author": "Michal Pise",
+      "license": "CC BY 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "pont-du-gard",
+      "place": "Pont du Gard, Frankrike",
+      "lat": 43.9473,
+      "lng": 4.5355,
+      "commonsFile": "Pont du Gard BLS.jpg",
+      "author": "Benh LIEU SONG",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "alhambra",
+      "place": "Alhambra, Granada",
+      "lat": 37.1763,
+      "lng": -3.5882,
+      "commonsFile": "Alhambra detail.jpg",
+      "author": "Jebulon",
+      "license": "CC0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "geirangerfjorden",
+      "place": "Geirangerfjorden, Norge",
+      "lat": 62.0944,
+      "lng": 7.0806,
+      "commonsFile": "Fiordo de Geiranger desde Flydalsjuvet, Noruega, 2019-09-07, DD 61.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bled",
+      "place": "Bled, Slovenien",
+      "lat": 46.3683,
+      "lng": 14.1147,
+      "commonsFile": "Blejsko jezero.jpg",
+      "author": "Matijap",
+      "license": "Public domain",
+      "difficulty": "hard"
+    },
+    {
+      "id": "giants-causeway",
+      "place": "Giant's Causeway, Nordirland",
+      "lat": 55.2408,
+      "lng": -6.5117,
+      "commonsFile": "Giants Causeway 1b.JPG",
+      "author": "Quichot",
+      "license": "Public domain",
+      "difficulty": "hard"
+    },
+    {
+      "id": "cliffs-of-moher",
+      "place": "Cliffs of Moher, Irland",
+      "lat": 52.9361,
+      "lng": -9.4708,
+      "commonsFile": "Ireland Cliffs of Moher BW 2025-09-11 14-27-51.jpg",
+      "author": "Berthold Werner",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "preikestolen",
+      "place": "Preikestolen, Norge",
+      "lat": 58.9867,
+      "lng": 6.1875,
+      "commonsFile": "Preikestolen Norge.jpg",
+      "author": "Stefan Krause",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "plitvicesjoarna",
+      "place": "Plitvicesjöarna, Kroatien",
+      "lat": 44.8805,
+      "lng": 15.616,
+      "commonsFile": "Aerial view of Plitvice Lakes in Croatia (48607790042).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "vesuvius",
+      "place": "Vesuvius, Neapel",
+      "lat": 40.8226,
+      "lng": 14.4292,
+      "commonsFile": "Il cratere del Vulcano - panoramio.jpg",
+      "author": "pietro scerrato",
+      "license": "CC BY 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "guggenheim-bilbao",
+      "place": "Guggenheimmuseet, Bilbao",
+      "lat": 43.2688,
+      "lng": -2.9341,
+      "commonsFile": "Museo Guggenheim, Bilbao (31273245344).jpg",
+      "author": "Naotake Murayama",
+      "license": "CC BY 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "gibraltarklippan",
+      "place": "Gibraltarklippan",
+      "lat": 36.1258,
+      "lng": -5.3431,
+      "commonsFile": "Rock of Gibraltar northwest.jpg",
+      "author": "Gibnews.net",
+      "license": "Public domain",
+      "difficulty": "hard"
+    }
+  ]
+}

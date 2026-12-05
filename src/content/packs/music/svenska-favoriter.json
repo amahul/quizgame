@@ -1,0 +1,464 @@
+{
+  "id": "musik-svenska-favoriter",
+  "name": "Musik – svenska favoriter",
+  "roundType": "music",
+  "language": "sv",
+  "region": "sverige",
+  "difficulty": "medium",
+  "description": "Svenska hits från 1970-talet till i dag – schlager, pop, rock, hiphop och Melodifestivalen. Ljudet är Deezers 30-sekundersklipp.",
+  "items": [
+    {
+      "id": "cornelis-vreeswijk-felicia-adjo",
+      "artist": "Cornelis Vreeswijk",
+      "title": "Felicia - adjö",
+      "year": 1973,
+      "deezerId": 14671584,
+      "search": "Cornelis Vreeswijk Felicia - adjö",
+      "verify": true
+    },
+    {
+      "id": "ted-gardestad-sol-vind-och-vatten",
+      "artist": "Ted Gärdestad",
+      "title": "Sol, vind och vatten",
+      "year": 1973,
+      "deezerId": 909686712,
+      "search": "Ted Gärdestad Sol, vind och vatten",
+      "verify": true
+    },
+    {
+      "id": "blue-swede-hooked-on-a-feeling",
+      "artist": "Blue Swede",
+      "title": "Hooked on a Feeling",
+      "year": 1973,
+      "deezerId": 3402413,
+      "search": "Blue Swede Hooked on a Feeling"
+    },
+    {
+      "id": "abba-waterloo",
+      "artist": "ABBA",
+      "title": "Waterloo",
+      "year": 1974,
+      "deezerId": 76376889,
+      "search": "ABBA Waterloo"
+    },
+    {
+      "id": "abba-mamma-mia",
+      "artist": "ABBA",
+      "title": "Mamma Mia",
+      "year": 1975,
+      "deezerId": 884030,
+      "search": "ABBA Mamma Mia"
+    },
+    {
+      "id": "abba-gimme-gimme-gimme-a-man-after-midnight",
+      "artist": "ABBA",
+      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+      "year": 1979,
+      "deezerId": 884041,
+      "search": "ABBA Gimme! Gimme! Gimme! (A Man After Midnight)"
+    },
+    {
+      "id": "gyllene-tider-flickorna-pa-tv2",
+      "artist": "Gyllene Tider",
+      "title": "Flickorna på TV2",
+      "year": 1980,
+      "deezerId": 3480315,
+      "search": "Gyllene Tider Flickorna på TV2"
+    },
+    {
+      "id": "ulf-lundell-oppna-landskap",
+      "artist": "Ulf Lundell",
+      "title": "Öppna landskap",
+      "year": 1982,
+      "deezerId": 3188176,
+      "search": "Ulf Lundell Öppna landskap"
+    },
+    {
+      "id": "carola-framling",
+      "artist": "Carola",
+      "title": "Främling",
+      "year": 1983,
+      "deezerId": 13208090,
+      "search": "Carola Främling"
+    },
+    {
+      "id": "magnus-uggla-joey-killer",
+      "artist": "Magnus Uggla",
+      "title": "Joey Killer",
+      "year": 1983,
+      "deezerId": 16177261,
+      "search": "Magnus Uggla Joey Killer",
+      "verify": true
+    },
+    {
+      "id": "marie-fredriksson-annu-doftar-karlek",
+      "artist": "Marie Fredriksson",
+      "title": "Ännu doftar kärlek",
+      "year": 1984,
+      "deezerId": 3345693,
+      "search": "Marie Fredriksson Ännu doftar kärlek"
+    },
+    {
+      "id": "imperiet-du-ska-va-president",
+      "artist": "Imperiet",
+      "title": "Du ska va president",
+      "year": 1985,
+      "deezerId": 7928170,
+      "search": "Imperiet Du ska va president",
+      "verify": true
+    },
+    {
+      "id": "orup-jag-blir-hellre-jagad-av-vargar",
+      "artist": "Orup",
+      "title": "Jag blir hellre jagad av vargar",
+      "year": 1988,
+      "deezerId": 661291,
+      "search": "Orup Jag blir hellre jagad av vargar"
+    },
+    {
+      "id": "roxette-it-must-have-been-love",
+      "artist": "Roxette",
+      "title": "It Must Have Been Love",
+      "year": 1990,
+      "deezerId": 3098301,
+      "search": "Roxette It Must Have Been Love"
+    },
+    {
+      "id": "roxette-joyride",
+      "artist": "Roxette",
+      "title": "Joyride",
+      "year": 1991,
+      "deezerId": 1523248472,
+      "search": "Roxette Joyride"
+    },
+    {
+      "id": "carola-fangad-av-en-stormvind",
+      "artist": "Carola",
+      "title": "Fångad av en stormvind",
+      "year": 1991,
+      "deezerId": 13208103,
+      "search": "Carola Fångad av en stormvind"
+    },
+    {
+      "id": "eva-dahlgren-vem-tander-stjarnorna",
+      "artist": "Eva Dahlgren",
+      "title": "Vem tänder stjärnorna",
+      "year": 1991,
+      "deezerId": 4761711,
+      "search": "Eva Dahlgren Vem tänder stjärnorna"
+    },
+    {
+      "id": "dr-alban-it-s-my-life",
+      "artist": "Dr. Alban",
+      "title": "It's My Life",
+      "year": 1992,
+      "deezerId": 3801448032,
+      "search": "Dr. Alban It's My Life"
+    },
+    {
+      "id": "lisa-nilsson-himlen-runt-hornet",
+      "artist": "Lisa Nilsson",
+      "title": "Himlen runt hörnet",
+      "year": 1992,
+      "deezerId": 17318213,
+      "search": "Lisa Nilsson Himlen runt hörnet"
+    },
+    {
+      "id": "ace-of-base-the-sign",
+      "artist": "Ace of Base",
+      "title": "The Sign",
+      "year": 1993,
+      "deezerId": 93851026,
+      "search": "Ace of Base The Sign"
+    },
+    {
+      "id": "e-type-this-is-the-way",
+      "artist": "E-Type",
+      "title": "This Is the Way",
+      "year": 1994,
+      "deezerId": 927981,
+      "search": "E-Type This Is the Way"
+    },
+    {
+      "id": "eagle-eye-cherry-save-tonight",
+      "artist": "Eagle-Eye Cherry",
+      "title": "Save Tonight",
+      "year": 1997,
+      "deezerId": 61913970,
+      "search": "Eagle-Eye Cherry Save Tonight"
+    },
+    {
+      "id": "robyn-show-me-love",
+      "artist": "Robyn",
+      "title": "Show Me Love",
+      "year": 1997,
+      "deezerId": 2900091,
+      "search": "Robyn Show Me Love"
+    },
+    {
+      "id": "per-gessle-har-kommer-alla-kanslorna-pa-en-och-samma-gang",
+      "artist": "Per Gessle",
+      "title": "Här kommer alla känslorna (på en och samma gång)",
+      "year": 1997,
+      "deezerId": 3309918,
+      "search": "Per Gessle Här kommer alla känslorna (på en och samma gång)"
+    },
+    {
+      "id": "the-cardigans-my-favourite-game",
+      "artist": "The Cardigans",
+      "title": "My Favourite Game",
+      "year": 1998,
+      "deezerId": 916525,
+      "search": "The Cardigans My Favourite Game"
+    },
+    {
+      "id": "petter-mikrofonkat",
+      "artist": "Petter",
+      "title": "Mikrofonkåt",
+      "year": 1998,
+      "deezerId": 1023681,
+      "search": "Petter Mikrofonkåt"
+    },
+    {
+      "id": "alcazar-crying-at-the-discoteque",
+      "artist": "Alcazar",
+      "title": "Crying at the Discoteque",
+      "year": 2000,
+      "deezerId": 106883562,
+      "search": "Alcazar Crying at the Discoteque"
+    },
+    {
+      "id": "the-hives-hate-to-say-i-told-you-so",
+      "artist": "The Hives",
+      "title": "Hate to Say I Told You So",
+      "year": 2000,
+      "deezerId": 378310131,
+      "search": "The Hives Hate to Say I Told You So"
+    },
+    {
+      "id": "lars-winnerback-hum-hum-fran-humlegarden",
+      "artist": "Lars Winnerbäck",
+      "title": "Hum hum från Humlegården",
+      "year": 2001,
+      "deezerId": 2868644322,
+      "search": "Lars Winnerbäck Hum hum från Humlegården",
+      "verify": true
+    },
+    {
+      "id": "kent-dom-andra",
+      "artist": "Kent",
+      "title": "Dom andra",
+      "year": 2002,
+      "deezerId": 972520,
+      "search": "Kent Dom andra"
+    },
+    {
+      "id": "jose-gonzalez-heartbeats",
+      "artist": "José González",
+      "title": "Heartbeats",
+      "year": 2003,
+      "deezerId": 2382588965,
+      "search": "José González Heartbeats"
+    },
+    {
+      "id": "hakan-hellstrom-kom-igen-lena",
+      "artist": "Håkan Hellström",
+      "title": "Kom igen Lena!",
+      "year": 2004,
+      "deezerId": 3480362,
+      "search": "Håkan Hellström Kom igen Lena!"
+    },
+    {
+      "id": "lena-philipsson-det-gor-ont",
+      "artist": "Lena Philipsson",
+      "title": "Det gör ont",
+      "year": 2004,
+      "deezerId": 14488819,
+      "search": "Lena Philipsson Det gör ont"
+    },
+    {
+      "id": "darin-be-what-you-wanna-be",
+      "artist": "Darin",
+      "title": "Be What You Wanna Be",
+      "year": 2005,
+      "deezerId": 573858,
+      "search": "Darin Be What You Wanna Be"
+    },
+    {
+      "id": "basshunter-boten-anna",
+      "artist": "Basshunter",
+      "title": "Boten Anna",
+      "year": 2006,
+      "deezerId": 735670,
+      "search": "Basshunter Boten Anna"
+    },
+    {
+      "id": "peter-bjorn-and-john-young-folks",
+      "artist": "Peter Bjorn and John",
+      "title": "Young Folks",
+      "year": 2006,
+      "deezerId": 4194903,
+      "search": "Peter Bjorn and John Young Folks"
+    },
+    {
+      "id": "kent-ingenting",
+      "artist": "Kent",
+      "title": "Ingenting",
+      "year": 2007,
+      "deezerId": 4761434,
+      "search": "Kent Ingenting"
+    },
+    {
+      "id": "timbuktu-det-loser-sig",
+      "artist": "Timbuktu",
+      "title": "Det löser sig",
+      "year": 2007,
+      "deezerId": 583357102,
+      "search": "Timbuktu Det löser sig"
+    },
+    {
+      "id": "charlotte-perrelli-hero",
+      "artist": "Charlotte Perrelli",
+      "title": "Hero",
+      "year": 2008,
+      "deezerId": 1088967,
+      "search": "Charlotte Perrelli Hero"
+    },
+    {
+      "id": "agnes-release-me",
+      "artist": "Agnes",
+      "title": "Release Me",
+      "year": 2008,
+      "deezerId": 76561588,
+      "search": "Agnes Release Me"
+    },
+    {
+      "id": "mando-diao-dance-with-somebody",
+      "artist": "Mando Diao",
+      "title": "Dance with Somebody",
+      "year": 2009,
+      "deezerId": 2271172807,
+      "search": "Mando Diao Dance with Somebody"
+    },
+    {
+      "id": "miss-li-dancing-the-whole-way-home",
+      "artist": "Miss Li",
+      "title": "Dancing the Whole Way Home",
+      "year": 2009,
+      "deezerId": 826839612,
+      "search": "Miss Li Dancing the Whole Way Home"
+    },
+    {
+      "id": "robyn-call-your-girlfriend",
+      "artist": "Robyn",
+      "title": "Call Your Girlfriend",
+      "year": 2011,
+      "deezerId": 942969832,
+      "search": "Robyn Call Your Girlfriend"
+    },
+    {
+      "id": "avicii-levels",
+      "artist": "Avicii",
+      "title": "Levels",
+      "year": 2011,
+      "deezerId": 14383880,
+      "search": "Avicii Levels"
+    },
+    {
+      "id": "swedish-house-mafia-save-the-world",
+      "artist": "Swedish House Mafia",
+      "title": "Save the World",
+      "year": 2011,
+      "deezerId": 11234004,
+      "search": "Swedish House Mafia Save the World"
+    },
+    {
+      "id": "lykke-li-i-follow-rivers",
+      "artist": "Lykke Li",
+      "title": "I Follow Rivers",
+      "year": 2011,
+      "deezerId": 1417422022,
+      "search": "Lykke Li I Follow Rivers"
+    },
+    {
+      "id": "veronica-maggio-satan-i-gatan",
+      "artist": "Veronica Maggio",
+      "title": "Satan i gatan",
+      "year": 2011,
+      "deezerId": 44112881,
+      "search": "Veronica Maggio Satan i gatan"
+    },
+    {
+      "id": "eric-saade-popular",
+      "artist": "Eric Saade",
+      "title": "Popular",
+      "year": 2011,
+      "deezerId": 76458291,
+      "search": "Eric Saade Popular"
+    },
+    {
+      "id": "first-aid-kit-emmylou",
+      "artist": "First Aid Kit",
+      "title": "Emmylou",
+      "year": 2012,
+      "deezerId": 57836541,
+      "search": "First Aid Kit Emmylou"
+    },
+    {
+      "id": "danny-saucedo-amazing",
+      "artist": "Danny Saucedo",
+      "title": "Amazing",
+      "year": 2012,
+      "deezerId": 26844811,
+      "search": "Danny Saucedo Amazing"
+    },
+    {
+      "id": "avicii-hey-brother",
+      "artist": "Avicii",
+      "title": "Hey Brother",
+      "year": 2013,
+      "deezerId": 70266758,
+      "search": "Avicii Hey Brother"
+    },
+    {
+      "id": "zara-larsson-uncover",
+      "artist": "Zara Larsson",
+      "title": "Uncover",
+      "year": 2013,
+      "deezerId": 93194632,
+      "search": "Zara Larsson Uncover"
+    },
+    {
+      "id": "tove-lo-habits-stay-high",
+      "artist": "Tove Lo",
+      "title": "Habits (Stay High)",
+      "year": 2014,
+      "deezerId": 84669141,
+      "search": "Tove Lo Habits (Stay High)"
+    },
+    {
+      "id": "benjamin-ingrosso-dance-you-off",
+      "artist": "Benjamin Ingrosso",
+      "title": "Dance You Off",
+      "year": 2018,
+      "deezerId": 972104492,
+      "search": "Benjamin Ingrosso Dance You Off"
+    },
+    {
+      "id": "cornelia-jakobs-hold-me-closer",
+      "artist": "Cornelia Jakobs",
+      "title": "Hold Me Closer",
+      "year": 2022,
+      "deezerId": 1635675002,
+      "search": "Cornelia Jakobs Hold Me Closer"
+    },
+    {
+      "id": "loreen-tattoo",
+      "artist": "Loreen",
+      "title": "Tattoo",
+      "year": 2023,
+      "deezerId": 2166864777,
+      "search": "Loreen Tattoo"
+    }
+  ]
+}

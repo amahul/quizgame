@@ -48,7 +48,7 @@ const only = (keys: Partial<Record<RoundKey, number>>, extra: Partial<GameSetup>
 
 const ctx = (packs: Pack[], extra: Partial<PlanContext> = {}): PlanContext => ({
   packs,
-  used: new Set(),
+  used: new Map(),
   playerCount: 4,
   random: () => 0.5,
   ...extra,
@@ -57,11 +57,33 @@ const ctx = (packs: Pack[], extra: Partial<PlanContext> = {}): PlanContext => ({
 describe('pickItems', () => {
   it('prefers unused items and only then reuses old ones', () => {
     const pack = trivia('t', 'sverige', 5)
-    const used = new Set(['t/q0', 't/q1', 't/q2'].map(String))
+    const used = new Map(['t/q0', 't/q1', 't/q2'].map((key) => [key, 100]))
     const picked = pickItems([pack], 4, () => true, ctx([pack], { used }))
     const ids = picked.map((p) => p.item.id)
     expect(ids.slice(0, 2).sort()).toEqual(['q3', 'q4'])
     expect(ids).toHaveLength(4)
+  })
+
+  it('reuses the items that have rested longest first', () => {
+    const pack = trivia('t', 'sverige', 6)
+    // q0 and q1 last game, q2 and q3 the game before, q4 and q5 long ago.
+    const used = new Map([['t/q0', 300], ['t/q1', 300], ['t/q2', 200], ['t/q3', 200], ['t/q4', 0], ['t/q5', 0]])
+    for (let seed = 0; seed < 5; seed++) {
+      let s = seed
+      const random = () => ((s = (s * 9301 + 49297) % 233280) / 233280)
+      const ids = pickItems([pack], 4, () => true, ctx([pack], { used, random })).map((p) => p.item.id)
+      expect(ids.slice(0, 2).sort()).toEqual(['q4', 'q5'])
+      expect(ids.slice(2).sort()).toEqual(['q2', 'q3'])
+    }
+  })
+
+  it('takes fresh items from every pack before reusing any', () => {
+    const a = themes('a', 2)
+    const b = themes('b', 2)
+    const used = new Map([['a/w0', 0], ['a/w1', 0]])
+    const picked = pickItems([a, b], 3, () => true, ctx([a, b], { used }))
+    expect(picked.slice(0, 2).map((p) => p.pack.id)).toEqual(['b', 'b'])
+    expect(picked[2].pack.id).toBe('a')
   })
 
   it('alternates between packs so themes mix', () => {
@@ -190,16 +212,17 @@ describe('buildGamePlan', () => {
 
   it('builds every round of Klassisk kväll from the real catalog', () => {
     const plan = buildGamePlan(presetSetup('classic'), ctx([...catalog]))
-    expect(plan.rounds.map((r) => r.titleKey)).toEqual(['trivia', 'closest', 'pass', 'proverbs', 'themes', 'musicRace', 'musicBuzzer'])
+    expect(plan.rounds.map((r) => r.titleKey)).toEqual(['trivia', 'closest', 'geo', 'pass', 'proverbs', 'themes', 'musicRace', 'musicBuzzer'])
   })
 
   it('test mode gives every round exactly one question, Skicka vidare included', () => {
     const plan = buildGamePlan(testRunSetup(presetSetup('classic')), ctx([...catalog], { playerCount: 1 }))
-    expect(plan.rounds).toHaveLength(7)
+    expect(plan.rounds).toHaveLength(8)
     const sizes = plan.rounds.map((r) => {
       switch (r.type) {
         case 'trivia':
         case 'closest':
+        case 'geo':
         case 'pass':
           return r.questions.length
         case 'letters':
@@ -210,7 +233,7 @@ describe('buildGamePlan', () => {
           return r.tracks.length
       }
     })
-    expect(sizes).toEqual([1, 1, 1, 1, 1, 1, 1])
+    expect(sizes).toEqual([1, 1, 1, 1, 1, 1, 1, 1])
   })
 
   it('Bara Sverige only picks Swedish content', () => {
@@ -223,6 +246,43 @@ describe('buildGamePlan', () => {
     })
     expect(new Set(regions)).toEqual(new Set(['sverige']))
     expect(plan.rounds.length).toBeGreaterThanOrEqual(5)
+  })
+
+  it('turns geo items into questions with a Commons image and the pack map', () => {
+    const pack: Pack = {
+      id: 'geo-test',
+      name: 'Geo',
+      roundType: 'geo',
+      map: 'sverige',
+      language: 'sv',
+      region: 'sverige',
+      difficulty: 'medium',
+      items: [
+        { id: 'a', place: 'Kalmar slott', lat: 56.66, lng: 16.36, commonsFile: 'Kalmar slott frontal.jpg', author: 'M', license: 'CC BY-SA 3.0', hint: 'Ett slott' },
+      ],
+    }
+    const plan = buildGamePlan(only({ geo: 3 }), ctx([pack]))
+    expect(plan.rounds).toEqual([
+      {
+        type: 'geo',
+        titleKey: 'geo',
+        questions: [
+          {
+            image: {
+              src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kalmar_slott_frontal.jpg?width=1920',
+              author: 'M',
+              license: 'CC BY-SA 3.0',
+            },
+            answer: { lat: 56.66, lng: 16.36 },
+            place: 'Kalmar slott',
+            map: 'sverige',
+            hint: 'Ett slott',
+            fact: undefined,
+          },
+        ],
+      },
+    ])
+    expect(plan.picked).toEqual(['geo-test/a'])
   })
 
   it('uses stable usage keys', () => {

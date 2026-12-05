@@ -6,6 +6,7 @@ import { isFinalRound, standings } from '../game/game'
 import type { RoomState } from '../game/lobby'
 import { strings } from '../i18n'
 import { ClosestHost } from '../rounds/closest/ClosestHost'
+import { GeoHost, preloadGeoImage } from '../rounds/geo/GeoHost'
 import { LettersHost } from '../rounds/letters/LettersHost'
 import { BuzzerHost } from '../rounds/music-buzzer/BuzzerHost'
 import { MusicRaceHost } from '../rounds/music-race/MusicRaceHost'
@@ -35,6 +36,9 @@ export function GameScreen() {
   useEffect(() => {
     if (firstTrack) loadClip(firstTrack).catch(() => {})
   }, [firstTrack])
+  // Likewise the first photo of an upcoming "Var ligger det?" round.
+  const firstImage = game.stage !== 'round' && upcoming?.type === 'geo' ? upcoming.questions[0]?.image : undefined
+  useEffect(() => preloadGeoImage(firstImage), [firstImage])
 
   return (
     <>
@@ -59,6 +63,8 @@ function StageView({ room }: { room: RoomState }) {
           return <TriviaHost state={round.state} players={room.players} />
         case 'closest':
           return <ClosestHost state={round.state} players={room.players} />
+        case 'geo':
+          return <GeoHost state={round.state} players={room.players} />
         case 'pass':
           return <PassHost state={round.state} players={room.players} />
         case 'letters':

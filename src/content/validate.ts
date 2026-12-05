@@ -1,6 +1,7 @@
 // Validates raw pack data: schema errors, duplicate ids, duplicate questions and
 // items marked `verify`. Pure, so both the tests and `npm run validate-content` use it.
 import { normalizeAnswer } from '../game/matcher'
+import { MAPS } from '../rounds/geo/geo'
 import { packSchema, type Pack, type PackItem } from './schema'
 
 export interface RawPack {
@@ -31,6 +32,10 @@ function itemKey(pack: Pack, item: PackItem): string {
     case 'music': {
       const { artist, title } = item as { artist: string; title: string }
       return normalizeAnswer(`${artist} ${title}`)
+    }
+    case 'geo': {
+      const { commonsFile, imageUrl } = item as { commonsFile?: string; imageUrl?: string }
+      return commonsFile ?? imageUrl ?? ''
     }
   }
 }
@@ -72,6 +77,13 @@ export function validatePacks(raw: readonly RawPack[]): ValidationReport {
         if (deezerId !== undefined) {
           if (deezerIds.has(deezerId)) report.errors.push(`${source}: deezerId ${deezerId} also used by ${deezerIds.get(deezerId)}`)
           deezerIds.set(deezerId, where)
+        }
+      }
+      if (pack.roundType === 'geo') {
+        const { lat, lng } = item as { lat: number; lng: number }
+        const { west, east, south, north } = MAPS[pack.map].bounds
+        if (lng < west || lng > east || lat < south || lat > north) {
+          report.errors.push(`${where}: ${lat}, ${lng} is outside the ${pack.map} map`)
         }
       }
       if (pack.roundType === 'trivia') {

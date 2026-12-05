@@ -1,0 +1,362 @@
+{
+  "id": "geo-sverige",
+  "name": "Var ligger det? – Sverige",
+  "roundType": "geo",
+  "map": "sverige",
+  "language": "sv",
+  "region": "sverige",
+  "difficulty": "medium",
+  "description": "Slott, kyrkor, fjäll och kust – från Skåne till Treriksröset.",
+  "items": [
+    {
+      "id": "vasamuseet",
+      "place": "Vasamuseet, Stockholm",
+      "lat": 59.3281,
+      "lng": 18.0914,
+      "commonsFile": "Vasa Museum building view from the sea (3).jpg",
+      "author": "Hanay",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stockholms-slott",
+      "place": "Stockholms slott",
+      "lat": 59.3267,
+      "lng": 18.0717,
+      "commonsFile": "Stockholms slott (Stockholm Palace) (24831039126).jpg",
+      "author": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "uppsala-domkyrka",
+      "place": "Uppsala domkyrka",
+      "lat": 59.8581,
+      "lng": 17.6333,
+      "commonsFile": "Uppsala domkyrka, flygbild (cropped).jpg",
+      "author": "Kateryna Baiduzha",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "drottningholms-slott",
+      "place": "Drottningholms slott, Ekerö",
+      "lat": 59.3217,
+      "lng": 17.8864,
+      "commonsFile": "Drottningholm Palace (by Pudelek) 3.jpg",
+      "author": "Pudelek",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "turning-torso",
+      "place": "Turning Torso, Malmö",
+      "lat": 55.6133,
+      "lng": 12.9764,
+      "commonsFile": "19-07-12-Malmö-DJI 0765-Turning-Torso-RalfR.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY-SA 1.0 fi",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kalmar-slott",
+      "place": "Kalmar slott",
+      "lat": 56.6581,
+      "lng": 16.3553,
+      "commonsFile": "Kalmar slott frontal.jpg",
+      "author": "Martin Grädler",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "visby-ringmur",
+      "place": "Visby ringmur, Gotland",
+      "lat": 57.6403,
+      "lng": 18.2944,
+      "commonsFile": "Sweden 2018-08-07 (44439123494).jpg",
+      "author": "Guillaume Baviere",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "feskekorka",
+      "place": "Feskekôrka, Göteborg",
+      "lat": 57.701,
+      "lng": 11.9578,
+      "commonsFile": "00 3022 Göteborg - Markthallen.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lunds-domkyrka",
+      "place": "Lunds domkyrka",
+      "lat": 55.7042,
+      "lng": 13.1936,
+      "commonsFile": "Domkyrkan in Lund.jpg",
+      "author": "Vitold Muratov",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "globen",
+      "place": "Globen (Avicii Arena), Stockholm",
+      "lat": 59.2936,
+      "lng": 18.0833,
+      "commonsFile": "Globen från Hammarbybacken, 2016.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "olandsbron",
+      "place": "Ölandsbron, Kalmar",
+      "lat": 56.675,
+      "lng": 16.4167,
+      "commonsFile": "Ölandsbron 02.JPG",
+      "author": "Bernt Fransson,Lindås",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "falu-koppargruva",
+      "place": "Falu gruva, Falun",
+      "lat": 60.6004,
+      "lng": 15.6157,
+      "commonsFile": "Falun Gruvmuseum 2010.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gripsholms-slott",
+      "place": "Gripsholms slott, Mariefred",
+      "lat": 59.2561,
+      "lng": 17.2192,
+      "commonsFile": "Gripsholms slott view2.jpg",
+      "author": "Xauxa Håkan Svensson",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kiruna-kyrka",
+      "place": "Kiruna kyrka",
+      "lat": 67.852,
+      "lng": 20.233,
+      "commonsFile": "Kiruna church 2009 0.JPG",
+      "author": "Rünno",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vadstena-slott",
+      "place": "Vadstena slott",
+      "lat": 58.446,
+      "lng": 14.8836,
+      "commonsFile": "Vadstena.slottet.jpg",
+      "author": "Alexandru Baboş Albabos",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "borgholms-slottsruin",
+      "place": "Borgholms slottsruin, Öland",
+      "lat": 56.8706,
+      "lng": 16.6433,
+      "commonsFile": "Borgholm castle ruin.jpg",
+      "author": "Håkan Dahlström",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lacko-slott",
+      "place": "Läckö slott, Kållandsö",
+      "lat": 58.675,
+      "lng": 13.22,
+      "commonsFile": "0283Läckö slott.jpg",
+      "author": "L.G.foto",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skansen-kronan",
+      "place": "Skansen Kronan, Göteborg",
+      "lat": 57.696,
+      "lng": 11.9553,
+      "commonsFile": "Skansen Kronan, Göteborg.JPG",
+      "author": "Leffe00",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "karlstens-fastning",
+      "place": "Karlstens fästning, Marstrand",
+      "lat": 57.8861,
+      "lng": 11.5783,
+      "commonsFile": "Carlstens Fastning Flygfoto.JPG",
+      "author": "Jenbuc",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ales-stenar",
+      "place": "Ales stenar, Kåseberga",
+      "lat": 55.3827,
+      "lng": 14.0544,
+      "commonsFile": "Ales stenar bred.jpg",
+      "author": "Fred J",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "hogakustenbron",
+      "place": "Högakustenbron",
+      "lat": 62.7978,
+      "lng": 17.9386,
+      "commonsFile": "00 2742 Kramfors Sweden - Suspension bridge Högakustenbron.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "smogen",
+      "place": "Smögenbryggan, Smögen",
+      "lat": 58.3557,
+      "lng": 11.2231,
+      "commonsFile": "Smögenbryggan 2016.jpg",
+      "author": "Kuriosatempel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "orebro-slott",
+      "place": "Örebro slott",
+      "lat": 59.2739,
+      "lng": 15.2153,
+      "commonsFile": "Orebro slott 2010.JPG",
+      "author": "Dada.cudla",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "glimmingehus",
+      "place": "Glimmingehus, Österlen",
+      "lat": 55.5008,
+      "lng": 14.2308,
+      "commonsFile": "Glimmingehus c-m 2.jpg",
+      "author": "C-M",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kebnekaise",
+      "place": "Kebnekaise",
+      "lat": 67.8833,
+      "lng": 18.55,
+      "commonsFile": "Kebnekaise view from Tuolpagorni.jpg",
+      "author": "Mg-k",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "gammelstads-kyrkstad",
+      "place": "Gammelstads kyrkstad, Luleå",
+      "lat": 65.6461,
+      "lng": 22.0286,
+      "commonsFile": "Gammelstad.jpg",
+      "author": "Svdmolen",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "treriksroset",
+      "place": "Treriksröset",
+      "lat": 69.06,
+      "lng": 20.5486,
+      "commonsFile": "Cairn des trois royaumes - close up.jpg",
+      "author": "Azerty197666",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "sarek",
+      "place": "Sarek nationalpark",
+      "lat": 67.2883,
+      "lng": 17.6691,
+      "commonsFile": "Sarek aerial 1.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "fjallbacka",
+      "place": "Fjällbacka",
+      "lat": 58.5969,
+      "lng": 11.2867,
+      "commonsFile": "Fjällbacka von oben.jpg",
+      "author": "F.A.E.",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "varbergs-fastning",
+      "place": "Varbergs fästning",
+      "lat": 57.1043,
+      "lng": 12.2416,
+      "commonsFile": "Varberg Fortress, Halland, Sweden (10974928675).jpg",
+      "author": "Riksantikvarieämbetet",
+      "license": "Public domain",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kullens-fyr",
+      "place": "Kullens fyr, Kullaberg",
+      "lat": 56.301,
+      "lng": 12.4515,
+      "commonsFile": "Kullens fyr 2.jpg",
+      "author": "David Castor",
+      "license": "CC0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bergs-slussar",
+      "place": "Bergs slussar, Göta kanal",
+      "lat": 58.486,
+      "lng": 15.5313,
+      "commonsFile": "Bergs slussar.JPG",
+      "author": "Artifex",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tannforsen",
+      "place": "Tännforsen, Jämtland",
+      "lat": 63.445,
+      "lng": 12.7403,
+      "commonsFile": "Tannforsen.jpg",
+      "author": "Wigulf",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lapporten",
+      "place": "Lapporten, Abisko",
+      "lat": 68.2682,
+      "lng": 18.9768,
+      "commonsFile": "Lapporten as seen over Torneträsk from Björkliden, Kiruna, Norrbottens län, Sweden, 2022 June.jpg",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kungsholms-fort",
+      "place": "Kungsholms fort, Karlskrona",
+      "lat": 56.108,
+      "lng": 15.5888,
+      "commonsFile": "KungsholmsFortKarlskrona2.JPG",
+      "author": "Patrik Nylin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    }
+  ]
+}
