@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { distanceKm, fullWindow, isLatLng, MAP_IDS, MAPS, MAX_ZOOM, mapSize, project, unproject, windowAround, zoomWindow } from './geo'
+import { distanceKm, fullWindow, isLatLng, MAP_IDS, MAPS, mapSize, onMap, project, unproject, windowAround, zoomWindow } from './geo'
 
 const stockholm = { lat: 59.3293, lng: 18.0686 }
 const goteborg = { lat: 57.7089, lng: 11.9746 }
@@ -34,6 +34,18 @@ describe('projection', () => {
     expect(corner.y).toBeCloseTo(height, 0)
   })
 
+  it('the world map wraps past 180°', () => {
+    const chukotka = { lat: 66, lng: -172 }
+    const kamchatka = { lat: 56, lng: 160 }
+    const alaska = { lat: 64, lng: -165 }
+    expect(project('varlden', chukotka).x).toBeGreaterThan(project('varlden', kamchatka).x)
+    expect(project('varlden', alaska).x).toBeLessThan(20)
+    expect(unproject('varlden', project('varlden', chukotka)).lng).toBeCloseTo(-172, 9)
+    expect(onMap('varlden', chukotka)).toBe(true)
+    expect(onMap('varlden', { lat: -75, lng: 0 })).toBe(false)
+    expect(onMap('europa', { lat: 50, lng: -30 })).toBe(false)
+  })
+
   it('draws Sweden taller than wide and puts the north at the top', () => {
     const { width, height } = mapSize('sverige')
     expect(height).toBeGreaterThan(width)
@@ -65,11 +77,12 @@ describe('map windows', () => {
     expect((around.y - zoomed.y) / zoomed.height).toBeCloseTo(around.y / full.height, 6)
   })
 
-  it('never zooms out past the whole map or in past MAX_ZOOM', () => {
-    expect(zoomWindow('sverige', full, 0.5, { x: 500, y: 500 })).toEqual(full)
-    let win = full
-    for (let i = 0; i < 10; i++) win = zoomWindow('sverige', win, 2, { x: 500, y: 500 })
-    expect(win.width).toBeCloseTo(full.width / MAX_ZOOM, 6)
+  it.each(MAP_IDS)('never zooms out past the whole %s map or in past its maxZoom', (id) => {
+    const whole = fullWindow(id)
+    expect(zoomWindow(id, whole, 0.5, { x: 500, y: 500 })).toEqual(whole)
+    let win = whole
+    for (let i = 0; i < 10; i++) win = zoomWindow(id, win, 2, { x: 500, y: 300 })
+    expect(win.width).toBeCloseTo(whole.width / MAPS[id].maxZoom, 6)
   })
 
   it('stays inside the map when panned past an edge', () => {

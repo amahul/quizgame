@@ -19,6 +19,9 @@ export function backgroundTrackFor(room: RoomState | null, building: boolean): B
       return round.state.stage === 'question' && round.state.revealAt === null ? 'question' : null
     case 'pass':
       return round.state.stage === 'choosing' || round.state.stage === 'answering' ? 'question' : null
+    case 'survey':
+      // Keeps playing through the short verdicts between turns.
+      return round.state.stage === 'answering' || round.state.stage === 'verdict' ? 'question' : null
     default:
       return null
   }

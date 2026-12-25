@@ -165,21 +165,8 @@ function PlayerStatus({ player, status }: { player: Player; status: 'open' | 'co
   return (
     <motion.li
       animate={status === 'open' ? { opacity: player.connected ? 0.6 : 0.25 } : { opacity: 1, scale: [1, 1.25, 1] }}
-      className="relative"
     >
-      <div className={status === 'locked' ? 'grayscale' : ''}>
-        <AvatarBadge avatar={player.avatar} size={64} />
-      </div>
-      {status !== 'open' && (
-        <span
-          aria-hidden
-          className={`absolute -right-1 -bottom-1 flex h-8 w-8 items-center justify-center rounded-full text-lg shadow ${
-            status === 'correct' ? 'bg-emerald-600' : 'bg-slate-700'
-          }`}
-        >
-          {status === 'correct' ? '✓' : '🔒'}
-        </span>
-      )}
+      <AvatarBadge avatar={player.avatar} size={64} result={status === 'open' ? undefined : status === 'correct' ? 'correct' : 'wrong'} />
     </motion.li>
   )
 }

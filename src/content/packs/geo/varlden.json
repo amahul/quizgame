@@ -1,0 +1,632 @@
+{
+  "id": "geo-varlden",
+  "name": "Var ligger det? – Världen",
+  "roundType": "geo",
+  "map": "varlden",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "medium",
+  "description": "Kända byggnader och naturplatser från hela världen.",
+  "items": [
+    {
+      "id": "golden-gate-bron",
+      "place": "Golden Gate-bron, San Francisco",
+      "lat": 37.8197,
+      "lng": -122.4786,
+      "commonsFile": "GoldenGateBridge-001.jpg",
+      "author": "Rich Niewiroski Jr.",
+      "license": "CC BY 2.5",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cheopspyramiden",
+      "place": "Cheopspyramiden, Giza",
+      "lat": 29.9792,
+      "lng": 31.1342,
+      "commonsFile": "Great Pyramid of Giza - Pyramid of Khufu.jpg",
+      "author": "Douwe C. van der Zee",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "frihetsgudinnan",
+      "place": "Frihetsgudinnan, New York",
+      "lat": 40.6892,
+      "lng": -74.0444,
+      "commonsFile": "Statue of Liberty and a sightseeing boat, Liberty Island, New York.jpg",
+      "author": "Christian David",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mount-everest",
+      "place": "Mount Everest, Nepal/Kina",
+      "lat": 27.9881,
+      "lng": 86.925,
+      "commonsFile": "Mount Everest as seen from Drukair2 PLW edit.jpg",
+      "author": "shrimpo1967, bearbetad av Papa Lima Whiskey 2",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "petra",
+      "place": "Petra, Jordanien",
+      "lat": 30.3289,
+      "lng": 35.4403,
+      "commonsFile": "The Treasury, Petra, Jordan5.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "grand-canyon",
+      "place": "Grand Canyon, USA",
+      "lat": 36.0975,
+      "lng": -112.0953,
+      "commonsFile": "Grand Canyon view from Pima Point 2010.jpg",
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "iguazufallen",
+      "place": "Iguazúfallen, Argentina/Brasilien",
+      "lat": -25.6953,
+      "lng": -54.4367,
+      "commonsFile": "Aerial Foz de Iguaçu 26 Nov 2005.jpg",
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "niagarafallen",
+      "place": "Niagarafallen, USA/Kanada",
+      "lat": 43.08,
+      "lng": -79.071,
+      "commonsFile": "Niagara Falls USA Canada from Skylon Tower on 2002-05-28, full size.jpg",
+      "author": "Robert F. Tobler",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "forbjudna-staden",
+      "place": "Förbjudna staden, Peking",
+      "lat": 39.9158,
+      "lng": 116.3908,
+      "commonsFile": "Hall of Supreme Harmony (20241127120000).jpg",
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "machu-picchu",
+      "place": "Machu Picchu, Peru",
+      "lat": -13.1633,
+      "lng": -72.5456,
+      "commonsFile": "80 - Machu Picchu - Juin 2009 - edit.jpg",
+      "author": "Martin St-Amant (S23678)",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "taj-mahal",
+      "place": "Taj Mahal, Agra",
+      "lat": 27.175,
+      "lng": 78.0419,
+      "commonsFile": "Taj Mahal (Edited).jpeg",
+      "author": "Yann, bearbetad av Jim Carter",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "taffelberget",
+      "place": "Taffelberget, Kapstaden",
+      "lat": -33.9622,
+      "lng": 18.4135,
+      "commonsFile": "Table Mountain DanieVDM.jpg",
+      "author": "Danie van der Merwe",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "old-faithful",
+      "place": "Gejsern Old Faithful, Yellowstone",
+      "lat": 44.4605,
+      "lng": -110.8281,
+      "commonsFile": "Yellowstone National Park (WY, USA), Old Faithful Geyser -- 2022 -- 2599.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mount-rushmore",
+      "place": "Mount Rushmore, South Dakota",
+      "lat": 43.8789,
+      "lng": -103.4592,
+      "commonsFile": "Mount Rushmore detail view (100MP).jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "victoriafallen",
+      "place": "Victoriafallen, Zambia/Zimbabwe",
+      "lat": -17.9248,
+      "lng": 25.8581,
+      "commonsFile": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "angelfallen",
+      "place": "Angelfallen, Venezuela",
+      "lat": 5.9701,
+      "lng": -62.5362,
+      "commonsFile": "SaltoAngel4.jpg",
+      "author": "Paulo Capiotti",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "abu-simbel",
+      "place": "Abu Simbel, Egypten",
+      "lat": 22.3369,
+      "lng": 31.6256,
+      "commonsFile": "Großer Tempel (Abu Simbel) 31.jpg",
+      "author": "Olaf Tausch",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "moai-pasken",
+      "place": "Moaistatyerna, Påskön",
+      "lat": -27.1142,
+      "lng": -109.364,
+      "commonsFile": "Ahu Tongariki.jpg",
+      "author": "Rivi",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "potalapalatset",
+      "place": "Potalapalatset, Lhasa",
+      "lat": 29.6578,
+      "lng": 91.1169,
+      "commonsFile": "Potala.jpg",
+      "author": "Ondřej Žváček",
+      "license": "CC BY 2.5",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lalibela",
+      "place": "Sankt Görans klippkyrka, Lalibela, Etiopien",
+      "lat": 12.0316,
+      "lng": 39.0411,
+      "commonsFile": "Lalibela, san giorgio, esterno 24.jpg",
+      "author": "Sailko",
+      "license": "CC BY 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "monument-valley",
+      "place": "Monument Valley, USA",
+      "lat": 36.9833,
+      "lng": -110.1,
+      "commonsFile": "Forrest Gump Point Monument Valley November 2018 001.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "djenne",
+      "place": "Stora moskén i Djenné, Mali",
+      "lat": 13.9053,
+      "lng": -4.5556,
+      "commonsFile": "Great Mosque of Djenné 1.jpg",
+      "author": "Andy Gilham",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "burj-khalifa",
+      "place": "Burj Khalifa, Dubai",
+      "lat": 25.1972,
+      "lng": 55.2742,
+      "commonsFile": "Dubai skyline 2015 (crop).jpg",
+      "author": "Tim.Reckmann",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kristusstatyn",
+      "place": "Kristusstatyn, Rio de Janeiro",
+      "lat": -22.9519,
+      "lng": -43.2105,
+      "commonsFile": "Christ the Redeemer - Cristo Redentor.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de",
+      "difficulty": "easy"
+    },
+    {
+      "id": "perito-moreno",
+      "place": "Perito Moreno-glaciären, Argentina",
+      "lat": -50.4932,
+      "lng": -73.128,
+      "commonsFile": "Perito Moreno Glacier 2023.jpg",
+      "author": "Fernando",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ait-benhaddou",
+      "place": "Aït Benhaddou, Marocko",
+      "lat": 31.05,
+      "lng": -7.1333,
+      "commonsFile": "Ait Ben Haddou 3.jpg",
+      "author": "Wonker",
+      "license": "CC BY 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "kinesiska-muren",
+      "place": "Kinesiska muren, norr om Peking",
+      "lat": 40.4314,
+      "lng": 116.5644,
+      "commonsFile": "Badaling China Great-Wall-of-China-06.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sossusvlei",
+      "place": "Sanddynerna vid Sossusvlei, Namibia",
+      "lat": -24.7398,
+      "lng": 15.2877,
+      "commonsFile": "2011-02-09 066.JPG",
+      "author": "Anagoria",
+      "license": "CC BY 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "baobaballen",
+      "place": "Baobaballén, Madagaskar",
+      "lat": -20.2508,
+      "lng": 44.4183,
+      "commonsFile": "The Avenue of the Baobabs in Madagascar near the city of Morondava at sunrise (34).jpg",
+      "author": "Hanay",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "chichen-itza",
+      "place": "Chichén Itzá, Mexiko",
+      "lat": 20.6831,
+      "lng": -88.5686,
+      "commonsFile": "Chichen Itza 3.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gyllene-templet",
+      "place": "Gyllene templet, Amritsar",
+      "lat": 31.62,
+      "lng": 74.8767,
+      "commonsFile": "Hamandir Sahib (Golden Temple).jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cn-tower",
+      "place": "CN Tower, Toronto",
+      "lat": 43.6428,
+      "lng": -79.3871,
+      "commonsFile": "CN Tower from Puente de Luz, Toronto, Ontario, 2025-08-25 01.jpg",
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "operahuset-sydney",
+      "place": "Operahuset, Sydney",
+      "lat": -33.8571,
+      "lng": 151.2149,
+      "commonsFile": "00 1375 Sydney Opera House (Australia).jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "santorini",
+      "place": "Santorini, Grekland",
+      "lat": 36.415,
+      "lng": 25.4325,
+      "commonsFile": "Santoríni aerial.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "fuji",
+      "place": "Fuji, Japan",
+      "lat": 35.3606,
+      "lng": 138.7275,
+      "commonsFile": "Kodaki fuji frm shojinko refurb.jpg",
+      "author": "名古屋太郎, bearbetad av Hannes_24",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gateway-arch",
+      "place": "Gateway Arch, Saint Louis",
+      "lat": 38.6246,
+      "lng": -90.185,
+      "commonsFile": "St Louis Gateway Arch.jpg",
+      "author": "Bev Sykes",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kappadokien",
+      "place": "Kappadokien, Turkiet",
+      "lat": 38.6706,
+      "lng": 34.8392,
+      "commonsFile": "View from Lovers Hill 04.jpg",
+      "author": "DerinGök",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "teotihuacan",
+      "place": "Solpyramiden, Teotihuacán, Mexiko",
+      "lat": 19.6925,
+      "lng": -98.8439,
+      "commonsFile": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
+      "author": "Hdlrosa",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "persepolis",
+      "place": "Persepolis, Iran",
+      "lat": 29.935,
+      "lng": 52.89,
+      "commonsFile": "Gate of All Nations, Persepolis.jpg",
+      "author": "Alborzagros",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "petronas-towers",
+      "place": "Petronas Towers, Kuala Lumpur",
+      "lat": 3.1578,
+      "lng": 101.7117,
+      "commonsFile": "Kuala Lumpur - panoramio (18).jpg",
+      "author": "AwOiSoAk KaOsIoWa",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "uluru",
+      "place": "Uluru (Ayers Rock), Australien",
+      "lat": -25.345,
+      "lng": 131.0361,
+      "commonsFile": "Sunset at Uluru on July 30, 2005.jpg",
+      "author": "Thomas Schoch",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tolv-apostlarna",
+      "place": "Tolv apostlarna, Australien",
+      "lat": -38.6406,
+      "lng": 143.0494,
+      "commonsFile": "12 Apostles Victoria Sunset.jpg",
+      "author": "Leonard Koh",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "terrakottaarmen",
+      "place": "Terrakottaarmén, Xi'an",
+      "lat": 34.385,
+      "lng": 109.2731,
+      "commonsFile": "Terracotta Army, View of Pit 1.jpg",
+      "author": "Jmhullot",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tikal",
+      "place": "Tikal, Guatemala",
+      "lat": 17.2221,
+      "lng": -89.6236,
+      "commonsFile": "Tikal 3.jpg",
+      "author": "Mundo Maya",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "angkor-wat",
+      "place": "Angkor Wat, Kambodja",
+      "lat": 13.4125,
+      "lng": 103.8667,
+      "commonsFile": "Angkor Wat.jpg",
+      "author": "Bjørn Christian Tørrissen",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ha-long-bukten",
+      "place": "Ha Long-bukten, Vietnam",
+      "lat": 20.9,
+      "lng": 107.2,
+      "commonsFile": "Halong Bay in Vietnam.jpg",
+      "author": "Thomas Hirsch / User:Ravn",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bagan",
+      "place": "Bagan, Myanmar",
+      "lat": 21.1725,
+      "lng": 94.86,
+      "commonsFile": "Old Bagan, Myanmar, Bagan plains at sunset.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "borobudur",
+      "place": "Borobudur, Java",
+      "lat": -7.6079,
+      "lng": 110.2038,
+      "commonsFile": "Borobudur-Nothwest-view.jpg",
+      "author": "Gunawan Kartapranata",
+      "license": "Public domain",
+      "difficulty": "hard"
+    },
+    {
+      "id": "space-needle",
+      "place": "Space Needle, Seattle",
+      "lat": 47.6204,
+      "lng": -122.3491,
+      "commonsFile": "Seattle, October 6, 2023 - 60.jpg",
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "chocolate-hills",
+      "place": "Chocolate Hills, Filippinerna",
+      "lat": 9.9167,
+      "lng": 124.1667,
+      "commonsFile": "Chocolate Hills overview.JPG",
+      "author": "P199",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "milford-sound",
+      "place": "Milford Sound, Nya Zeeland",
+      "lat": -44.6167,
+      "lng": 167.8667,
+      "commonsFile": "MilfordSound.jpg",
+      "author": "Wikikiwiman",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "itsukushima",
+      "place": "Itsukushimas toriiport, Japan",
+      "lat": 34.2958,
+      "lng": 132.3201,
+      "commonsFile": "Itsukushima Gate.jpg",
+      "author": "JordyMeow",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "registan",
+      "place": "Registan, Samarkand",
+      "lat": 39.6547,
+      "lng": 66.9756,
+      "commonsFile": "Registan 01.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "moraine-lake",
+      "place": "Moraine Lake, Kanada",
+      "lat": 51.3225,
+      "lng": -116.1856,
+      "commonsFile": "Moraine Lake 17092005.jpg",
+      "author": "Gorgo",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sigiriya",
+      "place": "Sigiriya, Sri Lanka",
+      "lat": 7.9569,
+      "lng": 80.7597,
+      "commonsFile": "Sigiriya Apprach.JPG",
+      "author": "Nataraja",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "wat-arun",
+      "place": "Wat Arun, Bangkok",
+      "lat": 13.7437,
+      "lng": 100.4889,
+      "commonsFile": "Wat Arun from Chao Phraya River.jpg",
+      "author": "Diliff",
+      "license": "CC BY 2.5",
+      "difficulty": "medium"
+    },
+    {
+      "id": "louvrens-pyramid",
+      "place": "Louvrens pyramid, Paris",
+      "lat": 48.861,
+      "lng": 2.3359,
+      "commonsFile": "Louvre Museum Wikimedia Commons.jpg",
+      "author": "Benh LIEU SONG",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "zhangjiajie",
+      "place": "Zhangjiajie, Kina",
+      "lat": 29.3274,
+      "lng": 110.416,
+      "commonsFile": "Yangjiajie.jpg",
+      "author": "Yoo Chung",
+      "license": "CC BY-SA 2.5",
+      "difficulty": "hard"
+    },
+    {
+      "id": "torres-del-paine",
+      "place": "Torres del Paine, Chile",
+      "lat": -50.9831,
+      "lng": -72.9664,
+      "commonsFile": "Torres del Paine, Laguna Azul 09.jpg",
+      "author": "LBM1948",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "marina-bay-sands",
+      "place": "Marina Bay Sands, Singapore",
+      "lat": 1.2825,
+      "lng": 103.86,
+      "commonsFile": "Marina Bay Sands Hotel 3 (31345110894).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tigernastet",
+      "place": "Tigernästet, Bhutan",
+      "lat": 27.4917,
+      "lng": 89.3633,
+      "commonsFile": "Paro Taktsang, Bhutan (edited).jpg",
+      "author": "Nina R, bearbetad av UnpetitproleX",
+      "license": "CC BY 2.0",
+      "difficulty": "hard"
+    },
+    {
+      "id": "darvaza",
+      "place": "Darvazakratern, Turkmenistan",
+      "lat": 40.2526,
+      "lng": 58.4394,
+      "commonsFile": "Darvasa gas crater panorama.jpg",
+      "author": "Tormod Sandtorv",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "hard"
+    }
+  ]
+}

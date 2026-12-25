@@ -12,6 +12,7 @@ Ett partyquiz i tv-programstil. En dator visar spelet på en stor skärm (tv ell
 | Närmast vinner | Gissa en siffra. Exakt rätt ger 500 poäng, närmast 200 och näst närmast 100. |
 | Var ligger det? | En bild visas – sätt ut en nål på kartan där du tror att den är tagen. Mitt i prick ger 500 poäng, närmast 200 och näst närmast 100. |
 | Skicka vidare | Ta frågan själv eller skicka den till någon annan. Svaret skrivs fritt. |
+| Vad svarar folk? | Hitta de vanligaste svaren på tavlan. Ni gissar i tur och ordning – efter tre kryss är frågan slut. |
 | Gissa ordspråket | Bokstäverna vänds en i taget – ju tidigare du gissar rätt, desto fler poäng. |
 | Gissa ordet – teman | Som ordspråken, men med ett tema och en ledtråd. |
 | Musik – snabbast vinner | Lyssna och välj artist eller låt bland fyra alternativ. |
@@ -26,7 +27,7 @@ Ett partyquiz i tv-programstil. En dator visar spelet på en stor skärm (tv ell
 
 Tips:
 
-- Kontrollerna längst upp i mitten har helskärm (F), paus (P), hoppa över fråga, justera poäng och ljud (M).
+- Kontrollerna längst upp i mitten har helskärm (F), paus (P), hoppa över fråga, justera poäng, rumskod och QR-kod (📱) och ljud (M).
 - Tappar en mobil anslutningen återansluter den av sig själv, och spelaren behåller sina poäng.
 - Alla enheter behöver internet. Spelet går direkt mellan datorn och mobilerna (WebRTC), men en gratis tjänst (PeerJS) används för att de ska hitta varandra.
 - Musikrundorna spelar 30-sekundersklipp från Deezer, eller låtar från en mapp på datorn. Egna filer ska heta "Artist - Titel.mp3" och lämnar aldrig datorn.
@@ -66,8 +67,9 @@ Ett paket med flervalsfrågor (`src/content/packs/trivia/mitt-paket.json`):
 Andra rundor har egna fält:
 
 - **Närmast vinner** (`"roundType": "closest"`): `"question"`, `"answer"` (ett tal), valfritt `"unit"` som `"km"` och `"year": true` för årtal.
-- **Var ligger det?** (`"roundType": "geo"`): paketet har `"map"` (`"sverige"` eller `"europa"`). Varje plats har `"place"` (namnet som visas i facit), `"lat"` och `"lng"`, och en bild: antingen `"commonsFile"` (ett filnamn på Wikimedia Commons, med `"author"` och `"license"`) eller `"imageUrl"`. `npx tsx scripts/geo-images.ts sv "Kalmar slott" …` tar fram utkast från Wikipedia/Wikidata – titta alltid på bilderna så att ingen skylt avslöjar platsen.
+- **Var ligger det?** (`"roundType": "geo"`): paketet har `"map"` (`"sverige"`, `"europa"` eller `"varlden"`). Varje plats har `"place"` (namnet som visas i facit), `"lat"` och `"lng"`, och en bild: antingen `"commonsFile"` (ett filnamn på Wikimedia Commons, med `"author"` och `"license"`) eller `"imageUrl"`. `npx tsx scripts/geo-images.ts sv "Kalmar slott" …` tar fram utkast från Wikipedia/Wikidata – titta alltid på bilderna så att ingen skylt avslöjar platsen.
 - **Skicka vidare** (`"roundType": "pass"`): `"category"`, `"question"` och `"answers"` – en lista med godkända svar där det första visas.
+- **Vad svarar folk?** (`"roundType": "survey"`): `"question"` och `"answers"` – 4 till 8 svar med det vanligaste först, till exempel `{ "text": "Hund", "aliases": ["valp"] }`. Ordningen avgör poängen.
 
 Kontrollera alltid paketen efteråt:
 

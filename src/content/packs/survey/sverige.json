@@ -1,0 +1,235 @@
+{
+  "id": "folk-svarar-sverige",
+  "name": "Vad svarar folk? – Sverige",
+  "roundType": "survey",
+  "language": "sv",
+  "region": "sverige",
+  "difficulty": "easy",
+  "description": "Svarens ordning är uppskattad, inte hämtad från en riktig undersökning.",
+  "items": [
+    {
+      "id": "midsommar-mat",
+      "question": "Nämn något man äter på midsommar",
+      "answers": [
+        { "text": "Sill", "aliases": ["matjessill", "inlagd sill", "sillen"] },
+        { "text": "Jordgubbar", "aliases": ["jordgubbe", "jordgubbstårta", "jordgubbar och grädde", "tårta"] },
+        { "text": "Färskpotatis", "aliases": ["potatis", "nypotatis"] },
+        { "text": "Gräddfil", "aliases": ["gräslök", "gräddfil och gräslök"] },
+        { "text": "Lax", "aliases": ["gravad lax", "rökt lax"] },
+        { "text": "Grillat", "aliases": ["grillat kött", "kött", "korv", "grillkorv"] },
+        { "text": "Knäckebröd", "aliases": ["bröd"] },
+        { "text": "Västerbottenpaj", "aliases": ["paj", "ostpaj", "västerbottensostpaj"] }
+      ]
+    },
+    {
+      "id": "julbord",
+      "question": "Nämn något som finns på julbordet",
+      "answers": [
+        { "text": "Skinka", "aliases": ["julskinka", "griljerad skinka"] },
+        { "text": "Köttbullar", "aliases": ["köttbulle"] },
+        { "text": "Prinskorv", "aliases": ["prinskorvar", "korv"] },
+        { "text": "Sill", "aliases": ["inlagd sill"] },
+        { "text": "Janssons frestelse", "aliases": ["janssons", "jansson"] },
+        { "text": "Lax", "aliases": ["gravad lax", "rökt lax"] },
+        { "text": "Revbensspjäll", "aliases": ["revben"] },
+        { "text": "Rödkål", "aliases": ["kål", "brunkål"] }
+      ]
+    },
+    {
+      "id": "fredagsmys",
+      "question": "Nämn något som hör till fredagsmyset",
+      "answers": [
+        { "text": "Chips", "aliases": ["chips och dipp", "dipp", "dippsås"] },
+        { "text": "Tacos", "aliases": ["taco"] },
+        { "text": "Film", "aliases": ["se på film", "en film"] },
+        { "text": "Godis", "aliases": ["choklad"] },
+        { "text": "Läsk", "aliases": ["cola", "coca cola"] },
+        { "text": "Tv", "aliases": ["se på tv", "titta på tv", "tv-program"] },
+        { "text": "Popcorn" },
+        { "text": "Soffan", "aliases": ["soffa", "filt"] }
+      ]
+    },
+    {
+      "id": "fika",
+      "question": "Nämn något man äter till fikat",
+      "answers": [
+        { "text": "Kanelbulle", "aliases": ["bulle", "bullar", "kanelbullar"] },
+        { "text": "Kaka", "aliases": ["kakor", "småkakor", "småkaka", "sju sorters kakor"] },
+        { "text": "Chokladboll", "aliases": ["chokladbollar"] },
+        { "text": "Tårta", "aliases": ["prinsesstårta", "tårtbit"] },
+        { "text": "Kladdkaka" },
+        { "text": "Smörgås", "aliases": ["macka", "mackor", "fralla"] },
+        { "text": "Sockerkaka", "aliases": ["mjuk kaka"] },
+        { "text": "Dammsugare", "aliases": ["punschrulle"] }
+      ]
+    },
+    {
+      "id": "sverige-turister",
+      "question": "Nämn något turister förknippar med Sverige",
+      "answers": [
+        { "text": "IKEA", "aliases": ["möbler"] },
+        { "text": "Älgar", "aliases": ["älg"] },
+        { "text": "ABBA" },
+        { "text": "Köttbullar", "aliases": ["köttbulle"] },
+        { "text": "Kyla", "aliases": ["kallt", "snö", "vinter"] },
+        { "text": "Norrsken", "aliases": ["norrskenet"] },
+        { "text": "Volvo", "aliases": ["bilar"] },
+        { "text": "Vikingar", "aliases": ["viking"] }
+      ]
+    },
+    {
+      "id": "svensk-artist",
+      "question": "Nämn en känd svensk artist eller grupp",
+      "answers": [
+        { "text": "ABBA" },
+        { "text": "Avicii", "aliases": ["tim bergling"] },
+        { "text": "Zara Larsson", "aliases": ["zara"] },
+        { "text": "Håkan Hellström", "aliases": ["håkan"] },
+        { "text": "Roxette" },
+        { "text": "Carola", "aliases": ["carola häggkvist"] },
+        { "text": "Robyn" },
+        { "text": "Loreen" }
+      ]
+    },
+    {
+      "id": "svensk-idrottare",
+      "question": "Nämn en känd svensk idrottare",
+      "answers": [
+        { "text": "Zlatan Ibrahimovic", "aliases": ["zlatan", "ibrahimovic"] },
+        { "text": "Björn Borg", "aliases": ["borg"] },
+        { "text": "Armand Duplantis", "aliases": ["mondo duplantis", "duplantis", "mondo"] },
+        { "text": "Ingemar Stenmark", "aliases": ["stenmark"] },
+        { "text": "Charlotte Kalla", "aliases": ["kalla"] },
+        { "text": "Sarah Sjöström", "aliases": ["sjöström"] },
+        { "text": "Peter Forsberg", "aliases": ["foppa", "forsberg"] },
+        { "text": "Carolina Klüft", "aliases": ["klüft"] }
+      ]
+    },
+    {
+      "id": "sommarstuga",
+      "question": "Nämn något man gör i sommarstugan",
+      "answers": [
+        { "text": "Badar", "aliases": ["bada", "simmar", "simma", "bad"] },
+        { "text": "Grillar", "aliases": ["grilla", "grillning"] },
+        { "text": "Solar", "aliases": ["sola", "ligger i solen"] },
+        { "text": "Klipper gräset", "aliases": ["klippa gräset", "gräsklippning", "klippa gräs"] },
+        { "text": "Spelar spel", "aliases": ["spela spel", "kubb", "spela kubb", "kortspel", "spela kort"] },
+        { "text": "Fiskar", "aliases": ["fiska"] },
+        { "text": "Målar huset", "aliases": ["måla", "måla om", "målar", "snickra", "renovera"] },
+        { "text": "Läser", "aliases": ["läsa", "läsa bok", "läser böcker"] }
+      ]
+    },
+    {
+      "id": "svenskar-klagar",
+      "question": "Nämn något svenskar klagar på",
+      "answers": [
+        { "text": "Vädret", "aliases": ["väder", "regn", "kylan", "kallt"] },
+        { "text": "Skatten", "aliases": ["skatter", "skatt"] },
+        { "text": "Politiker", "aliases": ["politik", "regeringen"] },
+        { "text": "Priserna", "aliases": ["priser", "matpriser", "bensinpriset", "bensinpriser", "elpriser"] },
+        { "text": "Kollektivtrafiken", "aliases": ["SJ", "tågen", "tåg", "försenade tåg", "bussen", "förseningar"] },
+        { "text": "Grannarna", "aliases": ["grannar", "granne"] },
+        { "text": "Mörkret", "aliases": ["mörker", "vintern", "vinter"] },
+        { "text": "Jobbet", "aliases": ["jobb", "chefen", "arbete"] }
+      ]
+    },
+    {
+      "id": "svenskt-djur",
+      "question": "Nämn ett djur man kan möta i den svenska skogen",
+      "answers": [
+        { "text": "Älg", "aliases": ["älgar"] },
+        { "text": "Rådjur" },
+        { "text": "Räv", "aliases": ["rävar"] },
+        { "text": "Björn", "aliases": ["brunbjörn", "björnar"] },
+        { "text": "Vildsvin" },
+        { "text": "Hare", "aliases": ["harar"] },
+        { "text": "Ekorre", "aliases": ["ekorrar"] },
+        { "text": "Varg", "aliases": ["vargar"] }
+      ]
+    },
+    {
+      "id": "kraftskiva",
+      "question": "Nämn något som hör till en kräftskiva",
+      "answers": [
+        { "text": "Kräftor", "aliases": ["kräfta"] },
+        { "text": "Snaps", "aliases": ["nubbe", "brännvin"] },
+        { "text": "Hattar", "aliases": ["hatt", "partyhattar", "pappershattar"] },
+        { "text": "Snapsvisor", "aliases": ["sånger", "sång", "sjunga", "visor"] },
+        { "text": "Haklappar", "aliases": ["haklapp"] },
+        { "text": "Öl" },
+        { "text": "Lyktor", "aliases": ["lykta", "månlykta", "gubben i månen"] },
+        { "text": "Västerbottenpaj", "aliases": ["paj", "ostpaj"] }
+      ]
+    },
+    {
+      "id": "smorgas-palagg",
+      "question": "Nämn ett pålägg svenskar har på smörgåsen",
+      "answers": [
+        { "text": "Ost", "aliases": ["prästost", "hushållsost"] },
+        { "text": "Skinka" },
+        { "text": "Leverpastej", "aliases": ["pastej"] },
+        { "text": "Kaviar", "aliases": ["kalles kaviar", "kalles"] },
+        { "text": "Salami", "aliases": ["korv"] },
+        { "text": "Gurka", "aliases": ["saltgurka", "smörgåsgurka"] },
+        { "text": "Ägg", "aliases": ["kokt ägg"] },
+        { "text": "Kalkon", "aliases": ["kyckling"] }
+      ]
+    },
+    {
+      "id": "lucia",
+      "question": "Nämn något man tänker på när man hör ordet Lucia",
+      "answers": [
+        { "text": "Ljus", "aliases": ["levande ljus", "stearinljus"] },
+        { "text": "Lussekatter", "aliases": ["lussebullar", "lussekatt", "lussebulle", "saffransbullar"] },
+        { "text": "Tärnor", "aliases": ["tärna"] },
+        { "text": "Sång", "aliases": ["luciasång", "sånger", "sankta lucia"] },
+        { "text": "Vita kläder", "aliases": ["lucialinne", "vitt linne", "linne", "särk"] },
+        { "text": "Stjärngossar", "aliases": ["stjärngosse"] },
+        { "text": "Pepparkakor", "aliases": ["pepparkaka", "pepparkaksgubbar"] },
+        { "text": "Krona", "aliases": ["luciakrona", "ljuskrona"] }
+      ]
+    },
+    {
+      "id": "svensk-snabbmat",
+      "question": "Nämn något man köper i en svensk korvkiosk",
+      "answers": [
+        { "text": "Korv med bröd", "aliases": ["korv", "varmkorv", "grillkorv", "kokt korv"] },
+        { "text": "Korv med mos", "aliases": ["mos", "korv och mos"] },
+        { "text": "Hamburgare", "aliases": ["burgare"] },
+        { "text": "Pommes frites", "aliases": ["pommes", "strips"] },
+        { "text": "Tunnbrödrulle", "aliases": ["tunnbrödsrulle"] },
+        { "text": "Läsk", "aliases": ["cola", "dricka", "coca cola"] },
+        { "text": "Kebab", "aliases": ["kebabrulle", "kebabtallrik"] },
+        { "text": "Glass" }
+      ]
+    },
+    {
+      "id": "vinter-sverige",
+      "question": "Nämn något man gör när det har snöat",
+      "answers": [
+        { "text": "Åker pulka", "aliases": ["pulka", "åka pulka"] },
+        { "text": "Bygger en snögubbe", "aliases": ["snögubbe", "bygga snögubbe", "gör snögubbe"] },
+        { "text": "Skottar", "aliases": ["skotta", "skotta snö", "snöskottning"] },
+        { "text": "Åker skidor", "aliases": ["skidor", "åka skidor"] },
+        { "text": "Kastar snöboll", "aliases": ["snöbollskrig", "snöboll", "kasta snöboll"] },
+        { "text": "Dricker varm choklad", "aliases": ["varm choklad", "oboy"] },
+        { "text": "Gör snöänglar", "aliases": ["snöängel", "snöänglar"] },
+        { "text": "Skrapar bilen", "aliases": ["skrapa bilen", "skrapa rutan", "skrapa rutor"] }
+      ]
+    },
+    {
+      "id": "svensk-stad",
+      "question": "Nämn en svensk stad att åka på weekend till",
+      "answers": [
+        { "text": "Stockholm" },
+        { "text": "Göteborg" },
+        { "text": "Malmö" },
+        { "text": "Visby", "aliases": ["gotland"] },
+        { "text": "Uppsala" },
+        { "text": "Kalmar" },
+        { "text": "Lund" },
+        { "text": "Helsingborg" }
+      ]
+    }
+  ]
+}

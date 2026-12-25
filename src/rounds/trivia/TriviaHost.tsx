@@ -4,6 +4,7 @@ import { playDrumroll } from '../../audio'
 import type { Player } from '../../game/lobby'
 import { useHostStore } from '../../host/hostStore'
 import { strings } from '../../i18n'
+import { AnswerResults } from '../../ui/AnswerResults'
 import { AvatarBadge } from '../../ui/AvatarBadge'
 import { HostButton } from '../../ui/HostButton'
 import { HostCountdown } from '../../ui/Countdown'
@@ -87,14 +88,22 @@ export function TriviaHost({ state, players }: { state: TriviaState; players: Pl
       </ul>
 
       <footer className="flex min-h-28 items-center gap-8">
-        {revealed && question.fact ? (
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex-1 rounded-3xl bg-white/10 px-8 py-5 text-3xl"
-          >
-            <strong>{strings.game.fact}</strong> {question.fact}
-          </motion.p>
+        {revealed ? (
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <AnswerResults
+              players={players}
+              resultOf={(id) => (hasAnswered(state, id) ? (state.answers[id] === question.correct ? 'correct' : 'wrong') : undefined)}
+            />
+            {question.fact && (
+              <motion.p
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="rounded-3xl bg-white/10 px-6 py-3 text-2xl 2xl:text-3xl"
+              >
+                <strong>{strings.game.fact}</strong> {question.fact}
+              </motion.p>
+            )}
+          </div>
         ) : (
           <div className="flex flex-1 items-center gap-4">
             <span className="mr-2 text-3xl text-indigo-200">

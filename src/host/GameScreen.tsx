@@ -11,6 +11,7 @@ import { LettersHost } from '../rounds/letters/LettersHost'
 import { BuzzerHost } from '../rounds/music-buzzer/BuzzerHost'
 import { MusicRaceHost } from '../rounds/music-race/MusicRaceHost'
 import { PassHost } from '../rounds/pass/PassHost'
+import { SurveyHost } from '../rounds/survey/SurveyHost'
 import { TriviaHost } from '../rounds/trivia/TriviaHost'
 import { AvatarBadge } from '../ui/AvatarBadge'
 import { formatScore } from '../ui/format'
@@ -67,6 +68,8 @@ function StageView({ room }: { room: RoomState }) {
           return <GeoHost state={round.state} players={room.players} />
         case 'pass':
           return <PassHost state={round.state} players={room.players} />
+        case 'survey':
+          return <SurveyHost state={round.state} players={room.players} />
         case 'letters':
           return (
             <LettersHost
@@ -171,7 +174,8 @@ function Standings({ room }: { room: RoomState }) {
           👑 {strings.game.winner(rows[0].player.name)}
         </motion.p>
       )}
-      <ol className={`flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-y-auto ${compact ? 'gap-2' : 'gap-3'}`}>
+      {/* The padding leaves room for the leader's ring, which the scroll area would otherwise cut off. */}
+      <ol className={`flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-x-hidden overflow-y-auto p-1.5 ${compact ? 'gap-2' : 'gap-3'}`}>
         {rows.map(({ player, rank }, i) => (
           <motion.li
             key={player.id}

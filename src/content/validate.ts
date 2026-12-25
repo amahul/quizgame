@@ -1,8 +1,8 @@
 // Validates raw pack data: schema errors, duplicate ids, duplicate questions and
 // items marked `verify`. Pure, so both the tests and `npm run validate-content` use it.
 import { normalizeAnswer } from '../game/matcher'
-import { MAPS } from '../rounds/geo/geo'
-import { packSchema, type Pack, type PackItem } from './schema'
+import { onMap } from '../rounds/geo/geo'
+import { packSchema, type Pack, type PackItem, type SurveyItem } from './schema'
 
 export interface RawPack {
   /** Where the data came from, for messages. */
@@ -24,6 +24,7 @@ function itemKey(pack: Pack, item: PackItem): string {
     case 'trivia':
     case 'closest':
     case 'pass':
+    case 'survey':
       return normalizeAnswer((item as { question: string }).question)
     case 'letters': {
       const { prompt, answer } = item as { prompt: string; answer: string }
@@ -79,10 +80,20 @@ export function validatePacks(raw: readonly RawPack[]): ValidationReport {
           deezerIds.set(deezerId, where)
         }
       }
+      if (pack.roundType === 'survey') {
+        // A guess must point at one answer only.
+        const owner = new Map<string, string>()
+        for (const { text, aliases = [] } of (item as SurveyItem).answers) {
+          for (const alias of [text, ...aliases]) {
+            const normalized = normalizeAnswer(alias)
+            if (owner.has(normalized) && owner.get(normalized) !== text) report.errors.push(`${where}: "${alias}" is listed twice (${owner.get(normalized)}, ${text})`)
+            owner.set(normalized, text)
+          }
+        }
+      }
       if (pack.roundType === 'geo') {
         const { lat, lng } = item as { lat: number; lng: number }
-        const { west, east, south, north } = MAPS[pack.map].bounds
-        if (lng < west || lng > east || lat < south || lat > north) {
+        if (!onMap(pack.map, { lat, lng })) {
           report.errors.push(`${where}: ${lat}, ${lng} is outside the ${pack.map} map`)
         }
       }

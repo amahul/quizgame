@@ -1,19 +1,29 @@
 // npx tsx scripts/build-maps.ts — regenerates src/rounds/geo/mapData.ts, the outlines
 // for "Var ligger det?". Country shapes come from Natural Earth (public domain) via the
-// world-atlas package. Each map is projected with src/rounds/geo/geo.ts, clipped to its
-// bounds, simplified and stored as SVG path strings.
+// world-atlas package, and the big lakes from its GeoJSON release. Each map is projected with src/rounds/geo/geo.ts, clipped to its
+// bounds, simplified and stored as SVG path strings, detailed enough for the map's maxZoom.
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { MAP_IDS, MAPS, mapSize, project, type MapId, type Point } from '../src/rounds/geo/geo'
+import { MAP_IDS, MAPS, mapSize, projectRaw, type MapId, type Point } from '../src/rounds/geo/geo'
 
-const SOURCES: Record<MapId, string> = {
-  sverige: 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json',
-  europa: 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',
+const ATLAS = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2'
+const LAKES = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
+/**
+ * The source, how far a simplified line may stray (Douglas–Peucker) and the grid the
+ * points are rounded to, both in map units (the maps are 1000 units wide). Lakes
+ * smaller than `minLakeKm2` are left out.
+ */
+const DETAIL: Record<MapId, { source: string; tolerance: number; unit: number; lakes: string; minLakeKm2: number }> = {
+  sverige: { source: `${ATLAS}/countries-10m.json`, tolerance: 0.15, unit: 0.1, lakes: `${LAKES}/ne_10m_lakes.geojson`, minLakeKm2: 100 },
+  europa: { source: `${ATLAS}/countries-10m.json`, tolerance: 0.15, unit: 0.1, lakes: `${LAKES}/ne_10m_lakes.geojson`, minLakeKm2: 350 },
+  varlden: { source: `${ATLAS}/countries-50m.json`, tolerance: 0.06, unit: 0.05, lakes: `${LAKES}/ne_50m_lakes.geojson`, minLakeKm2: 3000 },
 }
 /** Map units outside the visible area that are kept, so clipped edges stay hidden. */
 const MARGIN = 20
-/** Douglas–Peucker tolerance in map units (the maps are 1000 units wide). */
-const TOLERANCE = 0.8
+/** Smaller islands than this (map units, either way) are left out. */
+const MIN_SIZE = 0.25
+/** Antarctica is below every map, and its ring round the pole can't be unwrapped. */
+const ANTARCTICA = '010'
 
 interface Topology {
   transform: { scale: [number, number]; translate: [number, number] }
@@ -22,6 +32,31 @@ interface Topology {
 }
 
 type Ring = [number, number][]
+
+interface LakeCollection {
+  features: { geometry: { type: 'Polygon'; coordinates: Ring[] } | { type: 'MultiPolygon'; coordinates: Ring[][] } }[]
+}
+
+/** Roughly the area inside a ring, good enough to tell big lakes from small ones. */
+function areaKm2(ring: Ring): number {
+  const kmPerDegree = 111.2
+  const squash = Math.cos((ring[0][1] * Math.PI) / 180)
+  let sum = 0
+  ring.forEach(([x, y], i) => {
+    const [px, py] = ring[(i + ring.length - 1) % ring.length]
+    sum += px * y - x * py
+  })
+  return (Math.abs(sum) / 2) * kmPerDegree ** 2 * squash
+}
+
+/** The shores of every big enough lake, with their islands. */
+async function lakeRings(source: string, minKm2: number): Promise<Ring[]> {
+  const { features } = (await (await fetch(source)).json()) as LakeCollection
+  return features
+    .flatMap(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates))
+    .filter(([shore]) => areaKm2(shore) >= minKm2)
+    .flat()
+}
 
 function decodeArcs(topo: Topology): Ring[] {
   const [sx, sy] = topo.transform.scale
@@ -109,13 +144,24 @@ function simplify(points: Point[], tolerance: number): Point[] {
   return points.filter((_, i) => keep[i])
 }
 
-function toPath(points: Point[]): string {
+/** Undoes jumps from +180° to −180°, so a ring crossing the date line stays in one piece. */
+function unwrap(ring: Ring): Ring {
+  let shift = 0
+  return ring.map(([lng, lat], i) => {
+    const step = i === 0 ? 0 : lng - ring[i - 1][0]
+    if (step > 180) shift -= 360
+    else if (step < -180) shift += 360
+    return [lng + shift, lat] as [number, number]
+  })
+}
+
+function toPath(points: Point[], unit: number): string {
   let d = ''
   let px = 0
   let py = 0
   points.forEach((p, i) => {
-    const x = Math.round(p.x)
-    const y = Math.round(p.y)
+    const x = Math.round(p.x / unit)
+    const y = Math.round(p.y / unit)
     if (i === 0) d += `M${x} ${y}`
     else if (x !== px || y !== py) d += `l${x - px} ${y - py}`
     px = x
@@ -124,42 +170,67 @@ function toPath(points: Point[]): string {
   return d + 'z'
 }
 
-async function buildMap(id: MapId): Promise<{ focus: string; others: string }> {
-  const topo = (await (await fetch(SOURCES[id])).json()) as Topology
+interface MapShapes {
+  unit: number
+  focus: string
+  others: string
+  lakes: string
+}
+
+async function buildMap(id: MapId): Promise<MapShapes> {
+  const { source, tolerance, unit, lakes: lakeSource, minLakeKm2 } = DETAIL[id]
+  const topo = (await (await fetch(source)).json()) as Topology
   const arcs = decodeArcs(topo)
   const { width, height } = mapSize(id)
   const min = { x: -MARGIN, y: -MARGIN }
   const max = { x: width + MARGIN, y: height + MARGIN }
   const { west, east, south, north } = MAPS[id].bounds
+
+  const draw = (rings: Ring[]): string => {
+    let path = ''
+    for (const raw of rings) {
+      const unwrapped = unwrap(raw)
+      // The same ring one turn away may be the one that's on the map (or both are, at its edges).
+      for (const turn of [-360, 0, 360]) {
+        const r: Ring = unwrapped.map(([lng, lat]) => [lng + turn, lat])
+        // Skip rings far away from the map before projecting (Mercator blows up near the poles).
+        if (r.every(([lng]) => lng < west - 20 || lng > east + 20) || r.every(([, lat]) => lat < south - 10 || lat > north + 10)) {
+          continue
+        }
+        const projected = r.map(([lng, lat]) => projectRaw(id, { lat: Math.max(-85, Math.min(85, lat)), lng }))
+        const clipped = simplify(clip(projected, min, max), tolerance)
+        if (clipped.length < 3) continue
+        const xs = clipped.map((p) => p.x)
+        const ys = clipped.map((p) => p.y)
+        if (Math.max(...xs) - Math.min(...xs) < MIN_SIZE && Math.max(...ys) - Math.min(...ys) < MIN_SIZE) continue
+        path += toPath(clipped, unit)
+      }
+    }
+    return path
+  }
+
   let focus = ''
   let others = ''
   for (const geometry of topo.objects.countries.geometries) {
-    for (const raw of polygons(geometry, arcs)) {
-      // Rings crossing the antimeridian (Russia) jump from +180 to −180; keep them in one piece.
-      const lngs = raw.map(([lng]) => lng)
-      const r: Ring = Math.max(...lngs) - Math.min(...lngs) > 180 ? raw.map(([lng, lat]) => [lng < 0 ? lng + 360 : lng, lat]) : raw
-      // Skip rings far away from the map before projecting (Mercator blows up near the poles).
-      if (r.every(([lng]) => lng < west - 20 || lng > east + 20) || r.every(([, lat]) => lat < south - 10 || lat > north + 10)) {
-        continue
-      }
-      const projected = r.map(([lng, lat]) => project(id, { lat: Math.max(-85, Math.min(85, lat)), lng }))
-      const clipped = simplify(clip(projected, min, max), TOLERANCE)
-      if (clipped.length < 3) continue
-      const d = toPath(clipped)
-      if (MAPS[id].focus !== undefined && geometry.id === MAPS[id].focus) focus += d
-      else others += d
-    }
+    if (geometry.id === ANTARCTICA) continue
+    const d = draw(polygons(geometry, arcs))
+    if (MAPS[id].focus !== undefined && geometry.id === MAPS[id].focus) focus += d
+    else others += d
   }
-  return { focus, others }
+  return { unit, focus, others, lakes: draw(await lakeRings(lakeSource, minLakeKm2)) }
 }
 
-const shapes: Record<string, { focus: string; others: string }> = {}
-for (const id of MAP_IDS) shapes[id] = await buildMap(id)
+const shapes: Record<string, MapShapes> = {}
+for (const id of MAP_IDS) {
+  shapes[id] = await buildMap(id)
+  console.log(`${id}: ${Math.round(JSON.stringify(shapes[id]).length / 1024)} kB, of which lakes ${Math.round(shapes[id].lakes.length / 1024)} kB`)
+}
 
 const out = `// Generated by scripts/build-maps.ts from Natural Earth (public domain) – do not edit.
 import type { MapId } from './geo'
 
-export const MAP_SHAPES: Record<MapId, { focus: string; others: string }> = ${JSON.stringify(shapes, null, 2)}
+/** SVG paths in steps of \`unit\` map units. */
+export const MAP_SHAPES: Record<MapId, { unit: number; focus: string; others: string; lakes: string }> = ${JSON.stringify(shapes, null, 2)}
 `
 const file = join(import.meta.dirname, '..', 'src', 'rounds', 'geo', 'mapData.ts')
 writeFileSync(file, out)

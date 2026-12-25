@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import { getVolume, setVolume, subscribeVolume } from '../audio'
 import { getBackgroundMusicEnabled, setBackgroundMusicEnabled, subscribeBackgroundMusic } from '../audio/backgroundMusic'
 import { routeHref } from '../app/router'
@@ -11,13 +12,14 @@ import { HelpContent } from '../ui/HelpContent'
 import { Overlay } from '../ui/Overlay'
 import { useFullscreen } from '../ui/useFullscreen'
 import { useHostStore } from './hostStore'
+import { joinLink } from './joinLink'
 
 const SKIP_CONFIRM_MS = 3_000
 const SCORE_STEPS = [-100, -10, 10, 100]
 
 /**
  * The host's small control bar (top center, the one spot every screen leaves free):
- * fullscreen, pause, skip, scores, volume and help. Faint until hovered so it
+ * fullscreen, pause, skip, scores, room code, volume and help. Faint until hovered so it
  * doesn't distract on the TV.
  */
 export function HostControls() {
@@ -30,7 +32,7 @@ export function HostControls() {
   const volume = useSyncExternalStore(subscribeVolume, getVolume)
   const music = useSyncExternalStore(subscribeBackgroundMusic, getBackgroundMusicEnabled)
   const [confirmSkip, setConfirmSkip] = useState(false)
-  const [panel, setPanel] = useState<'scores' | 'help' | 'quit' | null>(null)
+  const [panel, setPanel] = useState<'scores' | 'join' | 'help' | 'quit' | null>(null)
 
   const togglePause = () => act({ type: paused ? 'resume' : 'pause' })
 
@@ -89,6 +91,11 @@ export function HostControls() {
             ±
           </ControlButton>
         )}
+        {inGame && (
+          <ControlButton label={t.join} onClick={() => setPanel('join')}>
+            📱
+          </ControlButton>
+        )}
         <ControlButton label={volume.muted ? t.unmute : t.mute} onClick={() => setVolume({ muted: !volume.muted })} active={volume.muted}>
           {volume.muted ? '🔇' : '🔊'}
         </ControlButton>
@@ -119,6 +126,11 @@ export function HostControls() {
       {panel === 'scores' && (
         <Overlay title={t.scores} size="large" onClose={() => setPanel(null)}>
           <ScoreEditor />
+        </Overlay>
+      )}
+      {panel === 'join' && (
+        <Overlay title={t.joinTitle} size="large" onClose={() => setPanel(null)}>
+          <JoinPanel />
         </Overlay>
       )}
       {panel === 'help' && (
@@ -169,6 +181,33 @@ function ControlButton({
     >
       {children}
     </button>
+  )
+}
+
+/** Room code and QR code during the game, for players who dropped out or arrive late. */
+function JoinPanel() {
+  const code = useHostStore((s) => s.room?.code ?? '')
+  const { joinUrl, displayUrl, isLocalhost } = joinLink(code)
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center gap-12">
+        <div className="shrink-0 rounded-3xl bg-white p-5">
+          <QRCodeSVG value={joinUrl} size={300} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-5">
+          <p className="text-3xl">{strings.host.scanToJoin}</p>
+          <p className="text-3xl break-words">
+            {strings.host.joinAt} <strong className="font-black">{displayUrl}</strong>
+          </p>
+          <div>
+            <p className="text-2xl tracking-widest text-indigo-200 uppercase">{strings.host.roomCode}</p>
+            <p className="text-9xl leading-none font-black tracking-[0.1em]">{code}</p>
+          </div>
+        </div>
+      </div>
+      <p className="text-2xl text-indigo-100">{strings.controls.joinHint}</p>
+      {isLocalhost && <p className="rounded-2xl bg-amber-400/20 p-4 text-lg text-amber-100">{strings.host.localhostWarning}</p>}
+    </div>
   )
 }
 

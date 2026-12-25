@@ -4,6 +4,7 @@ import { playRevealSound } from '../../audio'
 import type { Player } from '../../game/lobby'
 import { useHostStore } from '../../host/hostStore'
 import { strings } from '../../i18n'
+import { AnswerResults } from '../../ui/AnswerResults'
 import { AvatarBadge } from '../../ui/AvatarBadge'
 import { HostButton } from '../../ui/HostButton'
 import { useNow } from '../../ui/useNow'
@@ -122,13 +123,21 @@ export function MusicRaceHost({ state, players }: { state: MusicRaceState; playe
 
       <footer className="flex min-h-24 items-center gap-8">
         {revealed ? (
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex-1 truncate rounded-3xl bg-white/10 px-8 py-4 text-4xl"
-          >
-            🎵 <strong>{question.track.artist}</strong> – {question.track.title}
-          </motion.p>
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <AnswerResults
+              players={players}
+              resultOf={(id) =>
+                Object.hasOwn(state.answers, id) ? (state.answers[id].choice === question.correct ? 'correct' : 'wrong') : undefined
+              }
+            />
+            <motion.p
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="truncate rounded-3xl bg-white/10 px-8 py-3 text-3xl 2xl:text-4xl"
+            >
+              🎵 <strong>{question.track.artist}</strong> – {question.track.title}
+            </motion.p>
+          </div>
         ) : (
           <div className="flex flex-1 items-center gap-4">
             <span className="mr-2 text-3xl text-indigo-200">

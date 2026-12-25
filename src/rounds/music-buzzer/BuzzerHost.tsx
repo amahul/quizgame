@@ -80,14 +80,7 @@ export function BuzzerHost({ state, players }: { state: MusicBuzzerState; player
             const attempt = state.attempts.find((a) => a.playerId === p.id)
             return (
               <li key={p.id} className={`flex items-center gap-3 rounded-2xl bg-white/10 py-2 pr-4 pl-2 ${p.connected ? '' : 'opacity-40'}`}>
-                <div className={`relative ${attempt ? 'grayscale-[60%]' : ''}`}>
-                  <AvatarBadge avatar={p.avatar} size={56} />
-                  {attempt && (
-                    <span aria-hidden className="absolute -right-1 -bottom-1 text-xl">
-                      🔒
-                    </span>
-                  )}
-                </div>
+                <AvatarBadge avatar={p.avatar} size={56} result={attempt && (attemptPoints(attempt) > 0 ? 'correct' : 'wrong')} />
                 <div className="flex flex-col">
                   <span className="max-w-40 truncate text-xl font-bold">{p.name}</span>
                   {attempt && (

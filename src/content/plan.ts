@@ -8,8 +8,9 @@ import type { LettersItem } from '../rounds/letters/logic'
 import { MAX_OPTIONS, type MusicChoiceQuestion, type MusicField } from '../rounds/music-race/logic'
 import type { MusicTrack } from '../rounds/music/track'
 import type { PassQuestion } from '../rounds/pass/logic'
+import type { SurveyQuestion } from '../rounds/survey/logic'
 import type { TriviaQuestion } from '../rounds/trivia/logic'
-import type { ClosestItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, TriviaItem } from './schema'
+import type { ClosestItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
 import { ROUND_INFO, type GameSetup, type RoundConfig } from './setup'
 
 /** What the used-question history stores per item. */
@@ -128,6 +129,7 @@ const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion =>
   fact: item.fact,
 })
 const toPass = ({ category, question, answers, fact }: PassItem): PassQuestion => ({ category, question, answers, fact })
+const toSurvey = ({ question, answers }: SurveyItem): SurveyQuestion => ({ question, answers })
 const toLetters = (pack: Pack & { roundType: 'letters' }, item: LettersPackItem): LettersItem => ({
   prompt: item.prompt,
   answer: item.answer,
@@ -260,6 +262,9 @@ export function buildGamePlan(setup: GameSetup, ctx: PlanContext): GamePlan {
           questions: items.map(({ item }) => toPass(item as PassItem)),
           questionsPerPlayer: config.count,
         })
+        break
+      case 'survey':
+        rounds.push({ type: 'survey', titleKey, questions: items.map(({ item }) => toSurvey(item as SurveyItem)) })
         break
       case 'proverbs':
       case 'themes':

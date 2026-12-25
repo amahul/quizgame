@@ -9,6 +9,7 @@ import { LettersPhone } from '../rounds/letters/LettersPhone'
 import { BuzzerPhone } from '../rounds/music-buzzer/BuzzerPhone'
 import { MusicRacePhone } from '../rounds/music-race/MusicRacePhone'
 import { PassPhone } from '../rounds/pass/PassPhone'
+import { SurveyPhone } from '../rounds/survey/SurveyPhone'
 import { TriviaPhone } from '../rounds/trivia/TriviaPhone'
 import { AvatarBadge } from '../ui/AvatarBadge'
 import { formatScore } from '../ui/format'
@@ -126,6 +127,11 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
     case 'geo-question':
     case 'geo-result':
       return <GeoPhone view={view} />
+    case 'survey-watch':
+    case 'survey-wait':
+    case 'survey-answer':
+    case 'survey-verdict':
+      return <SurveyPhone view={view} watch={<Watch />} />
     case 'letters-guess':
     case 'letters-result':
       return <LettersPhone view={view} />

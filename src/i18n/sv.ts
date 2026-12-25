@@ -49,6 +49,9 @@ export const sv = {
     skipConfirm: 'Klicka igen för att hoppa över',
     scores: 'Justera poäng',
     scoresHint: 'Rätta till misstag – ändringen syns direkt på allas mobiler.',
+    join: 'Visa rumskod och QR-kod',
+    joinTitle: 'Gå med i spelet',
+    joinHint: 'Tappade du anslutningen? Använd samma mobil och webbläsare som förut, så får du tillbaka dina poäng.',
     close: 'Stäng',
     mute: 'Stäng av ljudet (M)',
     unmute: 'Slå på ljudet (M)',
@@ -73,7 +76,7 @@ export const sv = {
     rounds: 'Rundorna',
     hostTips: 'För värden',
     hostTipList: [
-      'Kontrollerna högst upp i mitten: helskärm, paus, hoppa över fråga, justera poäng, ljud och bakgrundsmusik.',
+      'Kontrollerna högst upp i mitten: helskärm, paus, hoppa över fråga, justera poäng, rumskod och QR-kod, ljud och bakgrundsmusik.',
       'Kortkommandon: F = helskärm, P = paus, M = ljud av/på, B = bakgrundsmusik av/på.',
       'Har någon problem att ansluta? Kontrollera att mobilen har internet – spelet behöver nätet för att hitta varandra.',
     ],
@@ -158,6 +161,11 @@ export const sv = {
       rules:
         'Du ser bara kategorin. Ta frågan själv (±200 poäng) eller skicka den till någon annan (±100 poäng). Den som svarar har 30 sekunder på sig. Den som får frågan väljer härnäst.',
     },
+    survey: {
+      title: 'Vad svarar folk?',
+      rules:
+        'Bakom tavlan döljer sig de vanligaste svaren på frågan. Ni gissar i tur och ordning och har 20 sekunder var. Ju vanligare svar du hittar, desto fler poäng (200 ner till 40). Efter tre kryss är frågan slut.',
+    },
     proverbs: {
       title: 'Gissa ordspråket',
       rules:
@@ -176,7 +184,7 @@ export const sv = {
     musicBuzzer: {
       title: 'Musik – buzzer',
       rules:
-        'Tryck BUZZ när du känner igen låten! Musiken pausas och du har 20 sekunder på dig att skriva artist och låt. Varje rätt del ger 250 poäng. Det som ingen har klarat än kan nästa person buzza in på. Alla buzzar en gång per låt – helt fel kostar 250 poäng.',
+        'Tryck BUZZ när du känner igen låten! Musiken pausas och du har 25 sekunder på dig att skriva artist och låt. Varje rätt del ger 250 poäng. Det som ingen har klarat än kan nästa person buzza in på. Alla buzzar en gång per låt – helt fel kostar 250 poäng.',
     },
   },
   music: {
@@ -290,6 +298,20 @@ export const sv = {
     next: 'Nästa fråga',
     toStandings: 'Visa ställningen',
   },
+  survey: {
+    yourTurn: (name: string) => `${name}, din tur!`,
+    said: (name: string, text: string) => `${name}: ”${text}”`,
+    miss: 'Finns inte på tavlan',
+    timedOut: (name: string) => `✗ ${name} hann inte svara`,
+    alreadySaid: (name: string) => `Redan sagt! Försök igen, ${name}`,
+    strikes: (n: number, max: number) => `${n} av ${max} kryss`,
+    passTurn: 'Nästa spelare',
+    reveal: 'Visa svar',
+    creditHint: 'Borde något ha godkänts? Klicka på det:',
+    creditPick: 'Klicka på svaret det ska räknas som:',
+    next: 'Nästa fråga',
+    toStandings: 'Visa ställningen',
+  },
   phone: {
     paused: 'Paus',
     pausedHint: 'Värden har pausat spelet. Vänta lite!',
@@ -356,9 +378,25 @@ export const sv = {
       noBuzz: 'Du buzzade inte',
       nothingRight: 'Inget rätt',
     },
+    survey: {
+      someoneAnswers: (name: string) => `${name} svarar…`,
+      nextUp: 'Du är näst på tur!',
+      turnsLeft: (n: number) => `Din tur om ${n}`,
+      thinkAhead: 'Titta på skärmen och tänk ut ett svar.',
+      yourTurn: 'Din tur!',
+      alreadySaid: 'Det är redan sagt – prova något annat!',
+      placeholder: 'Vad svarar folk?',
+      submit: 'Svara',
+      hit: 'På tavlan!',
+      miss: 'Inte på tavlan',
+      timedOut: 'Tiden tog slut',
+    },
     letters: {
       oneTry: 'En gissning – fel svar låser dig',
-      guessPlaceholder: 'Skriv din gissning',
+      fillAll: 'Tryck på en ruta och skriv. Fyll i alla för att gissa.',
+      tiles: 'Rutor att fylla i',
+      tile: (n: number, letter: string | null) => `Ruta ${n}: ${letter ?? 'tom'}`,
+      erase: 'Sudda',
       guess: 'Gissa',
       locked: 'Fel gissning – du är utelåst den här frågan',
       correct: 'Rätt!',

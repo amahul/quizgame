@@ -2,6 +2,7 @@
 // types inferred from them. One pack = one JSON file anywhere under src/content.
 import { z } from 'zod'
 import { MAP_IDS, type MapId } from '../rounds/geo/geo'
+import { MAX_ANSWERS } from '../rounds/survey/logic'
 
 export const REGIONS = ['sverige', 'internationellt', 'blandat'] as const
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
@@ -44,6 +45,13 @@ export const passItemSchema = z.object({
   /** Accepted answers; the first is shown on reveal. */
   answers: z.array(text).min(1),
   fact: text.optional(),
+})
+
+export const surveyItemSchema = z.object({
+  ...itemBase,
+  question: text,
+  /** The board, most common answer first. The order decides the points. */
+  answers: z.array(z.object({ text, aliases: z.array(text).optional() })).min(4).max(MAX_ANSWERS),
 })
 
 export const closestItemSchema = z.object({
@@ -121,6 +129,7 @@ export const packSchema = z.discriminatedUnion('roundType', [
   z.object({ ...packBase, roundType: z.literal('trivia'), items: z.array(triviaItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('closest'), items: z.array(closestItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('pass'), items: z.array(passItemSchema).min(1) }),
+  z.object({ ...packBase, roundType: z.literal('survey'), items: z.array(surveyItemSchema).min(1) }),
   z.object({
     ...packBase,
     roundType: z.literal('letters'),
@@ -144,6 +153,7 @@ export type PackRoundType = Pack['roundType']
 export type TriviaItem = z.infer<typeof triviaItemSchema>
 export type ClosestItem = z.infer<typeof closestItemSchema>
 export type PassItem = z.infer<typeof passItemSchema>
+export type SurveyItem = z.infer<typeof surveyItemSchema>
 export type LettersPackItem = z.infer<typeof lettersItemSchema>
 export type MusicItem = z.infer<typeof musicItemSchema>
 export type GeoItem = z.infer<typeof geoItemSchema>

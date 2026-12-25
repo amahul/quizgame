@@ -4,7 +4,7 @@ import { strings } from '../../i18n'
 import { usePlayerStore } from '../../player/playerStore'
 import { PhoneCountdown } from '../../ui/Countdown'
 import { formatKm, formatPoints } from '../../ui/format'
-import { fullWindow, MAX_ZOOM, project, zoomWindow, type LatLng } from './geo'
+import { fullWindow, MAPS, project, zoomWindow, type LatLng } from './geo'
 import { AnswerStar, GeoMap, Pin, type MapMarker } from './GeoMap'
 import type { GeoView } from './logic'
 
@@ -141,7 +141,7 @@ function PinForm({ view }: { view: Extract<GeoView, { kind: 'geo-question' }> })
         <button
           type="button"
           onClick={() => zoomBy(ZOOM_STEP)}
-          disabled={mapView.width <= full.width / MAX_ZOOM + 0.5}
+          disabled={mapView.width <= (full.width / MAPS[view.map].maxZoom) * 1.01}
           aria-label={t.zoomIn}
           className="h-16 w-16 shrink-0 rounded-2xl bg-white/15 text-4xl font-black disabled:opacity-30"
         >

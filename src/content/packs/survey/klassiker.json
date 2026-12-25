@@ -1,0 +1,540 @@
+{
+  "id": "folk-svarar-klassiker",
+  "name": "Vad svarar folk? – klassiker",
+  "roundType": "survey",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "easy",
+  "description": "Frågeidéer från BuzzFeeds lista med Family Feud-frågor, översatta. Svaren är anpassade till Sverige och ordningen är uppskattad.",
+  "items": [
+    {
+      "id": "badkar",
+      "question": "Nämn något man hittar i ett badkar",
+      "answers": [
+        { "text": "Vatten" },
+        { "text": "Tvål", "aliases": ["duschtvål", "duschkräm"] },
+        { "text": "Badanka", "aliases": ["anka", "gummianka"] },
+        { "text": "Schampo", "aliases": ["balsam"] },
+        { "text": "Skum", "aliases": ["bubblor", "badskum", "bubbelbad"] },
+        { "text": "Hår", "aliases": ["hårstrån"] },
+        { "text": "En människa", "aliases": ["människa", "människor", "jag", "barn"] }
+      ]
+    },
+    {
+      "id": "ser-spoke",
+      "question": "Vad gör du om du ser ett spöke?",
+      "answers": [
+        { "text": "Skriker", "aliases": ["skrika", "skrik"] },
+        { "text": "Springer", "aliases": ["springa", "springer iväg", "flyr", "fly", "springer därifrån"] },
+        { "text": "Pratar med det", "aliases": ["prata med det", "pratar", "prata", "säger hej"] },
+        { "text": "Svimmar", "aliases": ["svimma"] },
+        { "text": "Nyper mig", "aliases": ["nyper mig i armen", "nypa mig i armen", "nypa mig"] },
+        { "text": "Gömmer mig", "aliases": ["gömma mig", "under täcket", "gömmer mig under täcket"] },
+        { "text": "Filmar det", "aliases": ["filma", "filmar", "tar en bild", "fotar", "ta kort"] },
+        { "text": "Ber en bön", "aliases": ["ber", "be", "ber till gud"] }
+      ]
+    },
+    {
+      "id": "blasa-upp",
+      "question": "Nämn något man kan blåsa upp",
+      "answers": [
+        { "text": "Ballong", "aliases": ["ballonger"] },
+        { "text": "Däck", "aliases": ["cykeldäck", "bildäck"] },
+        { "text": "Badboll", "aliases": ["boll", "fotboll"] },
+        { "text": "Luftmadrass", "aliases": ["madrass", "badmadrass"] },
+        { "text": "Badring", "aliases": ["simring", "armpuffar"] },
+        { "text": "Gummibåt", "aliases": ["båt", "uppblåsbar båt"] },
+        { "text": "Hoppborg", "aliases": ["hoppslott"] },
+        { "text": "Tuggummi", "aliases": ["tuggummibubbla", "bubbla"] }
+      ]
+    },
+    {
+      "id": "tecknad-hund",
+      "question": "Nämn en känd hund från film, tv eller serier",
+      "answers": [
+        { "text": "Snobben", "aliases": ["snoopy"] },
+        { "text": "Scooby-Doo", "aliases": ["scooby"] },
+        { "text": "Pluto" },
+        { "text": "Lassie" },
+        { "text": "Långben", "aliases": ["goofy"] },
+        { "text": "Beethoven" },
+        { "text": "Idefix" },
+        { "text": "Milou" }
+      ]
+    },
+    {
+      "id": "fartboter",
+      "question": "Nämn en ursäkt man drar när polisen stoppar en för fortkörning",
+      "answers": [
+        { "text": "Nödsituation", "aliases": ["nödfall", "på väg till sjukhuset", "sjukhuset", "akuten", "akut"] },
+        { "text": "Kissnödig", "aliases": ["måste på toaletten", "toaletten", "bajsnödig", "toa"] },
+        { "text": "Såg inte skylten", "aliases": ["skylten", "såg inte", "visste inte hastigheten"] },
+        { "text": "Märkte inte", "aliases": ["tänkte inte på det", "märkte inte att jag körde för fort", "ouppmärksam"] },
+        { "text": "Sen till jobbet", "aliases": ["sen", "bråttom", "har bråttom", "försenad"] },
+        { "text": "Fel på mätaren", "aliases": ["hastighetsmätaren", "hastighetsmätaren är trasig", "trasig hastighetsmätare"] },
+        { "text": "Höll trafikrytmen", "aliases": ["alla andra kör fort", "följde trafiken", "trafikrytmen"] },
+        { "text": "Ska hämta barnen", "aliases": ["barnen", "hämta på dagis", "hämta barn"] }
+      ]
+    },
+    {
+      "id": "forsta-dejten",
+      "question": "Nämn ett ställe man inte ska ta med någon till på första dejten",
+      "answers": [
+        { "text": "Strippklubb", "aliases": ["strippklubben"] },
+        { "text": "Hem till föräldrarna", "aliases": ["föräldrarna", "föräldrar", "mamma", "hem till mamma"] },
+        { "text": "Snabbmatsställe", "aliases": ["mcdonalds", "donken", "korvkiosk", "max", "snabbmatsrestaurang"] },
+        { "text": "Hem", "aliases": ["hemma", "hem till sig", "hem till mig", "sovrummet"] },
+        { "text": "Kyrkogård", "aliases": ["begravning", "kyrkogården"] },
+        { "text": "Kyrka", "aliases": ["kyrkan"] },
+        { "text": "Nattklubb", "aliases": ["klubb", "bar", "krog", "krogen"] },
+        { "text": "IKEA", "aliases": ["möbelaffär"] }
+      ]
+    },
+    {
+      "id": "koppla-av",
+      "question": "Nämn något man kopplar av med efter jobbet",
+      "answers": [
+        { "text": "Tv", "aliases": ["titta på tv", "film", "serier", "serie", "netflix"] },
+        { "text": "Musik", "aliases": ["lyssna på musik", "radio"] },
+        { "text": "Mobilen", "aliases": ["mobil", "scrolla", "telefonen"] },
+        { "text": "Dusch", "aliases": ["bad", "bada", "duscha", "varmt bad"] },
+        { "text": "Vin", "aliases": ["öl", "ett glas vin", "alkohol", "drink"] },
+        { "text": "Träning", "aliases": ["träna", "promenad", "gym", "springa"] },
+        { "text": "Bok", "aliases": ["läsa", "läsa en bok", "läsa bok"] },
+        { "text": "Mat", "aliases": ["laga mat", "middag", "äta"] }
+      ]
+    },
+    {
+      "id": "kommer-tillbaka",
+      "question": "Nämn något man försöker bli av med men som alltid kommer tillbaka",
+      "answers": [
+        { "text": "Extrakilon", "aliases": ["kilon", "vikten", "fett", "övervikt", "övervikten"] },
+        { "text": "Förkylning", "aliases": ["förkylningen", "sjukdom", "huvudvärk", "snuva"] },
+        { "text": "Finnar", "aliases": ["finne", "acne"] },
+        { "text": "Ogräs", "aliases": ["maskrosor", "mördarsniglar"] },
+        { "text": "Ohyra", "aliases": ["myror", "insekter", "bananflugor", "flugor", "möss"] },
+        { "text": "Exet", "aliases": ["ex", "före detta", "gamla ex"] },
+        { "text": "Damm", "aliases": ["dammråttor", "smuts"] },
+        { "text": "Räkningar", "aliases": ["skulder", "räkning", "skuld"] }
+      ]
+    },
+    {
+      "id": "byta-plats-bio",
+      "question": "Nämn en anledning till att folk byter plats på bion",
+      "answers": [
+        { "text": "Ser dåligt", "aliases": ["bättre utsikt", "dålig sikt", "se bättre", "ser inte"] },
+        { "text": "Högljudda grannar", "aliases": ["någon pratar", "prat", "pratiga grannar", "oväsen", "folk pratar"] },
+        { "text": "Lång person framför", "aliases": ["någon lång framför", "lång person", "lång", "huvud i vägen"] },
+        { "text": "Smutsig stol", "aliases": ["kladdigt säte", "trasig stol", "smutsigt säte", "trasigt säte", "obekväm stol"] },
+        { "text": "Kyssande par", "aliases": ["hånglande par", "par som hånglar", "hångel"] },
+        { "text": "Sitta med kompisar", "aliases": ["kompisar", "vänner", "sitta tillsammans"] },
+        { "text": "Illaluktande granne", "aliases": ["dålig lukt", "någon luktar illa", "lukt", "luktar illa"] },
+        { "text": "Fel plats", "aliases": ["satt på fel plats", "någon annans plats"] }
+      ]
+    },
+    {
+      "id": "barfota",
+      "question": "Nämn ett ställe där man gärna går barfota",
+      "answers": [
+        { "text": "Stranden", "aliases": ["strand", "sand"] },
+        { "text": "Gräsmattan", "aliases": ["gräs", "gräsmatta", "parken", "park"] },
+        { "text": "Hemma", "aliases": ["hemma på golvet", "hem"] },
+        { "text": "Duschen", "aliases": ["dusch", "badrummet"] },
+        { "text": "Sängen", "aliases": ["säng"] },
+        { "text": "Poolen", "aliases": ["simhall", "badhus", "pool", "badhuset"] },
+        { "text": "Trädgården", "aliases": ["trädgård", "altanen", "altan"] },
+        { "text": "Bryggan", "aliases": ["brygga", "båt", "båten"] }
+      ]
+    },
+    {
+      "id": "skrika-offentligt",
+      "question": "Nämn ett ställe där det är okej att skrika högt",
+      "answers": [
+        { "text": "Konsert", "aliases": ["konserten"] },
+        { "text": "Fotbollsmatch", "aliases": ["match", "idrottsevenemang", "idrottsplats", "arena", "fotbollsplan", "hockeymatch"] },
+        { "text": "Nöjespark", "aliases": ["nöjesfält", "gröna lund", "liseberg", "berg- och dalbana"] },
+        { "text": "Skogen", "aliases": ["skog", "i skogen"] },
+        { "text": "Parken", "aliases": ["park", "lekplats", "lekplatsen"] },
+        { "text": "Karaokebar", "aliases": ["karaoke", "krogen", "nattklubb", "bar"] },
+        { "text": "Berg", "aliases": ["bergstopp", "fjället", "fjällen"] },
+        { "text": "Hemma", "aliases": ["hem", "bilen"] }
+      ]
+    },
+    {
+      "id": "turister-pekar",
+      "question": "Nämn något turister pekar på",
+      "answers": [
+        { "text": "Höga byggnader", "aliases": ["skyskrapor", "byggnader", "hus", "skyskrapa", "höghus"] },
+        { "text": "Statyer", "aliases": ["staty", "monument"] },
+        { "text": "Berg" },
+        { "text": "Kartan", "aliases": ["karta", "mobilen"] },
+        { "text": "Slott", "aliases": ["kungliga slottet"] },
+        { "text": "Kyrkor", "aliases": ["kyrka", "katedral"] },
+        { "text": "Djur", "aliases": ["fåglar", "älgar"] },
+        { "text": "Kändisar", "aliases": ["kändis"] }
+      ]
+    },
+    {
+      "id": "kyl-eller-inte",
+      "question": "Nämn något som vissa har i kylskåpet och andra inte",
+      "answers": [
+        { "text": "Ketchup" },
+        { "text": "Bröd" },
+        { "text": "Frukt", "aliases": ["äpplen", "bananer"] },
+        { "text": "Tomater", "aliases": ["tomat"] },
+        { "text": "Jordnötssmör" },
+        { "text": "Ägg" },
+        { "text": "Choklad", "aliases": ["godis"] },
+        { "text": "Smör" }
+      ]
+    },
+    {
+      "id": "frukostbuffe",
+      "question": "Nämn något man tar på hotellets frukostbuffé",
+      "answers": [
+        { "text": "Äggröra", "aliases": ["ägg", "kokt ägg", "stekt ägg"] },
+        { "text": "Bacon" },
+        { "text": "Bröd", "aliases": ["fralla", "smörgås", "croissant", "macka"] },
+        { "text": "Korv", "aliases": ["prinskorv"] },
+        { "text": "Kaffe", "aliases": ["te"] },
+        { "text": "Juice", "aliases": ["apelsinjuice"] },
+        { "text": "Yoghurt", "aliases": ["fil", "müsli", "flingor", "gröt"] },
+        { "text": "Pannkakor", "aliases": ["amerikanska pannkakor", "våfflor", "våffla"] }
+      ]
+    },
+    {
+      "id": "proffsidrott-pengar",
+      "question": "Nämn en sport där proffsen tjänar mycket pengar",
+      "answers": [
+        { "text": "Fotboll" },
+        { "text": "Basket", "aliases": ["nba", "basketboll"] },
+        { "text": "Golf" },
+        { "text": "Tennis" },
+        { "text": "Ishockey", "aliases": ["hockey", "nhl"] },
+        { "text": "Formel 1", "aliases": ["f1", "formel ett", "motorsport"] },
+        { "text": "Amerikansk fotboll", "aliases": ["nfl"] },
+        { "text": "Boxning", "aliases": ["ufc", "mma"] }
+      ]
+    },
+    {
+      "id": "hundra-ar",
+      "question": "Vad gör man en lördagskväll när man är 100 år?",
+      "answers": [
+        { "text": "Sover", "aliases": ["sova", "sov"] },
+        { "text": "Tittar på tv", "aliases": ["tv", "titta på tv", "ser på tv"] },
+        { "text": "Äter", "aliases": ["äta", "äter middag", "middag"] },
+        { "text": "Dansar", "aliases": ["dansa", "dans"] },
+        { "text": "Dricker", "aliases": ["dricka", "dricker vin", "vin"] },
+        { "text": "Spelar bingo", "aliases": ["bingo", "spela bingo", "spelar kort", "spela kort"] },
+        { "text": "Löser korsord", "aliases": ["korsord", "läser", "läsa"] },
+        { "text": "Är död", "aliases": ["död", "ligger i graven"] }
+      ]
+    },
+    {
+      "id": "klamma-sig-i",
+      "question": "Nämn något man försöker klämma sig i",
+      "answers": [
+        { "text": "Trånga kläder", "aliases": ["byxor", "jeans", "kläder", "för små kläder", "tajta jeans", "klänning"] },
+        { "text": "Skor", "aliases": ["för små skor"] },
+        { "text": "Parkeringsplats", "aliases": ["parkeringsficka", "fickparkering"] },
+        { "text": "Full buss", "aliases": ["buss", "tunnelbana", "tunnelbanan", "tåg"] },
+        { "text": "Hiss", "aliases": ["full hiss", "hissen"] },
+        { "text": "Bil", "aliases": ["baksätet", "bilen", "liten bil"] },
+        { "text": "Soffa", "aliases": ["soffan", "bås"] },
+        { "text": "Folkmassa", "aliases": ["kö", "folksamling"] }
+      ]
+    },
+    {
+      "id": "halla-i-bil",
+      "question": "Nämn något man inte ska hålla i när man kör bil",
+      "answers": [
+        { "text": "Mobilen", "aliases": ["mobil", "telefon", "telefonen"] },
+        { "text": "Mat", "aliases": ["hamburgare", "smörgås", "macka"] },
+        { "text": "Alkohol", "aliases": ["öl", "ölburk", "vinflaska", "sprit"] },
+        { "text": "Barn", "aliases": ["bebis", "en bebis"] },
+        { "text": "Kaffe", "aliases": ["dricka", "läsk", "kaffekopp"] },
+        { "text": "Cigarett", "aliases": ["cigaretter", "snusdosa"] },
+        { "text": "Smink", "aliases": ["läppstift", "mascara"] },
+        { "text": "Djur", "aliases": ["hund", "katt", "husdjur"] }
+      ]
+    },
+    {
+      "id": "strangar",
+      "question": "Nämn ett instrument med strängar",
+      "answers": [
+        { "text": "Gitarr", "aliases": ["elgitarr"] },
+        { "text": "Fiol", "aliases": ["violin"] },
+        { "text": "Ukulele" },
+        { "text": "Banjo" },
+        { "text": "Harpa" },
+        { "text": "Bas", "aliases": ["elbas", "kontrabas", "basgitarr"] },
+        { "text": "Cello" },
+        { "text": "Piano", "aliases": ["flygel"] }
+      ]
+    },
+    {
+      "id": "blot-yrke",
+      "question": "Nämn ett yrke där man blir blöt",
+      "answers": [
+        { "text": "Dykare", "aliases": ["simmare", "simlärare"] },
+        { "text": "Badvakt", "aliases": ["livräddare", "strandvakt"] },
+        { "text": "Brandman", "aliases": ["brandmän", "brandkår"] },
+        { "text": "Rörmokare", "aliases": ["vvs-montör"] },
+        { "text": "Fiskare", "aliases": ["sjöman"] },
+        { "text": "Diskare" },
+        { "text": "Biltvättare", "aliases": ["fönsterputsare"] },
+        { "text": "Städare", "aliases": ["lokalvårdare"] }
+      ]
+    },
+    {
+      "id": "toako",
+      "question": "Nämn ett ställe där det alltid är kö till toaletten",
+      "answers": [
+        { "text": "Konsert", "aliases": ["konserten", "festival", "festivalen"] },
+        { "text": "Idrottsarena", "aliases": ["fotbollsmatch", "arena", "match", "hockeymatch"] },
+        { "text": "Krogen", "aliases": ["bar", "nattklubb", "krog", "klubb", "pub"] },
+        { "text": "Bion", "aliases": ["bio", "teater", "teatern"] },
+        { "text": "Nöjespark", "aliases": ["liseberg", "gröna lund", "nöjesfält"] },
+        { "text": "Restaurang", "aliases": ["restaurangen", "café"] },
+        { "text": "Flygplan", "aliases": ["flygplanet", "tåget", "tåg", "flygplats"] },
+        { "text": "Köpcentrum", "aliases": ["galleria", "varuhus"] }
+      ]
+    },
+    {
+      "id": "uttrakad",
+      "question": "Nämn något man gör när man har tråkigt",
+      "answers": [
+        { "text": "Tittar på tv", "aliases": ["tv", "titta på tv", "film", "ser på film", "netflix"] },
+        { "text": "Scrollar på mobilen", "aliases": ["mobilen", "scrolla", "scrollar", "tiktok", "instagram"] },
+        { "text": "Spelar spel", "aliases": ["tv-spel", "spela tv-spel", "spelar", "spela spel", "datorspel"] },
+        { "text": "Läser", "aliases": ["läsa", "läser en bok", "läsa bok", "bok"] },
+        { "text": "Sover", "aliases": ["sova", "tar en tupplur", "tupplur"] },
+        { "text": "Äter", "aliases": ["äta", "godis", "öppnar kylskåpet", "snacks"] },
+        { "text": "Ringer en kompis", "aliases": ["ringa", "ringer någon", "ringa en vän"] },
+        { "text": "Städar", "aliases": ["städa"] }
+      ]
+    },
+    {
+      "id": "vampyrer",
+      "question": "Nämn något man förknippar med vampyrer",
+      "answers": [
+        { "text": "Blod", "aliases": ["suga blod", "dricka blod", "blodsugare"] },
+        { "text": "Dracula" },
+        { "text": "Vitlök" },
+        { "text": "Huggtänder", "aliases": ["tänder", "vassa tänder"] },
+        { "text": "Fladdermöss", "aliases": ["fladdermus"] },
+        { "text": "Mantel", "aliases": ["cape", "svart mantel"] },
+        { "text": "Twilight", "aliases": ["edward cullen"] },
+        { "text": "Kista", "aliases": ["likkista"] }
+      ]
+    },
+    {
+      "id": "rinner",
+      "question": "Nämn något som kan rinna",
+      "answers": [
+        { "text": "Vatten", "aliases": ["kran", "vattenkran", "kranen"] },
+        { "text": "Näsan", "aliases": ["näsa", "snor"] },
+        { "text": "Blod" },
+        { "text": "Smink", "aliases": ["mascara"] },
+        { "text": "Svett" },
+        { "text": "Tårar", "aliases": ["tår"] },
+        { "text": "Bäck", "aliases": ["flod", "älv", "å"] },
+        { "text": "Glass", "aliases": ["is", "smält glass"] }
+      ]
+    },
+    {
+      "id": "sak-med-tander",
+      "question": "Nämn något som har tänder",
+      "answers": [
+        { "text": "Människor", "aliases": ["människa", "barn", "en mun", "munnen"] },
+        { "text": "Haj", "aliases": ["hajar"] },
+        { "text": "Såg", "aliases": ["motorsåg"] },
+        { "text": "Kam", "aliases": ["hårkam"] },
+        { "text": "Krokodil", "aliases": ["krokodiler", "alligator"] },
+        { "text": "Dragkedja", "aliases": ["blixtlås"] },
+        { "text": "Hund", "aliases": ["djur", "lejon", "varg", "katt"] },
+        { "text": "Gaffel", "aliases": ["kratta", "kugghjul"] }
+      ]
+    },
+    {
+      "id": "en-gang-i-veckan",
+      "question": "Nämn något folk gör en gång i veckan",
+      "answers": [
+        { "text": "Tvättar", "aliases": ["tvätta", "tvätt"] },
+        { "text": "Handlar mat", "aliases": ["veckohandlar", "handla", "storhandlar", "handlar", "handla mat"] },
+        { "text": "Tränar", "aliases": ["träna", "träning", "gymmet"] },
+        { "text": "Städar", "aliases": ["städa", "dammsuger", "dammsuga"] },
+        { "text": "Ringer mamma", "aliases": ["ringa mamma", "ringer föräldrarna", "ringa föräldrarna"] },
+        { "text": "Klipper gräset", "aliases": ["klippa gräset"] },
+        { "text": "Äter tacos", "aliases": ["tacos", "fredagsmys", "tacofredag"] },
+        { "text": "Slänger soporna", "aliases": ["sopor", "soporna", "återvinner", "pantar", "panta"] }
+      ]
+    },
+    {
+      "id": "ha-i-bilen",
+      "question": "Nämn något man alltid ska ha i bilen",
+      "answers": [
+        { "text": "Reservdäck", "aliases": ["däck", "extradäck"] },
+        { "text": "Varningstriangel", "aliases": ["triangel", "reflexväst"] },
+        { "text": "Första hjälpen-låda", "aliases": ["första hjälpen", "förbandslåda", "plåster"] },
+        { "text": "Isskrapa", "aliases": ["skrapa"] },
+        { "text": "Vatten", "aliases": ["mat", "snacks", "dricka"] },
+        { "text": "Startkablar", "aliases": ["startkabel"] },
+        { "text": "Körkort", "aliases": ["körkortet"] },
+        { "text": "Domkraft", "aliases": ["verktyg", "fälgkors"] }
+      ]
+    },
+    {
+      "id": "blasigt",
+      "question": "Nämn något som är lättare när det blåser",
+      "answers": [
+        { "text": "Flyga drake", "aliases": ["drake", "drakflygning"] },
+        { "text": "Segla", "aliases": ["segling", "åka segelbåt"] },
+        { "text": "Vindsurfa", "aliases": ["surfa", "kitesurfa", "vindsurfing"] },
+        { "text": "Torka tvätt", "aliases": ["tvätt", "hänga tvätt", "torka kläder"] },
+        { "text": "Vindkraft", "aliases": ["vindkraftverk", "producera el", "göra el"] },
+        { "text": "Cykla i medvind", "aliases": ["cykla", "medvind", "springa i medvind"] }
+      ]
+    },
+    {
+      "id": "slickar-pa",
+      "question": "Nämn något man slickar på",
+      "answers": [
+        { "text": "Glass", "aliases": ["mjukglass", "glasstrut"] },
+        { "text": "Klubba", "aliases": ["klubbor", "godisklubba"] },
+        { "text": "Frimärke", "aliases": ["frimärken"] },
+        { "text": "Isglass", "aliases": ["piggelin"] },
+        { "text": "Kuvert" },
+        { "text": "Sked", "aliases": ["slev", "visp", "smetskål", "bunke"] },
+        { "text": "Fingrarna", "aliases": ["fingrar"] },
+        { "text": "Läpparna", "aliases": ["läppar"] }
+      ]
+    },
+    {
+      "id": "framfor-spegeln",
+      "question": "Nämn något man gör framför spegeln",
+      "answers": [
+        { "text": "Borstar tänderna", "aliases": ["borsta tänderna"] },
+        { "text": "Borstar håret", "aliases": ["fixar håret", "kammar håret", "borsta håret", "fixa håret", "kamma sig"] },
+        { "text": "Sminkar sig", "aliases": ["sminka sig", "smink", "målar sig"] },
+        { "text": "Klämmer finnar", "aliases": ["klämma finnar", "finnar"] },
+        { "text": "Kollar kläderna", "aliases": ["provar kläder", "kläder", "kolla outfiten", "prova kläder"] },
+        { "text": "Rakar sig", "aliases": ["raka sig", "rakning"] },
+        { "text": "Dansar", "aliases": ["dansa", "övar danssteg"] },
+        { "text": "Pratar med sig själv", "aliases": ["övar tal", "prata med sig själv", "öva tal"] }
+      ]
+    },
+    {
+      "id": "ramla-ur",
+      "question": "Nämn något man kan ramla ur eller av",
+      "answers": [
+        { "text": "Träd", "aliases": ["ett träd", "trädet"] },
+        { "text": "Säng", "aliases": ["sängen"] },
+        { "text": "Stol", "aliases": ["stolen", "barnstol"] },
+        { "text": "Cykel", "aliases": ["cykeln"] },
+        { "text": "Häst", "aliases": ["hästen", "hästryggen"] },
+        { "text": "Båt", "aliases": ["båten"] },
+        { "text": "Stege", "aliases": ["stegen"] },
+        { "text": "Gunga", "aliases": ["hängmatta", "gungan"] }
+      ]
+    },
+    {
+      "id": "fira-fest",
+      "question": "Nämn en anledning att ha fest",
+      "answers": [
+        { "text": "Födelsedag", "aliases": ["födelsedagar", "fyller år", "födelsedagsfest"] },
+        { "text": "Bröllop" },
+        { "text": "Studenten", "aliases": ["examen", "student", "studentfest"] },
+        { "text": "Nyår", "aliases": ["nyårsafton"] },
+        { "text": "Midsommar" },
+        { "text": "Inflyttning", "aliases": ["inflyttningsfest", "ny lägenhet"] },
+        { "text": "Dop", "aliases": ["barndop", "konfirmation"] },
+        { "text": "Möhippa", "aliases": ["svensexa"] }
+      ]
+    },
+    {
+      "id": "saker-droppar",
+      "question": "Nämn något som droppar",
+      "answers": [
+        { "text": "Kranen", "aliases": ["kran", "vattenkran", "vatten"] },
+        { "text": "Näsan", "aliases": ["näsa", "snor"] },
+        { "text": "Stearinljus", "aliases": ["ljus"] },
+        { "text": "Glass" },
+        { "text": "Kaffe", "aliases": ["kaffebryggare"] },
+        { "text": "Istapp", "aliases": ["istappar"] },
+        { "text": "Tak", "aliases": ["läckande tak", "taket"] },
+        { "text": "Paraply", "aliases": ["regn", "regnjacka"] }
+      ]
+    },
+    {
+      "id": "barn-hoppar",
+      "question": "Nämn något barn älskar att hoppa på eller i",
+      "answers": [
+        { "text": "Sängen", "aliases": ["säng"] },
+        { "text": "Studsmatta", "aliases": ["studsmattan"] },
+        { "text": "Soffan", "aliases": ["soffa"] },
+        { "text": "Lövhög", "aliases": ["löv", "lövhögar"] },
+        { "text": "Vattenpöl", "aliases": ["vattenpölar", "pöl", "pölar"] },
+        { "text": "Hoppborg", "aliases": ["hoppslott"] },
+        { "text": "Hopprep" },
+        { "text": "Snöhög", "aliases": ["snö", "snödriva"] }
+      ]
+    },
+    {
+      "id": "glomma-semester",
+      "question": "Nämn det värsta att glömma när man åker på semester",
+      "answers": [
+        { "text": "Passet", "aliases": ["pass"] },
+        { "text": "Pengar", "aliases": ["kreditkort", "plånbok", "bankkort", "plånboken"] },
+        { "text": "Kläder", "aliases": ["underkläder", "skor", "kalsonger", "trosor"] },
+        { "text": "Mobilen", "aliases": ["mobil", "telefonen", "telefon"] },
+        { "text": "Medicin", "aliases": ["mediciner", "tabletter"] },
+        { "text": "Tandborste", "aliases": ["necessär", "necessären", "tandborsten"] },
+        { "text": "Laddare", "aliases": ["laddaren", "mobilladdare"] },
+        { "text": "Biljetter", "aliases": ["biljett", "biljetterna"] }
+      ]
+    },
+    {
+      "id": "lang-hals",
+      "question": "Nämn något med lång hals",
+      "answers": [
+        { "text": "Giraff", "aliases": ["giraffer"] },
+        { "text": "Struts", "aliases": ["strutsar"] },
+        { "text": "Flaska", "aliases": ["vinflaska", "ölflaska"] },
+        { "text": "Svan", "aliases": ["svanar"] },
+        { "text": "Gitarr", "aliases": ["fiol"] },
+        { "text": "Trana", "aliases": ["häger", "tranor"] },
+        { "text": "Dinosaurie", "aliases": ["långhals", "brachiosaurus"] },
+        { "text": "Lama", "aliases": ["alpacka"] }
+      ]
+    },
+    {
+      "id": "romantiskt-bad",
+      "question": "Nämn något som gör ett bad romantiskt",
+      "answers": [
+        { "text": "Levande ljus", "aliases": ["ljus", "stearinljus", "tända ljus"] },
+        { "text": "Bubblor", "aliases": ["skum", "badskum", "bubbelbad"] },
+        { "text": "Rosenblad", "aliases": ["rosor", "blommor"] },
+        { "text": "Sällskap", "aliases": ["en partner", "någon annan", "partner"] },
+        { "text": "Musik", "aliases": ["lugn musik"] },
+        { "text": "Champagne", "aliases": ["vin", "bubbel", "alkohol"] },
+        { "text": "Badolja", "aliases": ["olja", "badbomb"] },
+        { "text": "Choklad", "aliases": ["jordgubbar"] }
+      ]
+    },
+    {
+      "id": "radd-att-aka",
+      "question": "Nämn något vissa är rädda för att åka",
+      "answers": [
+        { "text": "Flygplan", "aliases": ["flyg", "flygplanet"] },
+        { "text": "Berg- och dalbana", "aliases": ["bergochdalbana", "fritt fall", "karusell", "karuseller"] },
+        { "text": "Motorcykel", "aliases": ["mc", "moped"] },
+        { "text": "Båt", "aliases": ["båten", "färja", "färjan"] },
+        { "text": "Hiss", "aliases": ["hissen"] },
+        { "text": "Häst" },
+        { "text": "Skidlift", "aliases": ["linbana", "lift", "skidor"] },
+        { "text": "Helikopter" }
+      ]
+    }
+  ]
+}

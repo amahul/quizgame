@@ -57,8 +57,22 @@ export type LettersAction = { type: 'letters-reveal' } | { type: 'letters-next' 
 export type LetterStatus = 'open' | 'correct' | 'locked'
 
 export type LettersView =
-  | { kind: 'letters-guess'; questionIndex: number; theme: string; prompt: string; status: LetterStatus; points: number }
+  | {
+      kind: 'letters-guess'
+      questionIndex: number
+      theme: string
+      prompt: string
+      status: LetterStatus
+      points: number
+      /** The answer with HIDDEN for every letter: the tiles to fill in, flipped or not. */
+      board: string
+      /** The answer has digits, so the phone's keyboard needs them. */
+      digits: boolean
+    }
   | { kind: 'letters-result'; status: LetterStatus; points: number; answer: string }
+
+/** Stands for a tile in the board sent to phones. */
+export const HIDDEN = '_'
 
 /** Letters and digits are hidden; spaces and punctuation are always visible. */
 export const isHideable = (char: string) => /[\p{L}\p{N}]/u.test(char)
@@ -115,6 +129,9 @@ function flipsDue(state: LettersState, now: number): number {
 export function revealedPositions(state: LettersState): Set<number> {
   return new Set(state.flipOrder.slice(0, state.revealedCount))
 }
+
+/** The answer's shape: every letter replaced by HIDDEN, spaces and punctuation kept. */
+export const boardOf = (answer: string): string => [...answer].map((char) => (isHideable(char) ? HIDDEN : char)).join('')
 
 export const statusOf = (state: LettersState, playerId: string): LetterStatus => {
   if (!Object.hasOwn(state.guesses, playerId)) return 'open'
@@ -221,6 +238,15 @@ export const letters: RoundDefinition<LettersSetup, LettersState, LettersIntent,
     const status = statusOf(state, playerId)
     const points = Object.hasOwn(state.guesses, playerId) ? state.guesses[playerId].points : 0
     if (state.stage === 'reveal') return { kind: 'letters-result', status, points, answer: item.answer }
-    return { kind: 'letters-guess', questionIndex: state.index, theme: item.theme, prompt: item.prompt, status, points }
+    return {
+      kind: 'letters-guess',
+      questionIndex: state.index,
+      theme: item.theme,
+      prompt: item.prompt,
+      status,
+      points,
+      board: boardOf(item.answer),
+      digits: /\p{N}/u.test(item.answer),
+    }
   },
 }

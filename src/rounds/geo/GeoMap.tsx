@@ -41,7 +41,7 @@ interface Pinch {
 }
 
 /**
- * A map of Sweden or Europe that fills its parent (keeping its proportions), with
+ * A map of Sweden, Europe or the world that fills its parent (keeping its proportions), with
  * HTML markers and lines on top. With `onPick` it is interactive: one finger (or
  * the mouse) places and drags the pin, two fingers pinch to zoom and drag to pan
  * (reported through `onViewChange`), and the mouse wheel zooms. With only
@@ -74,7 +74,7 @@ export function GeoMap({
   // Every window has the map's proportions, so the box only depends on the map.
   const full = mapSize(map)
   const [ref, box] = useFittedBox(full.width / full.height)
-  const shapes = MAP_SHAPES[map]
+  const { focus, others, lakes, unit } = MAP_SHAPES[map]
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const pinch = useRef<Pinch | null>(null)
   // Once two fingers have been down, lifting one must not drop the pin somewhere.
@@ -153,8 +153,11 @@ export function GeoMap({
       >
         <svg viewBox={`${win.x} ${win.y} ${win.width} ${win.height}`} className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x={win.x} y={win.y} width={win.width} height={win.height} fill="#1e3a8a" />
-          <path d={shapes.others} fill="#a5b4fc" stroke="#1e1b4b" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-          <path d={shapes.focus} fill="#eef2ff" stroke="#1e1b4b" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          <g transform={`scale(${unit})`} stroke="#1e1b4b" strokeLinejoin="round">
+            <path d={others} fill="#a5b4fc" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            <path d={focus} fill="#eef2ff" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+            <path d={lakes} fill="#1e3a8a" strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
+          </g>
           {lines.map(([a, b], i) => {
             const p = project(map, a)
             const q = project(map, b)

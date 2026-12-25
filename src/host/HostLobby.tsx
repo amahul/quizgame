@@ -5,9 +5,8 @@ import { strings } from '../i18n'
 import { AvatarBadge } from '../ui/AvatarBadge'
 import { HostControls } from './HostControls'
 import { useHostStore } from './hostStore'
+import { joinLink } from './joinLink'
 import { estimateMinutes } from '../content/setup'
-
-const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]']
 
 export function HostLobby() {
   const code = useHostStore((s) => s.room!.code)
@@ -15,9 +14,7 @@ export function HostLobby() {
   const ready = useHostStore((s) => canStart(s.room!))
   const start = useHostStore((s) => s.start)
 
-  const { origin, pathname, host, hostname } = window.location
-  const joinUrl = `${origin}${pathname}#/play?room=${code}`
-  const displayUrl = `${host}${pathname}`.replace(/\/$/, '')
+  const { joinUrl, displayUrl, isLocalhost } = joinLink(code)
 
   return (
     <main className="grid h-dvh grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-12 p-12">
@@ -41,7 +38,7 @@ export function HostLobby() {
           <QRCodeSVG value={joinUrl} size={260} />
         </div>
         <p className="text-2xl">{strings.host.scanToJoin}</p>
-        {LOCAL_HOSTNAMES.includes(hostname) && (
+        {isLocalhost && (
           <p className="rounded-2xl bg-amber-400/20 p-4 text-lg text-amber-100">{strings.host.localhostWarning}</p>
         )}
       </section>

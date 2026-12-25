@@ -167,6 +167,8 @@ describe('letters round', () => {
       prompt: 'Borta bra men…',
       status: 'open',
       points: 0,
+      board: '_____ ____',
+      digits: false,
     })
     expect(JSON.stringify(view)).not.toContain('hemma')
 
@@ -174,6 +176,11 @@ describe('letters round', () => {
     expect(letters.playerView(s, 'anna', ctx())).toMatchObject({ status: 'correct', points: 1000 })
     s = letters.onHostAction(s, { type: 'letters-reveal' }, ctx()).state
     expect(letters.playerView(s, 'bo', ctx())).toEqual({ kind: 'letters-result', status: 'open', points: 0, answer: 'hemma bäst' })
+  })
+
+  it('phones never get the letters, not even flipped ones', () => {
+    const s = { ...letters.start({ items: [{ prompt: 'p', answer: 'Ja, 7 år', theme: 't' }] }, ctx()), flipOrder: [6, 0, 1, 4, 7], revealedCount: 2 }
+    expect(letters.playerView(s, 'anna', ctx())).toMatchObject({ board: '__, _ __', digits: true })
   })
 
   it('parses guesses and truncates long ones', () => {

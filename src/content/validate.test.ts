@@ -37,6 +37,7 @@ describe('the bundled content', () => {
     expect(count((p) => p.roundType === 'music')).toBeGreaterThanOrEqual(40)
     expect(count((p) => p.roundType === 'geo' && p.map === 'sverige')).toBeGreaterThanOrEqual(25)
     expect(count((p) => p.roundType === 'geo' && p.map === 'europa')).toBeGreaterThanOrEqual(25)
+    expect(count((p) => p.roundType === 'geo' && p.map === 'varlden')).toBeGreaterThanOrEqual(40)
     for (const [id, min] of [['tema-yrken', 25], ['tema-artister', 25], ['tema-stader', 25], ['tema-filmcitat', 20]] as const) {
       expect(real.packs.find((p) => p.id === id)?.items.length).toBeGreaterThanOrEqual(min)
     }
@@ -88,6 +89,20 @@ describe('geo packs', () => {
   it('flags places outside the map and the same photo twice', () => {
     expect(run(geoPack([place('a', { lat: 48.86, lng: 2.29 })])).errors[0]).toMatch(/outside the sverige map/)
     expect(run(geoPack([place('a'), place('b', { commonsFile: 'a.jpg' })])).errors[0]).toMatch(/duplicates/)
+  })
+})
+
+describe('survey packs', () => {
+  const surveyPack = (answers: unknown[]) => ({ ...triviaPack('s', []), roundType: 'survey', items: [{ id: 'x', question: 'Fråga?', answers }] })
+  const good = [{ text: 'Hund' }, { text: 'Katt' }, { text: 'Kanin' }, { text: 'Fisk' }]
+
+  it('accepts a good pack and needs four to eight answers', () => {
+    expect(run(surveyPack(good)).errors).toEqual([])
+    expect(run(surveyPack(good.slice(1))).errors).toHaveLength(1)
+  })
+
+  it('flags an alias that points at two answers', () => {
+    expect(run(surveyPack([...good, { text: 'Valp', aliases: ['hund'] }])).errors[0]).toMatch(/listed twice/)
   })
 })
 

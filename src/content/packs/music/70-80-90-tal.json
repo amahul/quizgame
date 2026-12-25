@@ -1,0 +1,908 @@
+{
+  "id": "musik-70-80-90-tal",
+  "name": "Musik – 70-, 80- och 90-tal",
+  "roundType": "music",
+  "language": "sv",
+  "region": "blandat",
+  "difficulty": "medium",
+  "description": "Välkända hits från 70-, 80- och 90-talet, svenska och internationella. Ljudet är Deezers 30-sekundersklipp.",
+  "items": [
+    {
+      "id": "the-jackson-5-abc",
+      "artist": "The Jackson 5",
+      "title": "ABC",
+      "artistAliases": [
+        "Jackson Five",
+        "The Jacksons"
+      ],
+      "year": 1970,
+      "region": "internationellt",
+      "deezerId": 920082,
+      "search": "The Jackson 5 ABC"
+    },
+    {
+      "id": "elton-john-your-song",
+      "artist": "Elton John",
+      "title": "Your Song",
+      "year": 1970,
+      "region": "internationellt",
+      "deezerId": 880181,
+      "search": "Elton John Your Song"
+    },
+    {
+      "id": "john-lennon-imagine",
+      "artist": "John Lennon",
+      "title": "Imagine",
+      "year": 1971,
+      "region": "internationellt",
+      "deezerId": 7193834,
+      "search": "John Lennon Imagine"
+    },
+    {
+      "id": "deep-purple-smoke-on-the-water",
+      "artist": "Deep Purple",
+      "title": "Smoke on the Water",
+      "year": 1972,
+      "region": "internationellt",
+      "deezerId": 60840057,
+      "search": "Deep Purple Smoke on the Water"
+    },
+    {
+      "id": "bill-withers-lean-on-me",
+      "artist": "Bill Withers",
+      "title": "Lean on Me",
+      "year": 1972,
+      "region": "internationellt",
+      "deezerId": 863911,
+      "search": "Bill Withers Lean on Me"
+    },
+    {
+      "id": "elton-john-rocket-man",
+      "artist": "Elton John",
+      "title": "Rocket Man",
+      "titleAliases": [
+        "Rocketman"
+      ],
+      "year": 1972,
+      "region": "internationellt",
+      "deezerId": 1144863,
+      "search": "Elton John Rocket Man"
+    },
+    {
+      "id": "billy-joel-piano-man",
+      "artist": "Billy Joel",
+      "title": "Piano Man",
+      "year": 1973,
+      "region": "internationellt",
+      "deezerId": 14333215,
+      "search": "Billy Joel Piano Man"
+    },
+    {
+      "id": "lynyrd-skynyrd-sweet-home-alabama",
+      "artist": "Lynyrd Skynyrd",
+      "title": "Sweet Home Alabama",
+      "artistAliases": [
+        "Lynard Skynard"
+      ],
+      "year": 1974,
+      "region": "internationellt",
+      "deezerId": 24949681,
+      "search": "Lynyrd Skynyrd Sweet Home Alabama"
+    },
+    {
+      "id": "bjorn-skifs-michelangelo",
+      "artist": "Björn Skifs",
+      "title": "Michelangelo",
+      "artistAliases": [
+        "Skifs"
+      ],
+      "year": 1975,
+      "region": "sverige",
+      "deezerId": 15676453,
+      "search": "Björn Skifs Michelangelo"
+    },
+    {
+      "id": "harpo-moviestar",
+      "artist": "Harpo",
+      "title": "Moviestar",
+      "year": 1975,
+      "region": "sverige",
+      "deezerId": 6104213,
+      "search": "Harpo Moviestar"
+    },
+    {
+      "id": "boney-m-daddy-cool",
+      "artist": "Boney M.",
+      "title": "Daddy Cool",
+      "year": 1976,
+      "region": "internationellt",
+      "deezerId": 364951,
+      "search": "Boney M. Daddy Cool"
+    },
+    {
+      "id": "abba-money-money-money",
+      "artist": "ABBA",
+      "title": "Money, Money, Money",
+      "year": 1976,
+      "region": "sverige",
+      "deezerId": 884036,
+      "search": "ABBA Money, Money, Money"
+    },
+    {
+      "id": "baccara-yes-sir-i-can-boogie",
+      "artist": "Baccara",
+      "title": "Yes Sir, I Can Boogie",
+      "year": 1977,
+      "region": "internationellt",
+      "deezerId": 16235816,
+      "search": "Baccara Yes Sir, I Can Boogie"
+    },
+    {
+      "id": "abba-take-a-chance-on-me",
+      "artist": "ABBA",
+      "title": "Take a Chance on Me",
+      "year": 1977,
+      "region": "sverige",
+      "deezerId": 884028,
+      "search": "ABBA Take a Chance on Me"
+    },
+    {
+      "id": "chic-le-freak",
+      "artist": "Chic",
+      "title": "Le Freak",
+      "year": 1978,
+      "region": "internationellt",
+      "deezerId": 72060062,
+      "search": "Chic Le Freak"
+    },
+    {
+      "id": "blondie-heart-of-glass",
+      "artist": "Blondie",
+      "title": "Heart of Glass",
+      "year": 1978,
+      "region": "internationellt",
+      "deezerId": 3121608,
+      "search": "Blondie Heart of Glass"
+    },
+    {
+      "id": "donna-summer-hot-stuff",
+      "artist": "Donna Summer",
+      "title": "Hot Stuff",
+      "year": 1979,
+      "region": "internationellt",
+      "deezerId": 538706952,
+      "search": "Donna Summer Hot Stuff"
+    },
+    {
+      "id": "pink-floyd-another-brick-in-the-wall-pt-2",
+      "artist": "Pink Floyd",
+      "title": "Another Brick in the Wall, Pt. 2",
+      "titleAliases": [
+        "Another Brick in the Wall"
+      ],
+      "year": 1979,
+      "region": "internationellt",
+      "deezerId": 116914094,
+      "search": "Pink Floyd Another Brick in the Wall, Pt. 2"
+    },
+    {
+      "id": "the-knack-my-sharona",
+      "artist": "The Knack",
+      "title": "My Sharona",
+      "year": 1979,
+      "region": "internationellt",
+      "deezerId": 3248376,
+      "search": "The Knack My Sharona"
+    },
+    {
+      "id": "kiss-i-was-made-for-lovin-you",
+      "artist": "Kiss",
+      "title": "I Was Made for Lovin' You",
+      "titleAliases": [
+        "I Was Made for Loving You"
+      ],
+      "year": 1979,
+      "region": "internationellt",
+      "deezerId": 2267042,
+      "search": "Kiss I Was Made for Lovin' You"
+    },
+    {
+      "id": "ted-gardestad-satellit",
+      "artist": "Ted Gärdestad",
+      "title": "Satellit",
+      "year": 1979,
+      "region": "sverige",
+      "deezerId": 914062542,
+      "search": "Ted Gärdestad Satellit"
+    },
+    {
+      "id": "bob-marley-the-wailers-could-you-be-loved",
+      "artist": "Bob Marley & The Wailers",
+      "title": "Could You Be Loved",
+      "artistAliases": [
+        "Bob Marley"
+      ],
+      "year": 1980,
+      "region": "internationellt",
+      "deezerId": 2542703,
+      "search": "Bob Marley & The Wailers Could You Be Loved"
+    },
+    {
+      "id": "dolly-parton-9-to-5",
+      "artist": "Dolly Parton",
+      "title": "9 to 5",
+      "titleAliases": [
+        "Nine to Five"
+      ],
+      "year": 1980,
+      "region": "internationellt",
+      "deezerId": 992937,
+      "search": "Dolly Parton 9 to 5"
+    },
+    {
+      "id": "gyllene-tider-nar-vi-tva-blir-en",
+      "artist": "Gyllene Tider",
+      "title": "När vi två blir en",
+      "year": 1980,
+      "region": "sverige",
+      "deezerId": 3480458,
+      "search": "Gyllene Tider När vi två blir en"
+    },
+    {
+      "id": "noice-en-kvall-i-tunnelbanan",
+      "artist": "Noice",
+      "title": "En kväll i tunnelbanan",
+      "year": 1980,
+      "region": "sverige",
+      "deezerId": 2376915945,
+      "search": "Noice En kväll i tunnelbanan",
+      "verify": true
+    },
+    {
+      "id": "abba-the-winner-takes-it-all",
+      "artist": "ABBA",
+      "title": "The Winner Takes It All",
+      "year": 1980,
+      "region": "sverige",
+      "deezerId": 884035,
+      "search": "ABBA The Winner Takes It All"
+    },
+    {
+      "id": "soft-cell-tainted-love",
+      "artist": "Soft Cell",
+      "title": "Tainted Love",
+      "year": 1981,
+      "region": "internationellt",
+      "deezerId": 1173622,
+      "search": "Soft Cell Tainted Love"
+    },
+    {
+      "id": "men-at-work-down-under",
+      "artist": "Men at Work",
+      "title": "Down Under",
+      "year": 1981,
+      "region": "internationellt",
+      "deezerId": 1030221,
+      "search": "Men at Work Down Under"
+    },
+    {
+      "id": "phil-collins-in-the-air-tonight",
+      "artist": "Phil Collins",
+      "title": "In the Air Tonight",
+      "year": 1981,
+      "region": "internationellt",
+      "deezerId": 134036212,
+      "search": "Phil Collins In the Air Tonight"
+    },
+    {
+      "id": "secret-service-flash-in-the-night",
+      "artist": "Secret Service",
+      "title": "Flash in the Night",
+      "year": 1981,
+      "region": "sverige",
+      "deezerId": 1170312,
+      "search": "Secret Service Flash in the Night"
+    },
+    {
+      "id": "dexys-midnight-runners-come-on-eileen",
+      "artist": "Dexys Midnight Runners",
+      "title": "Come On Eileen",
+      "artistAliases": [
+        "Dexys"
+      ],
+      "year": 1982,
+      "region": "internationellt",
+      "deezerId": 106344460,
+      "search": "Dexys Midnight Runners Come On Eileen"
+    },
+    {
+      "id": "michael-jackson-beat-it",
+      "artist": "Michael Jackson",
+      "title": "Beat It",
+      "year": 1982,
+      "region": "internationellt",
+      "deezerId": 4763165,
+      "search": "Michael Jackson Beat It"
+    },
+    {
+      "id": "lustans-lakejer-diamanter-ar-en-flickas-basta-van",
+      "artist": "Lustans Lakejer",
+      "title": "Diamanter är en flickas bästa vän",
+      "titleAliases": [
+        "Diamanter"
+      ],
+      "year": 1982,
+      "region": "sverige",
+      "deezerId": 1574537,
+      "search": "Lustans Lakejer Diamanter är en flickas bästa vän"
+    },
+    {
+      "id": "the-police-every-breath-you-take",
+      "artist": "The Police",
+      "title": "Every Breath You Take",
+      "year": 1983,
+      "region": "internationellt",
+      "deezerId": 2525864,
+      "search": "The Police Every Breath You Take"
+    },
+    {
+      "id": "bonnie-tyler-total-eclipse-of-the-heart",
+      "artist": "Bonnie Tyler",
+      "title": "Total Eclipse of the Heart",
+      "titleAliases": [
+        "Total Eclipse"
+      ],
+      "year": 1983,
+      "region": "internationellt",
+      "deezerId": 532349,
+      "search": "Bonnie Tyler Total Eclipse of the Heart"
+    },
+    {
+      "id": "nena-99-luftballons",
+      "artist": "Nena",
+      "title": "99 Luftballons",
+      "titleAliases": [
+        "99 Red Balloons",
+        "Neunundneunzig Luftballons",
+        "Luftballons"
+      ],
+      "year": 1983,
+      "region": "internationellt",
+      "deezerId": 3786206112,
+      "search": "Nena 99 Luftballons"
+    },
+    {
+      "id": "irene-cara-flashdance-what-a-feeling",
+      "artist": "Irene Cara",
+      "title": "Flashdance... What a Feeling",
+      "titleAliases": [
+        "Flashdance",
+        "What a Feeling"
+      ],
+      "year": 1983,
+      "region": "internationellt",
+      "deezerId": 62419007,
+      "search": "Irene Cara Flashdance... What a Feeling"
+    },
+    {
+      "id": "george-michael-careless-whisper",
+      "artist": "George Michael",
+      "title": "Careless Whisper",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 14525086,
+      "search": "George Michael Careless Whisper"
+    },
+    {
+      "id": "queen-i-want-to-break-free",
+      "artist": "Queen",
+      "title": "I Want to Break Free",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 4092335521,
+      "search": "Queen I Want to Break Free"
+    },
+    {
+      "id": "wham-wake-me-up-before-you-go-go",
+      "artist": "Wham!",
+      "title": "Wake Me Up Before You Go-Go",
+      "artistAliases": [
+        "George Michael"
+      ],
+      "titleAliases": [
+        "Wake Me Up"
+      ],
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 15194531,
+      "search": "Wham! Wake Me Up Before You Go-Go"
+    },
+    {
+      "id": "madonna-like-a-virgin",
+      "artist": "Madonna",
+      "title": "Like a Virgin",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 678336,
+      "search": "Madonna Like a Virgin"
+    },
+    {
+      "id": "alphaville-forever-young",
+      "artist": "Alphaville",
+      "title": "Forever Young",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 698274,
+      "search": "Alphaville Forever Young"
+    },
+    {
+      "id": "van-halen-jump",
+      "artist": "Van Halen",
+      "title": "Jump",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 97098410,
+      "search": "Van Halen Jump"
+    },
+    {
+      "id": "opus-live-is-life",
+      "artist": "Opus",
+      "title": "Live Is Life",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 15379465,
+      "search": "Opus Live Is Life"
+    },
+    {
+      "id": "bruce-springsteen-born-in-the-u-s-a",
+      "artist": "Bruce Springsteen",
+      "title": "Born in the U.S.A.",
+      "year": 1984,
+      "region": "internationellt",
+      "deezerId": 15586213,
+      "search": "Bruce Springsteen Born in the U.S.A."
+    },
+    {
+      "id": "herreys-diggi-loo-diggi-ley",
+      "artist": "Herreys",
+      "title": "Diggi-Loo Diggi-Ley",
+      "titleAliases": [
+        "Diggiloo",
+        "Diggi-Loo"
+      ],
+      "year": 1984,
+      "region": "sverige",
+      "deezerId": 12732227,
+      "search": "Herreys Diggi-Loo Diggi-Ley"
+    },
+    {
+      "id": "simple-minds-don-t-you-forget-about-me",
+      "artist": "Simple Minds",
+      "title": "Don't You (Forget About Me)",
+      "titleAliases": [
+        "Don't You",
+        "Forget About Me"
+      ],
+      "year": 1985,
+      "region": "internationellt",
+      "deezerId": 3158150,
+      "search": "Simple Minds Don't You (Forget About Me)"
+    },
+    {
+      "id": "the-bangles-walk-like-an-egyptian",
+      "artist": "The Bangles",
+      "title": "Walk Like an Egyptian",
+      "year": 1986,
+      "region": "internationellt",
+      "deezerId": 1056919,
+      "search": "The Bangles Walk Like an Egyptian"
+    },
+    {
+      "id": "belinda-carlisle-heaven-is-a-place-on-earth",
+      "artist": "Belinda Carlisle",
+      "title": "Heaven Is a Place on Earth",
+      "titleAliases": [
+        "Heaven"
+      ],
+      "year": 1987,
+      "region": "internationellt",
+      "deezerId": 3808827462,
+      "search": "Belinda Carlisle Heaven Is a Place on Earth"
+    },
+    {
+      "id": "rick-astley-never-gonna-give-you-up",
+      "artist": "Rick Astley",
+      "title": "Never Gonna Give You Up",
+      "year": 1987,
+      "region": "internationellt",
+      "deezerId": 14408104,
+      "search": "Rick Astley Never Gonna Give You Up"
+    },
+    {
+      "id": "bobby-mcferrin-don-t-worry-be-happy",
+      "artist": "Bobby McFerrin",
+      "title": "Don't Worry Be Happy",
+      "year": 1988,
+      "region": "internationellt",
+      "deezerId": 3127387,
+      "search": "Bobby McFerrin Don't Worry Be Happy"
+    },
+    {
+      "id": "mauro-scocco-sarah",
+      "artist": "Mauro Scocco",
+      "title": "Sarah",
+      "year": 1988,
+      "region": "sverige",
+      "deezerId": 71488976,
+      "search": "Mauro Scocco Sarah"
+    },
+    {
+      "id": "roxette-listen-to-your-heart",
+      "artist": "Roxette",
+      "title": "Listen to Your Heart",
+      "year": 1988,
+      "region": "sverige",
+      "deezerId": 1663983562,
+      "search": "Roxette Listen to Your Heart"
+    },
+    {
+      "id": "jakob-hellman-vara-vanner",
+      "artist": "Jakob Hellman",
+      "title": "Vara vänner",
+      "year": 1989,
+      "region": "sverige",
+      "deezerId": 15659833,
+      "search": "Jakob Hellman Vara vänner",
+      "verify": true
+    },
+    {
+      "id": "eva-dahlgren-angeln-i-rummet",
+      "artist": "Eva Dahlgren",
+      "title": "Ängeln i rummet",
+      "year": 1989,
+      "region": "sverige",
+      "deezerId": 4945024,
+      "search": "Eva Dahlgren Ängeln i rummet"
+    },
+    {
+      "id": "mc-hammer-u-can-t-touch-this",
+      "artist": "MC Hammer",
+      "title": "U Can't Touch This",
+      "artistAliases": [
+        "Hammer"
+      ],
+      "titleAliases": [
+        "Can't Touch This",
+        "You Can't Touch This"
+      ],
+      "year": 1990,
+      "region": "internationellt",
+      "deezerId": 3136389,
+      "search": "MC Hammer U Can't Touch This"
+    },
+    {
+      "id": "sinead-o-connor-nothing-compares-2-u",
+      "artist": "Sinéad O'Connor",
+      "title": "Nothing Compares 2 U",
+      "titleAliases": [
+        "Nothing Compares to You",
+        "Nothing Compares"
+      ],
+      "year": 1990,
+      "region": "internationellt",
+      "deezerId": 1787569267,
+      "search": "Sinéad O'Connor Nothing Compares 2 U"
+    },
+    {
+      "id": "scorpions-wind-of-change",
+      "artist": "Scorpions",
+      "title": "Wind of Change",
+      "year": 1990,
+      "region": "internationellt",
+      "deezerId": 927900,
+      "search": "Scorpions Wind of Change"
+    },
+    {
+      "id": "metallica-nothing-else-matters",
+      "artist": "Metallica",
+      "title": "Nothing Else Matters",
+      "year": 1991,
+      "region": "internationellt",
+      "deezerId": 1483825282,
+      "search": "Metallica Nothing Else Matters"
+    },
+    {
+      "id": "red-hot-chili-peppers-under-the-bridge",
+      "artist": "Red Hot Chili Peppers",
+      "title": "Under the Bridge",
+      "artistAliases": [
+        "Chili Peppers",
+        "RHCP"
+      ],
+      "year": 1991,
+      "region": "internationellt",
+      "deezerId": 785176,
+      "search": "Red Hot Chili Peppers Under the Bridge"
+    },
+    {
+      "id": "army-of-lovers-crucified",
+      "artist": "Army of Lovers",
+      "title": "Crucified",
+      "year": 1991,
+      "region": "sverige",
+      "deezerId": 979444,
+      "search": "Army of Lovers Crucified"
+    },
+    {
+      "id": "whitney-houston-i-will-always-love-you",
+      "artist": "Whitney Houston",
+      "title": "I Will Always Love You",
+      "year": 1992,
+      "region": "internationellt",
+      "deezerId": 7675403,
+      "search": "Whitney Houston I Will Always Love You"
+    },
+    {
+      "id": "snap-rhythm-is-a-dancer",
+      "artist": "Snap!",
+      "title": "Rhythm Is a Dancer",
+      "year": 1992,
+      "region": "internationellt",
+      "deezerId": 3785942552,
+      "search": "Snap! Rhythm Is a Dancer"
+    },
+    {
+      "id": "dr-alban-sing-hallelujah",
+      "artist": "Dr. Alban",
+      "title": "Sing Hallelujah",
+      "year": 1992,
+      "region": "sverige",
+      "deezerId": 3783357552,
+      "search": "Dr. Alban Sing Hallelujah"
+    },
+    {
+      "id": "2-unlimited-no-limit",
+      "artist": "2 Unlimited",
+      "title": "No Limit",
+      "artistAliases": [
+        "Two Unlimited"
+      ],
+      "year": 1993,
+      "region": "internationellt",
+      "deezerId": 134706074,
+      "search": "2 Unlimited No Limit"
+    },
+    {
+      "id": "culture-beat-mr-vain",
+      "artist": "Culture Beat",
+      "title": "Mr. Vain",
+      "year": 1993,
+      "region": "internationellt",
+      "deezerId": 29794781,
+      "search": "Culture Beat Mr. Vain"
+    },
+    {
+      "id": "corona-the-rhythm-of-the-night",
+      "artist": "Corona",
+      "title": "The Rhythm of the Night",
+      "titleAliases": [
+        "Rhythm of the Night"
+      ],
+      "year": 1993,
+      "region": "internationellt",
+      "deezerId": 3413806581,
+      "search": "Corona The Rhythm of the Night"
+    },
+    {
+      "id": "the-cranberries-zombie",
+      "artist": "The Cranberries",
+      "title": "Zombie",
+      "year": 1994,
+      "region": "internationellt",
+      "deezerId": 952788,
+      "search": "The Cranberries Zombie"
+    },
+    {
+      "id": "green-day-basket-case",
+      "artist": "Green Day",
+      "title": "Basket Case",
+      "year": 1994,
+      "region": "internationellt",
+      "deezerId": 678044,
+      "search": "Green Day Basket Case"
+    },
+    {
+      "id": "nordman-vandraren",
+      "artist": "Nordman",
+      "title": "Vandraren",
+      "year": 1994,
+      "region": "sverige",
+      "deezerId": 2606003,
+      "search": "Nordman Vandraren"
+    },
+    {
+      "id": "rednex-cotton-eye-joe",
+      "artist": "Rednex",
+      "title": "Cotton Eye Joe",
+      "year": 1994,
+      "region": "sverige",
+      "deezerId": 419139102,
+      "search": "Rednex Cotton Eye Joe"
+    },
+    {
+      "id": "tommy-nilsson-oppna-din-dorr",
+      "artist": "Tommy Nilsson",
+      "title": "Öppna din dörr",
+      "year": 1994,
+      "region": "sverige",
+      "deezerId": 15428492,
+      "search": "Tommy Nilsson Öppna din dörr"
+    },
+    {
+      "id": "e-type-set-the-world-on-fire",
+      "artist": "E-Type",
+      "title": "Set the World on Fire",
+      "year": 1994,
+      "region": "sverige",
+      "deezerId": 927967,
+      "search": "E-Type Set the World on Fire"
+    },
+    {
+      "id": "coolio-gangsta-s-paradise",
+      "artist": "Coolio",
+      "title": "Gangsta's Paradise",
+      "year": 1995,
+      "region": "internationellt",
+      "deezerId": 1584416372,
+      "search": "Coolio Gangsta's Paradise"
+    },
+    {
+      "id": "alanis-morissette-ironic",
+      "artist": "Alanis Morissette",
+      "title": "Ironic",
+      "year": 1995,
+      "region": "internationellt",
+      "deezerId": 789250,
+      "search": "Alanis Morissette Ironic"
+    },
+    {
+      "id": "los-del-rio-macarena",
+      "artist": "Los del Río",
+      "title": "Macarena",
+      "year": 1995,
+      "region": "internationellt",
+      "deezerId": 990761,
+      "search": "Los del Río Macarena"
+    },
+    {
+      "id": "no-doubt-don-t-speak",
+      "artist": "No Doubt",
+      "title": "Don't Speak",
+      "year": 1995,
+      "region": "internationellt",
+      "deezerId": 24246391,
+      "search": "No Doubt Don't Speak"
+    },
+    {
+      "id": "fugees-killing-me-softly-with-his-song",
+      "artist": "Fugees",
+      "title": "Killing Me Softly with His Song",
+      "titleAliases": [
+        "Killing Me Softly"
+      ],
+      "year": 1996,
+      "region": "internationellt",
+      "deezerId": 869548,
+      "search": "Fugees Killing Me Softly with His Song"
+    },
+    {
+      "id": "chumbawamba-tubthumping",
+      "artist": "Chumbawamba",
+      "title": "Tubthumping",
+      "year": 1997,
+      "region": "internationellt",
+      "deezerId": 1761718797,
+      "search": "Chumbawamba Tubthumping"
+    },
+    {
+      "id": "celine-dion-my-heart-will-go-on",
+      "artist": "Céline Dion",
+      "title": "My Heart Will Go On",
+      "year": 1997,
+      "region": "internationellt",
+      "deezerId": 14552280,
+      "search": "Céline Dion My Heart Will Go On"
+    },
+    {
+      "id": "natalie-imbruglia-torn",
+      "artist": "Natalie Imbruglia",
+      "title": "Torn",
+      "year": 1997,
+      "region": "internationellt",
+      "deezerId": 992131,
+      "search": "Natalie Imbruglia Torn"
+    },
+    {
+      "id": "robbie-williams-angels",
+      "artist": "Robbie Williams",
+      "title": "Angels",
+      "year": 1997,
+      "region": "internationellt",
+      "deezerId": 3138729,
+      "search": "Robbie Williams Angels"
+    },
+    {
+      "id": "the-verve-bitter-sweet-symphony",
+      "artist": "The Verve",
+      "title": "Bitter Sweet Symphony",
+      "year": 1997,
+      "region": "internationellt",
+      "deezerId": 398570642,
+      "search": "The Verve Bitter Sweet Symphony"
+    },
+    {
+      "id": "kent-747",
+      "artist": "Kent",
+      "title": "747",
+      "titleAliases": [
+        "747 (We Ran Out of Time)",
+        "Sjuhundrafyrtiosju"
+      ],
+      "year": 1997,
+      "region": "sverige",
+      "deezerId": 5105053,
+      "search": "Kent 747"
+    },
+    {
+      "id": "vengaboys-boom-boom-boom-boom",
+      "artist": "Vengaboys",
+      "title": "Boom, Boom, Boom, Boom!!",
+      "titleAliases": [
+        "Boom Boom Boom"
+      ],
+      "year": 1998,
+      "region": "internationellt",
+      "deezerId": 1802253167,
+      "search": "Vengaboys Boom, Boom, Boom, Boom!!"
+    },
+    {
+      "id": "meja-all-bout-the-money",
+      "artist": "Meja",
+      "title": "All 'Bout the Money",
+      "year": 1998,
+      "region": "sverige",
+      "deezerId": 533795,
+      "search": "Meja All 'Bout the Money"
+    },
+    {
+      "id": "emilia-big-big-world",
+      "artist": "Emilia",
+      "title": "Big Big World",
+      "year": 1998,
+      "region": "sverige",
+      "deezerId": 862596392,
+      "search": "Emilia Big Big World"
+    },
+    {
+      "id": "tlc-no-scrubs",
+      "artist": "TLC",
+      "title": "No Scrubs",
+      "year": 1999,
+      "region": "internationellt",
+      "deezerId": 1075781,
+      "search": "TLC No Scrubs"
+    },
+    {
+      "id": "charlotte-perrelli-take-me-to-your-heaven",
+      "artist": "Charlotte Perrelli",
+      "title": "Take Me to Your Heaven",
+      "artistAliases": [
+        "Charlotte Nilsson"
+      ],
+      "year": 1999,
+      "region": "sverige",
+      "deezerId": 80121488,
+      "search": "Charlotte Perrelli Take Me to Your Heaven"
+    }
+  ]
+}

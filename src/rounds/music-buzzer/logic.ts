@@ -1,5 +1,5 @@
 // "Musik – buzzer": the first buzz (in host arrival order) pauses the music. That
-// player has 20 s to type the artist and the song title. Each part they get right
+// player has 25 s to type the artist and the song title. Each part they get right
 // scores and is solved for good; whatever is still unsolved stays hidden and the
 // song plays on, up for grabs by the next player to buzz. Everyone buzzes at most
 // once per song, and a buzz with nothing right costs points. The answer is only
@@ -24,7 +24,7 @@ import {
 export const BUZZ_PART_POINTS = 250
 /** A buzz where nothing new was right. */
 export const BUZZ_WRONG_POINTS = -250
-export const ANSWER_MS = 20_000
+export const ANSWER_MS = 25_000
 export const MAX_ANSWER_LENGTH = 80
 
 export interface MusicBuzzerSetup {

@@ -2,8 +2,8 @@
 // projection between latitude/longitude and map coordinates, and distances.
 // Shared by the round logic, the phone and host maps and scripts/build-maps.ts.
 
-export type MapId = 'sverige' | 'europa'
-export const MAP_IDS: readonly MapId[] = ['sverige', 'europa']
+export type MapId = 'sverige' | 'europa' | 'varlden'
+export const MAP_IDS: readonly MapId[] = ['sverige', 'europa', 'varlden']
 
 export interface LatLng {
   lat: number
@@ -20,13 +20,17 @@ export interface MapDef {
   bounds: { west: number; east: number; south: number; north: number }
   /** Guesses at most this far off hit "pricken" (the bullseye). */
   bullseyeKm: number
+  /** How far in the map can be zoomed: a few tens of km across Sweden, a few hundred across the world. */
+  maxZoom: number
   /** Natural Earth country id drawn brighter than its neighbours, e.g. Sweden. */
   focus?: string
 }
 
 export const MAPS: Record<MapId, MapDef> = {
-  sverige: { bounds: { west: 10.3, east: 24.6, south: 55.0, north: 69.4 }, bullseyeKm: 10, focus: '752' },
-  europa: { bounds: { west: -25, east: 45, south: 34, north: 71.5 }, bullseyeKm: 50 },
+  sverige: { bounds: { west: 10.3, east: 24.6, south: 55.0, north: 69.4 }, bullseyeKm: 10, maxZoom: 24, focus: '752' },
+  europa: { bounds: { west: -25, east: 45, south: 34, north: 71.5 }, bullseyeKm: 50, maxZoom: 32 },
+  // Cut in the Bering Strait rather than at 180°, so Russia stays in one piece.
+  varlden: { bounds: { west: -169, east: 191, south: -60, north: 83.7 }, bullseyeKm: 150, maxZoom: 64 },
 }
 
 /** Every map is this many units wide; its height follows from the projection. */
@@ -48,7 +52,24 @@ export function mapSize(id: MapId): { width: number; height: number } {
   return { width: MAP_WIDTH, height: Math.round((mercY(north) - mercY(south)) * scale(id)) }
 }
 
-export function project(id: MapId, { lat, lng }: LatLng): Point {
+/** The same longitude as the map counts it: the world map runs past 180°. */
+function mapLng(id: MapId, lng: number): number {
+  const { west, east } = MAPS[id].bounds
+  return east - west === 360 && lng < west ? lng + 360 : lng
+}
+
+export function onMap(id: MapId, { lat, lng }: LatLng): boolean {
+  const { west, east, south, north } = MAPS[id].bounds
+  const x = mapLng(id, lng)
+  return x >= west && x <= east && lat >= south && lat <= north
+}
+
+export function project(id: MapId, at: LatLng): Point {
+  return projectRaw(id, { lat: at.lat, lng: mapLng(id, at.lng) })
+}
+
+/** `project` without wrapping longitudes, for shapes that continue past the map's edge. */
+export function projectRaw(id: MapId, { lat, lng }: LatLng): Point {
   const { west, north } = MAPS[id].bounds
   return { x: rad(lng - west) * scale(id), y: (mercY(north) - mercY(lat)) * scale(id) }
 }
@@ -56,7 +77,8 @@ export function project(id: MapId, { lat, lng }: LatLng): Point {
 export function unproject(id: MapId, { x, y }: Point): LatLng {
   const { west, north } = MAPS[id].bounds
   const m = mercY(north) - y / scale(id)
-  return { lat: deg(2 * Math.atan(Math.exp(m)) - Math.PI / 2), lng: west + deg(x / scale(id)) }
+  const lng = west + deg(x / scale(id))
+  return { lat: deg(2 * Math.atan(Math.exp(m)) - Math.PI / 2), lng: lng > 180 ? lng - 360 : lng }
 }
 
 /** Great-circle distance (haversine). */
@@ -88,21 +110,18 @@ export interface MapWindow {
   height: number
 }
 
-/** How far in the map can be zoomed. */
-export const MAX_ZOOM = 8
-
 export function fullWindow(id: MapId): MapWindow {
   return { x: 0, y: 0, ...mapSize(id) }
 }
 
 /**
- * A window `width` units wide (kept between the whole map and MAX_ZOOM) placed so
+ * A window `width` units wide (kept between the whole map and its maxZoom) placed so
  * that map point `anchor` ends up at fraction `at` of the window (0–1 each way),
  * then pushed back inside the map.
  */
 export function windowAround(id: MapId, anchor: Point, at: Point, width: number): MapWindow {
   const full = mapSize(id)
-  const w = Math.min(full.width, Math.max(full.width / MAX_ZOOM, width))
+  const w = Math.min(full.width, Math.max(full.width / MAPS[id].maxZoom, width))
   const h = (w * full.height) / full.width
   const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max)
   return { x: clamp(anchor.x - at.x * w, full.width - w), y: clamp(anchor.y - at.y * h, full.height - h), width: w, height: h }

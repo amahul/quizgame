@@ -183,7 +183,7 @@ function Reveal({ state, answerer }: { state: PassState; answerer: Player }) {
       exit={{ opacity: 0 }}
     >
       <div className="flex items-center gap-6">
-        <AvatarBadge avatar={answerer.avatar} size={96} />
+        <AvatarBadge avatar={answerer.avatar} size={96} result={correct ? 'correct' : 'wrong'} />
         <div className="text-left">
           <p className="text-3xl text-indigo-200">{strings.pass.answered(answerer.name)}</p>
           <p className="text-6xl font-black">{state.answer !== null ? `”${state.answer}”` : state.timedOut ? strings.pass.timedOut : strings.pass.judgedByHost}</p>
