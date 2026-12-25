@@ -3,6 +3,7 @@
 import type { RoundSetup } from '../rounds'
 import { normalizeAnswer } from '../game/matcher'
 import type { ClosestQuestion } from '../rounds/closest/logic'
+import type { FlagItem } from '../rounds/flags/logic'
 import type { GeoQuestion } from '../rounds/geo/logic'
 import type { LettersItem } from '../rounds/letters/logic'
 import { MAX_OPTIONS, type MusicChoiceQuestion, type MusicField } from '../rounds/music-race/logic'
@@ -10,7 +11,7 @@ import type { MusicTrack } from '../rounds/music/track'
 import type { PassQuestion } from '../rounds/pass/logic'
 import type { SurveyQuestion } from '../rounds/survey/logic'
 import type { TriviaQuestion } from '../rounds/trivia/logic'
-import type { ClosestItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
+import type { ClosestItem, FlagPackItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
 import { ROUND_INFO, type GameSetup, type RoundConfig } from './setup'
 
 /** What the used-question history stores per item. */
@@ -128,6 +129,7 @@ const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion =>
   hint: item.hint,
   fact: item.fact,
 })
+const toFlag = ({ country, aliases, code }: FlagPackItem): FlagItem => ({ country, aliases, code })
 const toPass = ({ category, question, answers, fact }: PassItem): PassQuestion => ({ category, question, answers, fact })
 const toSurvey = ({ question, answers }: SurveyItem): SurveyQuestion => ({ question, answers })
 const toLetters = (pack: Pack & { roundType: 'letters' }, item: LettersPackItem): LettersItem => ({
@@ -254,6 +256,9 @@ export function buildGamePlan(setup: GameSetup, ctx: PlanContext): GamePlan {
           titleKey,
           questions: items.map(({ pack, item }) => toGeo(pack as Pack & { roundType: 'geo' }, item as GeoItem)),
         })
+        break
+      case 'flags':
+        rounds.push({ type: 'flags', titleKey, items: items.map(({ item }) => toFlag(item as FlagPackItem)) })
         break
       case 'pass':
         rounds.push({

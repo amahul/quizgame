@@ -4,6 +4,7 @@ import { getHashParam } from '../app/router'
 import { strings } from '../i18n'
 import type { PhoneView } from '../game/game'
 import { ClosestPhone } from '../rounds/closest/ClosestPhone'
+import { FlagsPhone } from '../rounds/flags/FlagsPhone'
 import { GeoPhone } from '../rounds/geo/GeoPhone'
 import { LettersPhone } from '../rounds/letters/LettersPhone'
 import { BuzzerPhone } from '../rounds/music-buzzer/BuzzerPhone'
@@ -116,6 +117,8 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
       return <Watch heading={`⏸ ${strings.phone.paused}`} hint={strings.phone.pausedHint} />
     case 'intro':
       return <Watch heading={`${strings.phone.nextRound} ${strings.rounds[view.titleKey].title}`} />
+    case 'finale':
+      return <Watch heading={strings.phone.finale} hint={strings.phone.finaleHint} />
     case 'standings':
       return <Watch heading={view.final ? strings.phone.finalRank(view.rank) : strings.phone.rank(view.rank)} />
     case 'trivia-question':
@@ -127,6 +130,9 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
     case 'geo-question':
     case 'geo-result':
       return <GeoPhone view={view} />
+    case 'flags-guess':
+    case 'flags-result':
+      return <FlagsPhone view={view} />
     case 'survey-watch':
     case 'survey-wait':
     case 'survey-answer':

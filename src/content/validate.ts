@@ -34,6 +34,8 @@ function itemKey(pack: Pack, item: PackItem): string {
       const { artist, title } = item as { artist: string; title: string }
       return normalizeAnswer(`${artist} ${title}`)
     }
+    case 'flags':
+      return (item as { code: string }).code
     case 'geo': {
       const { commonsFile, imageUrl } = item as { commonsFile?: string; imageUrl?: string }
       return commonsFile ?? imageUrl ?? ''

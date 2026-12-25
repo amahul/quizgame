@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { playDrumroll, playFanfare, playIntroSting, playRoundIntro } from '../audio'
+import { playIntroSting, playRoundIntro } from '../audio'
 import { loadClip } from '../audio/music/library'
 import { isFinalRound, standings } from '../game/game'
 import type { RoomState } from '../game/lobby'
 import { strings } from '../i18n'
 import { ClosestHost } from '../rounds/closest/ClosestHost'
+import { FlagsHost } from '../rounds/flags/FlagsHost'
+import { preloadFlag } from '../rounds/flags/images'
 import { GeoHost, preloadGeoImage } from '../rounds/geo/GeoHost'
 import { LettersHost } from '../rounds/letters/LettersHost'
 import { BuzzerHost } from '../rounds/music-buzzer/BuzzerHost'
@@ -16,6 +18,7 @@ import { TriviaHost } from '../rounds/trivia/TriviaHost'
 import { AvatarBadge } from '../ui/AvatarBadge'
 import { formatScore } from '../ui/format'
 import { HostButton } from '../ui/HostButton'
+import { FinalResult } from './FinalResult'
 import { HostControls } from './HostControls'
 import { useHostStore } from './hostStore'
 
@@ -40,6 +43,8 @@ export function GameScreen() {
   // Likewise the first photo of an upcoming "Var ligger det?" round.
   const firstImage = game.stage !== 'round' && upcoming?.type === 'geo' ? upcoming.questions[0]?.image : undefined
   useEffect(() => preloadGeoImage(firstImage), [firstImage])
+  const firstFlag = game.stage !== 'round' && upcoming?.type === 'flags' ? upcoming.items[0]?.code : undefined
+  useEffect(() => preloadFlag(firstFlag), [firstFlag])
 
   return (
     <>
@@ -56,7 +61,7 @@ function StageView({ room }: { room: RoomState }) {
     case 'intro':
       return <RoundIntro room={room} />
     case 'standings':
-      return <Standings room={room} />
+      return isFinalRound(game) ? <FinalResult room={room} /> : <Standings room={room} />
     case 'round': {
       const round = game.round!
       switch (round.type) {
@@ -66,6 +71,8 @@ function StageView({ room }: { room: RoomState }) {
           return <ClosestHost state={round.state} players={room.players} />
         case 'geo':
           return <GeoHost state={round.state} players={room.players} />
+        case 'flags':
+          return <FlagsHost state={round.state} players={room.players} />
         case 'pass':
           return <PassHost state={round.state} players={room.players} />
         case 'survey':
@@ -143,37 +150,15 @@ function RoundIntro({ room }: { room: RoomState }) {
   )
 }
 
-/** Drumroll before the winner is shown, then the fanfare. */
-const WINNER_DRUMROLL_S = 1.6
-
 function Standings({ room }: { room: RoomState }) {
   const act = useHostStore((s) => s.act)
-  const backToLobby = useHostStore((s) => s.backToLobby)
-  const final = isFinalRound(room.game!)
   const rows = standings(room.players)
   // Ten players have to fit on one screen.
   const compact = rows.length > 7
 
-  useEffect(() => {
-    if (!final) return
-    playDrumroll(WINNER_DRUMROLL_S)
-    const timer = setTimeout(playFanfare, WINNER_DRUMROLL_S * 1000)
-    return () => clearTimeout(timer)
-  }, [final])
-
   return (
     <main className="flex h-dvh flex-col items-center gap-8 px-12 pt-20 pb-12">
-      <h1 className="text-8xl font-black">{final ? strings.game.finalStandings : strings.game.standings}</h1>
-      {final && rows[0] && (
-        <motion.p
-          className="text-6xl font-black text-yellow-300"
-          initial={{ scale: 0 }}
-          animate={{ scale: [0, 1.2, 1] }}
-          transition={{ delay: WINNER_DRUMROLL_S }}
-        >
-          👑 {strings.game.winner(rows[0].player.name)}
-        </motion.p>
-      )}
+      <h1 className="text-8xl font-black">{strings.game.standings}</h1>
       {/* The padding leaves room for the leader's ring, which the scroll area would otherwise cut off. */}
       <ol className={`flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-x-hidden overflow-y-auto p-1.5 ${compact ? 'gap-2' : 'gap-3'}`}>
         {rows.map(({ player, rank }, i) => (
@@ -194,13 +179,7 @@ function Standings({ room }: { room: RoomState }) {
           </motion.li>
         ))}
       </ol>
-      {final ? (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: WINNER_DRUMROLL_S + 1 }}>
-          <HostButton onClick={backToLobby}>{strings.game.backToLobby}</HostButton>
-        </motion.div>
-      ) : (
-        <HostButton onClick={() => act({ type: 'continue' })}>{strings.game.nextRound}</HostButton>
-      )}
+      <HostButton onClick={() => act({ type: 'continue' })}>{strings.game.nextRound}</HostButton>
     </main>
   )
 }

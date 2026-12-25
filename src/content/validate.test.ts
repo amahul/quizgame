@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { validatePacks, type RawPack } from './validate'
+import { COUNTRIES } from '../rounds/flags/countries'
+import { flagUrl } from '../rounds/flags/images'
+import { isRightCountry } from '../rounds/flags/logic'
 
 const modules = import.meta.glob('./**/*.json', { eager: true, import: 'default' })
 const real = validatePacks(Object.entries(modules).map(([source, data]) => ({ source, data })))
@@ -40,6 +43,17 @@ describe('the bundled content', () => {
     expect(count((p) => p.roundType === 'geo' && p.map === 'varlden')).toBeGreaterThanOrEqual(40)
     for (const [id, min] of [['tema-yrken', 25], ['tema-artister', 25], ['tema-stader', 25], ['tema-filmcitat', 20]] as const) {
       expect(real.packs.find((p) => p.id === id)?.items.length).toBeGreaterThanOrEqual(min)
+    }
+  })
+
+  it('has an image for every flag, and no flag where another one in the pack would be accepted', () => {
+    const items = real.packs.flatMap((p) => (p.roundType === 'flags' ? p.items : []))
+    expect(items.length).toBeGreaterThanOrEqual(50)
+    for (const item of items) {
+      expect(flagUrl(item.code), item.code).toBeDefined()
+      expect(COUNTRIES, item.country).toContain(item.country)
+      const accepted = items.filter((other) => [item.country, ...(item.aliases ?? [])].some((name) => isRightCountry(name, other)))
+      expect(accepted.map((i) => i.id)).toEqual([item.id])
     }
   })
 

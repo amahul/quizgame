@@ -41,6 +41,8 @@ function cheatSheet(room: RoomState | null): {
       const hidden = questions[index]?.answers.filter((_, i) => finders[i] === null) ?? []
       return { text: hidden.length > 0 ? pick(hidden).text : undefined }
     }
+    case 'flags':
+      return { text: round.state.items[round.state.index]?.country }
     case 'letters':
       return { text: round.state.items[round.state.index]?.answer }
     case 'musicRace':
@@ -157,6 +159,11 @@ class Bot {
         if (view.status !== 'open' || Math.random() < 0.2) return
         return this.later(between(2500, 14000), () =>
           this.send({ type: 'letters-guess', questionIndex: view.questionIndex, text: this.knows() && answer.text ? answer.text : pick(WRONG) }),
+        )
+      case 'flags-guess':
+        if (view.status !== 'open' || Math.random() < 0.2) return
+        return this.later(between(4000, 30000), () =>
+          this.send({ type: 'flags-guess', questionIndex: view.questionIndex, text: this.knows() && answer.text ? answer.text : pick(WRONG) }),
         )
       case 'music-choice':
         if (view.loading || view.answered !== null) return

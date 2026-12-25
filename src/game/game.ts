@@ -11,6 +11,7 @@ import {
   type RoundView,
 } from '../rounds'
 import { canStart, type Player, type RoomState } from './lobby'
+import { advanceFinale, endFinale, isRankShown, podium, startFinale, type Finale } from './finale'
 import type { RoundContext, RoundUpdate } from './round'
 
 export type GameStage = 'intro' | 'round' | 'standings'
@@ -24,13 +25,15 @@ export interface GameState {
   round: ActiveRound | null
   /** When the host paused the game; null while running. Clocks stop while paused. */
   pausedAt: number | null
+  /** The medal ceremony on the final standings. Missing before that, and in games saved before it existed. */
+  finale?: Finale
 }
 
 /** Host controls that work in every round, for fixing mistakes mid-game. */
 export type HostControlAction =
   | { type: 'pause' }
   | { type: 'resume' }
-  /** Move on to the next question of the current round. */
+  /** Move on to the next question of the current round, or to the end of the medal ceremony. */
   | { type: 'skip' }
   | { type: 'adjust-score'; playerId: string; delta: number }
 
@@ -41,6 +44,8 @@ export type PhoneView =
   | { kind: 'lobby' }
   | { kind: 'intro'; titleKey: RoundTitleKey }
   | { kind: 'standings'; rank: number; final: boolean }
+  /** The medal ceremony is on and this player's placing hasn't been shown yet. */
+  | { kind: 'finale' }
   | { kind: 'paused' }
   | RoundView
 
@@ -76,12 +81,13 @@ function applyScores(room: RoomState, deltas: Record<string, number> | undefined
 }
 
 /** Stores the round, moving on to standings once it's finished. */
-function placeRound(room: RoomState, game: GameState, round: ActiveRound): RoomState {
+function placeRound(room: RoomState, game: GameState, round: ActiveRound, now: number): RoomState {
   const finished = ROUNDS[round.type].isFinished(round.state)
+  const final = finished && isFinalRound(game)
   return {
     ...room,
-    phase: finished && isFinalRound(game) ? 'finished' : room.phase,
-    game: { ...game, stage: finished ? 'standings' : 'round', round },
+    phase: final ? 'finished' : room.phase,
+    game: { ...game, stage: finished ? 'standings' : 'round', round, ...(final && { finale: startFinale(now) }) },
   }
 }
 
@@ -96,7 +102,7 @@ function withRound(
   const update = fn(ROUNDS[game.round.type], game.round.state, ctx)
   if (update.state === game.round.state && !update.scoreDeltas) return room
   const round = { ...game.round, state: update.state } as ActiveRound
-  return placeRound(applyScores(room, update.scoreDeltas), game, round)
+  return placeRound(applyScores(room, update.scoreDeltas), game, round, now)
 }
 
 export const isPaused = (room: RoomState) => room.game?.pausedAt != null
@@ -121,9 +127,11 @@ export function handleHostAction(room: RoomState, action: GameAction, now: numbe
       if (game.pausedAt == null) return room
       const pausedFor = Math.max(0, now - game.pausedAt)
       const round = game.round && ({ ...game.round, state: ROUNDS[game.round.type].shiftTime(game.round.state, pausedFor) } as ActiveRound)
-      return { ...room, game: { ...game, round, pausedAt: null } }
+      const finale = game.finale && { ...game.finale, startedAt: game.finale.startedAt + pausedFor }
+      return { ...room, game: { ...game, round, pausedAt: null, ...(finale && { finale }) } }
     }
     case 'skip':
+      if (game.stage === 'standings' && game.finale && !game.finale.done) return { ...room, game: { ...game, finale: endFinale(game.finale) } }
       return withRound(room, now, (def, state, ctx) => def.skip(state, ctx))
     case 'adjust-score':
       return applyScores(room, { [action.playerId]: action.delta })
@@ -137,7 +145,7 @@ export function handleHostAction(room: RoomState, action: GameAction, now: numbe
     const setup = game.rounds[game.roundIndex]
     const def = ROUNDS[setup.type]
     const round = { type: setup.type, state: def.start(setup, { players: room.players, now }) } as ActiveRound
-    return placeRound(room, game, round)
+    return placeRound(room, game, round, now)
   }
 
   if (game.stage === 'standings' && !isFinalRound(game)) {
@@ -149,6 +157,11 @@ export function handleHostAction(room: RoomState, action: GameAction, now: numbe
 
 export function tick(room: RoomState, now: number): RoomState {
   if (isPaused(room)) return room
+  const { game } = room
+  if (game?.stage === 'standings' && game.finale) {
+    const finale = advanceFinale(game.finale, podium(standings(room.players)).length, now)
+    return finale === game.finale ? room : { ...room, game: { ...game, finale } }
+  }
   return withRound(room, now, (def, state, ctx) => def.onTick(state, ctx))
 }
 
@@ -160,7 +173,9 @@ export function phoneView(room: RoomState, playerId: string, now: number): Phone
     case 'intro':
       return { kind: 'intro', titleKey: game.rounds[game.roundIndex].titleKey }
     case 'standings': {
-      const rank = standings(room.players).find((s) => s.player.id === playerId)?.rank ?? room.players.length
+      const rows = standings(room.players)
+      const rank = rows.find((s) => s.player.id === playerId)?.rank ?? room.players.length
+      if (game.finale && !isRankShown(game.finale, podium(rows), rank)) return { kind: 'finale' }
       return { kind: 'standings', rank, final: isFinalRound(game) }
     }
     case 'round': {

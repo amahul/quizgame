@@ -5,8 +5,7 @@ import type { Player } from '../../game/lobby'
 import { useHostStore } from '../../host/hostStore'
 import { strings } from '../../i18n'
 import type { RoundTitleKey } from '..'
-import { AvatarBadge } from '../../ui/AvatarBadge'
-import { formatPoints, formatSeconds } from '../../ui/format'
+import { GuessStatuses, Solvers } from '../../ui/GuessRace'
 import { HostButton } from '../../ui/HostButton'
 import { useNow } from '../../ui/useNow'
 import { isHideable, pointsAt, revealedPositions, statusOf, type LettersState } from './logic'
@@ -62,11 +61,7 @@ export function LettersHost({
       <AnimatePresence mode="wait">
         {playing ? (
           <motion.footer key="playing" className="flex items-center justify-between gap-8" exit={{ opacity: 0 }}>
-            <ul className="flex flex-wrap gap-4">
-              {players.map((p) => (
-                <PlayerStatus key={p.id} player={p} status={statusOf(state, p.id)} />
-              ))}
-            </ul>
+            <GuessStatuses players={players} statusOf={(id) => statusOf(state, id)} />
             <div className="flex items-center gap-8">
               <motion.span key={pointsAt(state, now)} className="text-5xl font-black text-yellow-300 tabular-nums">
                 {strings.letters.pointsNow(pointsAt(state, now))}
@@ -83,7 +78,7 @@ export function LettersHost({
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <Solvers state={state} players={players} />
+            <Solvers guesses={state.guesses} startedAt={state.startedAt} players={players} />
             <HostButton onClick={() => act({ type: 'letters-next' })}>
               {isLast ? strings.letters.toStandings : strings.letters.next}
             </HostButton>
@@ -157,61 +152,6 @@ function Tile({ char, open, final, size }: { char: string; open: boolean; final:
           />
         )}
       </AnimatePresence>
-    </div>
-  )
-}
-
-function PlayerStatus({ player, status }: { player: Player; status: 'open' | 'correct' | 'locked' }) {
-  return (
-    <motion.li
-      animate={status === 'open' ? { opacity: player.connected ? 0.6 : 0.25 } : { opacity: 1, scale: [1, 1.25, 1] }}
-    >
-      <AvatarBadge avatar={player.avatar} size={64} result={status === 'open' ? undefined : status === 'correct' ? 'correct' : 'wrong'} />
-    </motion.li>
-  )
-}
-
-/** Who got it, fastest first. */
-function Solvers({ state, players }: { state: LettersState; players: Player[] }) {
-  const solvers = Object.entries(state.guesses)
-    .filter(([, g]) => g.correct)
-    .sort(([, a], [, b]) => a.at - b.at)
-    .flatMap(([id, guess]) => {
-      const player = players.find((p) => p.id === id)
-      return player ? [{ player, guess }] : []
-    })
-  const locked = Object.values(state.guesses).filter((g) => !g.correct).length
-
-  if (solvers.length === 0) {
-    return <p className="text-4xl font-bold text-indigo-200">{strings.letters.nobodySolved}</p>
-  }
-
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-2xl tracking-widest text-indigo-200 uppercase">
-        {strings.letters.solvedBy}
-        {locked > 0 && <span className="ml-4 normal-case">· {strings.letters.lockedCount(locked)}</span>}
-      </p>
-      <ol className="flex flex-wrap gap-4">
-        {solvers.map(({ player, guess }, i) => (
-          <motion.li
-            key={player.id}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3 + i * 0.12, type: 'spring', bounce: 0.5 }}
-            className="flex items-center gap-4 rounded-2xl bg-white/10 py-2 pr-6 pl-2"
-          >
-            <AvatarBadge avatar={player.avatar} size={56} />
-            <div>
-              <p className="text-2xl font-bold">{player.name}</p>
-              <p className="text-xl text-indigo-200 tabular-nums">
-                {strings.letters.seconds(formatSeconds(guess.at - state.startedAt))} ·{' '}
-                <span className="font-black text-yellow-300">{formatPoints(guess.points)}</span>
-              </p>
-            </div>
-          </motion.li>
-        ))}
-      </ol>
     </div>
   )
 }

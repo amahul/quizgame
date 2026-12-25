@@ -68,6 +68,7 @@ Andra rundor har egna fält:
 
 - **Närmast vinner** (`"roundType": "closest"`): `"question"`, `"answer"` (ett tal), valfritt `"unit"` som `"km"` och `"year": true` för årtal.
 - **Var ligger det?** (`"roundType": "geo"`): paketet har `"map"` (`"sverige"`, `"europa"` eller `"varlden"`). Varje plats har `"place"` (namnet som visas i facit), `"lat"` och `"lng"`, och en bild: antingen `"commonsFile"` (ett filnamn på Wikimedia Commons, med `"author"` och `"license"`) eller `"imageUrl"`. `npx tsx scripts/geo-images.ts sv "Kalmar slott" …` tar fram utkast från Wikipedia/Wikidata – titta alltid på bilderna så att ingen skylt avslöjar platsen.
+- **Gissa flaggan** (`"roundType": "flags"`): `"country"`, `"code"` (landskoden, till exempel `"se"`) och valfria `"aliases"`. Bilden ska finnas som `src/rounds/flags/images/<code>.svg`.
 - **Skicka vidare** (`"roundType": "pass"`): `"category"`, `"question"` och `"answers"` – en lista med godkända svar där det första visas.
 - **Vad svarar folk?** (`"roundType": "survey"`): `"question"` och `"answers"` – 4 till 8 svar med det vanligaste först, till exempel `{ "text": "Hund", "aliases": ["valp"] }`. Ordningen avgör poängen.
 

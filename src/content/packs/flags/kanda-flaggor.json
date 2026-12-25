@@ -1,0 +1,438 @@
+{
+  "id": "flaggor-kanda",
+  "name": "Kända flaggor",
+  "roundType": "flags",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "easy",
+  "description": "Välkända flaggor från hela världen.",
+  "items": [
+    {
+      "id": "sverige",
+      "country": "Sverige",
+      "code": "se",
+      "difficulty": "easy"
+    },
+    {
+      "id": "norge",
+      "country": "Norge",
+      "code": "no",
+      "difficulty": "easy"
+    },
+    {
+      "id": "danmark",
+      "country": "Danmark",
+      "code": "dk",
+      "difficulty": "easy"
+    },
+    {
+      "id": "finland",
+      "country": "Finland",
+      "code": "fi",
+      "difficulty": "easy"
+    },
+    {
+      "id": "island",
+      "country": "Island",
+      "code": "is",
+      "difficulty": "easy"
+    },
+    {
+      "id": "storbritannien",
+      "country": "Storbritannien",
+      "code": "gb",
+      "aliases": [
+        "Förenade kungariket",
+        "UK",
+        "Great Britain"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "irland",
+      "country": "Irland",
+      "code": "ie",
+      "difficulty": "easy"
+    },
+    {
+      "id": "frankrike",
+      "country": "Frankrike",
+      "code": "fr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tyskland",
+      "country": "Tyskland",
+      "code": "de",
+      "difficulty": "easy"
+    },
+    {
+      "id": "spanien",
+      "country": "Spanien",
+      "code": "es",
+      "difficulty": "easy"
+    },
+    {
+      "id": "portugal",
+      "country": "Portugal",
+      "code": "pt",
+      "difficulty": "easy"
+    },
+    {
+      "id": "italien",
+      "country": "Italien",
+      "code": "it",
+      "difficulty": "easy"
+    },
+    {
+      "id": "grekland",
+      "country": "Grekland",
+      "code": "gr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "nederlanderna",
+      "country": "Nederländerna",
+      "code": "nl",
+      "aliases": [
+        "Holland",
+        "Nederland"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "belgien",
+      "country": "Belgien",
+      "code": "be",
+      "difficulty": "easy"
+    },
+    {
+      "id": "schweiz",
+      "country": "Schweiz",
+      "code": "ch",
+      "difficulty": "easy"
+    },
+    {
+      "id": "osterrike",
+      "country": "Österrike",
+      "code": "at",
+      "difficulty": "easy"
+    },
+    {
+      "id": "polen",
+      "country": "Polen",
+      "code": "pl",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ukraina",
+      "country": "Ukraina",
+      "code": "ua",
+      "difficulty": "easy"
+    },
+    {
+      "id": "turkiet",
+      "country": "Turkiet",
+      "code": "tr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kroatien",
+      "country": "Kroatien",
+      "code": "hr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "usa",
+      "country": "USA",
+      "code": "us",
+      "aliases": [
+        "Förenta staterna",
+        "Amerika",
+        "Amerikas förenta stater"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "kanada",
+      "country": "Kanada",
+      "code": "ca",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mexiko",
+      "country": "Mexiko",
+      "code": "mx",
+      "difficulty": "easy"
+    },
+    {
+      "id": "brasilien",
+      "country": "Brasilien",
+      "code": "br",
+      "difficulty": "easy"
+    },
+    {
+      "id": "argentina",
+      "country": "Argentina",
+      "code": "ar",
+      "difficulty": "easy"
+    },
+    {
+      "id": "jamaica",
+      "country": "Jamaica",
+      "code": "jm",
+      "difficulty": "easy"
+    },
+    {
+      "id": "japan",
+      "country": "Japan",
+      "code": "jp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kina",
+      "country": "Kina",
+      "code": "cn",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sydkorea",
+      "country": "Sydkorea",
+      "code": "kr",
+      "difficulty": "easy"
+    },
+    {
+      "id": "indien",
+      "country": "Indien",
+      "code": "in",
+      "difficulty": "easy"
+    },
+    {
+      "id": "israel",
+      "country": "Israel",
+      "code": "il",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sydafrika",
+      "country": "Sydafrika",
+      "code": "za",
+      "difficulty": "easy"
+    },
+    {
+      "id": "australien",
+      "country": "Australien",
+      "code": "au",
+      "difficulty": "easy"
+    },
+    {
+      "id": "nya-zeeland",
+      "country": "Nya Zeeland",
+      "code": "nz",
+      "difficulty": "easy"
+    },
+    {
+      "id": "egypten",
+      "country": "Egypten",
+      "code": "eg",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gronland",
+      "country": "Grönland",
+      "code": "gl",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tjeckien",
+      "country": "Tjeckien",
+      "code": "cz",
+      "aliases": [
+        "Tjeckiska republiken"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "estland",
+      "country": "Estland",
+      "code": "ee",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ryssland",
+      "country": "Ryssland",
+      "code": "ru",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kuba",
+      "country": "Kuba",
+      "code": "cu",
+      "difficulty": "easy"
+    },
+    {
+      "id": "thailand",
+      "country": "Thailand",
+      "code": "th",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vietnam",
+      "country": "Vietnam",
+      "code": "vn",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cypern",
+      "country": "Cypern",
+      "code": "cy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ungern",
+      "country": "Ungern",
+      "code": "hu",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rumanien",
+      "country": "Rumänien",
+      "code": "ro",
+      "aliases": [
+        "Tchad"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bulgarien",
+      "country": "Bulgarien",
+      "code": "bg",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lettland",
+      "country": "Lettland",
+      "code": "lv",
+      "difficulty": "medium"
+    },
+    {
+      "id": "litauen",
+      "country": "Litauen",
+      "code": "lt",
+      "difficulty": "medium"
+    },
+    {
+      "id": "albanien",
+      "country": "Albanien",
+      "code": "al",
+      "difficulty": "medium"
+    },
+    {
+      "id": "nordmakedonien",
+      "country": "Nordmakedonien",
+      "code": "mk",
+      "aliases": [
+        "Makedonien"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "chile",
+      "country": "Chile",
+      "code": "cl",
+      "difficulty": "medium"
+    },
+    {
+      "id": "colombia",
+      "country": "Colombia",
+      "code": "co",
+      "difficulty": "medium"
+    },
+    {
+      "id": "uruguay",
+      "country": "Uruguay",
+      "code": "uy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "nordkorea",
+      "country": "Nordkorea",
+      "code": "kp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pakistan",
+      "country": "Pakistan",
+      "code": "pk",
+      "difficulty": "medium"
+    },
+    {
+      "id": "indonesien",
+      "country": "Indonesien",
+      "code": "id",
+      "aliases": [
+        "Monaco"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "saudiarabien",
+      "country": "Saudiarabien",
+      "code": "sa",
+      "difficulty": "medium"
+    },
+    {
+      "id": "forenade-arabemiraten",
+      "country": "Förenade Arabemiraten",
+      "code": "ae",
+      "aliases": [
+        "Arabemiraten",
+        "Emiraten",
+        "UAE"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "libanon",
+      "country": "Libanon",
+      "code": "lb",
+      "difficulty": "medium"
+    },
+    {
+      "id": "marocko",
+      "country": "Marocko",
+      "code": "ma",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tunisien",
+      "country": "Tunisien",
+      "code": "tn",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kenya",
+      "country": "Kenya",
+      "code": "ke",
+      "difficulty": "medium"
+    },
+    {
+      "id": "nigeria",
+      "country": "Nigeria",
+      "code": "ng",
+      "difficulty": "medium"
+    },
+    {
+      "id": "somalia",
+      "country": "Somalia",
+      "code": "so",
+      "difficulty": "medium"
+    },
+    {
+      "id": "qatar",
+      "country": "Qatar",
+      "code": "qa",
+      "difficulty": "medium"
+    }
+  ]
+}

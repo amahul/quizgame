@@ -33,6 +33,7 @@ import {
   type MusicRaceState,
   type MusicRaceView,
 } from './music-race/logic'
+import { flags, type FlagsAction, type FlagsIntent, type FlagsSetup, type FlagsState, type FlagsView } from './flags/logic'
 import { geo, type GeoAction, type GeoIntent, type GeoSetup, type GeoState, type GeoView } from './geo/logic'
 import { pass, type PassAction, type PassIntent, type PassSetup, type PassState, type PassView } from './pass/logic'
 import {
@@ -52,7 +53,7 @@ import {
   type TriviaView,
 } from './trivia/logic'
 
-export type RoundType = 'trivia' | 'closest' | 'geo' | 'pass' | 'survey' | 'letters' | 'musicRace' | 'musicBuzzer'
+export type RoundType = 'trivia' | 'closest' | 'geo' | 'flags' | 'pass' | 'survey' | 'letters' | 'musicRace' | 'musicBuzzer'
 
 /**
  * Which title and rules to show for a round (keys of `strings.rounds`). One round
@@ -62,6 +63,7 @@ export type RoundTitleKey =
   | 'trivia'
   | 'closest'
   | 'geo'
+  | 'flags'
   | 'pass'
   | 'survey'
   | 'proverbs'
@@ -73,6 +75,7 @@ export type RoundSetup = { titleKey: RoundTitleKey } & (
   | ({ type: 'trivia' } & TriviaSetup)
   | ({ type: 'closest' } & ClosestSetup)
   | ({ type: 'geo' } & GeoSetup)
+  | ({ type: 'flags' } & FlagsSetup)
   | ({ type: 'pass' } & PassSetup)
   | ({ type: 'survey' } & SurveySetup)
   | ({ type: 'letters' } & LettersSetup)
@@ -84,17 +87,18 @@ export type ActiveRound =
   | { type: 'trivia'; state: TriviaState }
   | { type: 'closest'; state: ClosestState }
   | { type: 'geo'; state: GeoState }
+  | { type: 'flags'; state: FlagsState }
   | { type: 'pass'; state: PassState }
   | { type: 'survey'; state: SurveyState }
   | { type: 'letters'; state: LettersState }
   | { type: 'musicRace'; state: MusicRaceState }
   | { type: 'musicBuzzer'; state: MusicBuzzerState }
-export type RoundIntent = TriviaIntent | ClosestIntent | GeoIntent | PassIntent | SurveyIntent | LettersIntent | MusicRaceIntent | MusicBuzzerIntent
-export type RoundAction = TriviaAction | ClosestAction | GeoAction | PassAction | SurveyAction | LettersAction | MusicRaceAction | MusicBuzzerAction
-export type RoundView = TriviaView | ClosestView | GeoView | PassView | SurveyView | LettersView | MusicRaceView | MusicBuzzerView
+export type RoundIntent = TriviaIntent | ClosestIntent | GeoIntent | FlagsIntent | PassIntent | SurveyIntent | LettersIntent | MusicRaceIntent | MusicBuzzerIntent
+export type RoundAction = TriviaAction | ClosestAction | GeoAction | FlagsAction | PassAction | SurveyAction | LettersAction | MusicRaceAction | MusicBuzzerAction
+export type RoundView = TriviaView | ClosestView | GeoView | FlagsView | PassView | SurveyView | LettersView | MusicRaceView | MusicBuzzerView
 
 // Each entry has its own type parameters; the engine treats them uniformly and
 // relies on ActiveRound.type to pair a state with the definition that made it.
 export type AnyRound = RoundDefinition<any, any, any, any, any>
 
-export const ROUNDS: Record<RoundType, AnyRound> = { trivia, closest, geo, pass, survey, letters, musicRace, musicBuzzer }
+export const ROUNDS: Record<RoundType, AnyRound> = { trivia, closest, geo, flags, pass, survey, letters, musicRace, musicBuzzer }

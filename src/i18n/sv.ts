@@ -156,6 +156,11 @@ export const sv = {
       rules:
         'En bild visas på skärmen – var är den tagen? Sätt ut din nål på kartan i mobilen inom 40 sekunder. Mitt i prick ger 500 poäng, närmast ger 200 och näst närmast 100.',
     },
+    flags: {
+      title: 'Gissa flaggan',
+      rules:
+        'En flagga gömmer sig bakom rutor som försvinner en i taget. Skriv landet på mobilen – ju tidigare du gissar rätt, desto fler poäng (1000 ner till 100). Du har bara en gissning per flagga!',
+    },
     pass: {
       title: 'Skicka vidare',
       rules:
@@ -228,13 +233,17 @@ export const sv = {
     letsGo: 'Kör!',
     questionOf: (n: number, total: number) => `Fråga ${n} av ${total}`,
     standings: 'Ställning',
-    finalStandings: 'Slutresultat',
-    winner: (name: string) => `${name} vinner!`,
     nextRound: 'Nästa runda',
     backToLobby: 'Nytt spel – tillbaka till lobbyn',
     fact: 'Visste du att…',
     timeLeft: (seconds: number) => `${seconds} s`,
     timeUp: 'Tiden är slut!',
+  },
+  finale: {
+    next: { 3: 'På tredje plats…', 2: 'På andra plats…', 1: 'Och vinnaren är…' },
+    winners: (names: string[]) => `${names.length > 1 ? `${names.slice(0, -1).join(', ')} och ${names.at(-1)}` : names[0]} vinner!`,
+    rest: 'Övriga placeringar',
+    skip: 'Hoppa till resultatet',
   },
   letters: {
     pointsNow: (points: number) => `${points} poäng just nu`,
@@ -277,6 +286,13 @@ export const sv = {
     noGuesses: 'Ingen hann gissa',
     places: { exact: '🎯 Mitt i prick!', closest: '🥇 Närmast', runnerUp: '🥈 Näst närmast' },
   },
+  flags: {
+    which: 'Vilket land?',
+    flagAlt: 'Flaggan att gissa',
+    reveal: 'Visa svar',
+    next: 'Nästa flagga',
+    toStandings: 'Visa ställningen',
+  },
   pass: {
     category: 'Kategori',
     choosing: (name: string) => `${name}: ta den själv eller skicka vidare?`,
@@ -317,6 +333,8 @@ export const sv = {
     pausedHint: 'Värden har pausat spelet. Vänta lite!',
     nextRound: 'Nästa runda:',
     rank: (rank: number) => `Du ligger på plats ${rank}`,
+    finale: 'Nu avgörs det!',
+    finaleHint: 'Titta på skärmen – vem vinner?',
     finalRank: (rank: number) => `Du kom på plats ${rank}!`,
     trivia: {
       answered: 'Svar skickat!',
@@ -390,6 +408,11 @@ export const sv = {
       hit: 'På tavlan!',
       miss: 'Inte på tavlan',
       timedOut: 'Tiden tog slut',
+    },
+    flags: {
+      which: 'Vilket land?',
+      placeholder: 'Skriv landet',
+      guess: 'Gissa',
     },
     letters: {
       oneTry: 'En gissning – fel svar låser dig',

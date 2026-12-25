@@ -63,8 +63,25 @@ describe('game flow', () => {
     room = handleHostAction(room, { type: 'pass-next' }, 0)
 
     expect(room.phase).toBe('finished')
-    expect(phoneView(room, 'anna', 0)).toEqual({ kind: 'standings', rank: 1, final: true })
+    // The phone keeps quiet until the big screen has shown the winner.
+    expect(phoneView(room, 'anna', 0)).toEqual({ kind: 'finale' })
     expect(go(room)).toBe(room)
+    expect(tick(room, 100)).toBe(room)
+    room = tick(room, 60_000)
+    expect(phoneView(room, 'anna', 60_000)).toEqual({ kind: 'standings', rank: 1, final: true })
+    expect(tick(room, 61_000)).toBe(room)
+  })
+
+  it('the medal ceremony can be paused and skipped', () => {
+    let room = go(beginGame(roomWith('anna', 'bo'), rounds.slice(0, 1)))
+    room = handleHostAction(room, { type: 'skip' }, 1000)
+    expect(room.game?.finale).toEqual({ startedAt: 1000, revealed: 0, done: false })
+    const paused = handleHostAction(room, { type: 'pause' }, 1500)
+    expect(tick(paused, 60_000)).toBe(paused)
+    expect(handleHostAction(paused, { type: 'resume' }, 11_500).game?.finale?.startedAt).toBe(11_000)
+    room = handleHostAction(room, { type: 'skip' }, 1600)
+    expect(room.game?.finale?.done).toBe(true)
+    expect(phoneView(room, 'bo', 1600)).toMatchObject({ kind: 'standings', final: true })
   })
 
   it('ignores intents and actions meant for another round type', () => {

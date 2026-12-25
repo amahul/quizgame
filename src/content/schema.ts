@@ -54,6 +54,14 @@ export const surveyItemSchema = z.object({
   answers: z.array(z.object({ text, aliases: z.array(text).optional() })).min(4).max(MAX_ANSWERS),
 })
 
+export const flagItemSchema = z.object({
+  ...itemBase,
+  country: text,
+  /** Names the image: src/rounds/flags/images/<code>.svg. */
+  code: z.string().regex(/^[a-z]{2}$/, 'two-letter country code'),
+  aliases: z.array(text).optional(),
+})
+
 export const closestItemSchema = z.object({
   ...itemBase,
   question: text,
@@ -129,6 +137,7 @@ export const packSchema = z.discriminatedUnion('roundType', [
   z.object({ ...packBase, roundType: z.literal('trivia'), items: z.array(triviaItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('closest'), items: z.array(closestItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('pass'), items: z.array(passItemSchema).min(1) }),
+  z.object({ ...packBase, roundType: z.literal('flags'), items: z.array(flagItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('survey'), items: z.array(surveyItemSchema).min(1) }),
   z.object({
     ...packBase,
@@ -153,6 +162,7 @@ export type PackRoundType = Pack['roundType']
 export type TriviaItem = z.infer<typeof triviaItemSchema>
 export type ClosestItem = z.infer<typeof closestItemSchema>
 export type PassItem = z.infer<typeof passItemSchema>
+export type FlagPackItem = z.infer<typeof flagItemSchema>
 export type SurveyItem = z.infer<typeof surveyItemSchema>
 export type LettersPackItem = z.infer<typeof lettersItemSchema>
 export type MusicItem = z.infer<typeof musicItemSchema>
