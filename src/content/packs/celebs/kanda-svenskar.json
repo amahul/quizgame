@@ -1,0 +1,816 @@
+{
+  "id": "kandisar-svenska",
+  "name": "Kända svenskar",
+  "roundType": "celebs",
+  "language": "sv",
+  "region": "sverige",
+  "difficulty": "easy",
+  "description": "Svenska artister, kungligheter, idrottsstjärnor, skådespelare och tv-profiler.",
+  "items": [
+    {
+      "id": "zara-larsson",
+      "name": "Zara Larsson",
+      "aliases": [
+        "Zara"
+      ],
+      "category": "Artist",
+      "commonsFile": "Zara Larsson Midnight Sun European Tour (facecrop).jpg",
+      "author": "Hellomoto100",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loreen",
+      "name": "Loreen",
+      "category": "Artist",
+      "commonsFile": "Loreen - Melodifestivalen 2023, Malmö 118 (cropped).jpg",
+      "author": "Jonatan Svensson Glad",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "carola-haggkvist",
+      "name": "Carola Häggkvist",
+      "aliases": [
+        "Carola",
+        "Häggkvist"
+      ],
+      "category": "Artist",
+      "commonsFile": "Carola Häggkvist in June 2015.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "hakan-hellstrom",
+      "name": "Håkan Hellström",
+      "aliases": [
+        "Håkan",
+        "Hellström"
+      ],
+      "category": "Artist",
+      "commonsFile": "Cb håkan 2.JPG",
+      "author": "Soundcheck~commonswiki",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "robyn",
+      "name": "Robyn",
+      "aliases": [
+        "Robin Carlsson"
+      ],
+      "category": "Artist",
+      "commonsFile": "Robyn face.jpg",
+      "author": "lewis chaplin from Carshalton, England",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "benjamin-ingrosso",
+      "name": "Benjamin Ingrosso",
+      "category": "Artist",
+      "commonsFile": "Benjamin Ingrosso - Rockbjörnen 2024 (cropped).jpg",
+      "author": "Jytte Lindberg",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "avicii",
+      "name": "Avicii",
+      "aliases": [
+        "Tim Bergling"
+      ],
+      "category": "Artist",
+      "commonsFile": "Avicii 2014 003cr.jpg",
+      "author": "The Perfect World Foundation",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bjorn-ulvaeus",
+      "name": "Björn Ulvaeus",
+      "aliases": [
+        "Ulvaeus"
+      ],
+      "category": "Artist",
+      "commonsFile": "Bjorn Ulvaeus at 2025 SXSW London.jpg",
+      "author": "Duk3L1xon",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "benny-andersson",
+      "name": "Benny Andersson",
+      "category": "Artist",
+      "commonsFile": "Benny Andersson 2012-09-24 001 (cropped).jpg",
+      "author": "Nicho Södling",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "agnetha-faltskog",
+      "name": "Agnetha Fältskog",
+      "aliases": [
+        "Agnetha",
+        "Fältskog"
+      ],
+      "category": "Artist",
+      "commonsFile": "Agnetha Fältskog 2013-07-22 002 (cropped).jpg",
+      "author": "Stockholm Pride",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "anni-frid-lyngstad",
+      "name": "Anni-Frid Lyngstad",
+      "aliases": [
+        "Anni-Frid",
+        "Frida",
+        "Frida Lyngstad",
+        "Lyngstad"
+      ],
+      "category": "Artist",
+      "commonsFile": "Anni-Frid Lyngstad May 6, 2013.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "per-gessle",
+      "name": "Per Gessle",
+      "aliases": [
+        "Gessle"
+      ],
+      "category": "Artist",
+      "commonsFile": "Per Gessle, Bokmässan 2014 2 (crop).jpg",
+      "author": "Albin Olsson",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "marie-fredriksson",
+      "name": "Marie Fredriksson",
+      "category": "Artist",
+      "commonsFile": "Roxette 2014-04-08 002 (cropped).jpg",
+      "author": "Karin Törnblom",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mans-zelmerlow",
+      "name": "Måns Zelmerlöw",
+      "aliases": [
+        "Zelmerlöw"
+      ],
+      "category": "Artist",
+      "commonsFile": "Melodifestivalen 2025 deltävling 4 Malmö Måns Zelmerlöw presentation 03.jpg",
+      "author": "Arkland",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "veronica-maggio",
+      "name": "Veronica Maggio",
+      "aliases": [
+        "Maggio"
+      ],
+      "category": "Artist",
+      "commonsFile": "Veronica Maggio.jpg",
+      "author": "Daniel Åhs KarlssonRetouching by notwist",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "magnus-uggla",
+      "name": "Magnus Uggla",
+      "aliases": [
+        "Uggla"
+      ],
+      "category": "Artist",
+      "commonsFile": "Magnus Uggla 2015-11-02 001.jpg",
+      "author": "Mats Bäcker",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "laleh-pourkarim",
+      "name": "Laleh Pourkarim",
+      "aliases": [
+        "Laleh"
+      ],
+      "category": "Artist",
+      "commonsFile": "Laleh promotional photo in 2016.jpg",
+      "author": "Lost Army / Warner Music Sweden AB",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lars-winnerback",
+      "name": "Lars Winnerbäck",
+      "aliases": [
+        "Winnerbäck"
+      ],
+      "category": "Artist",
+      "commonsFile": "Lars Winnerbäck-bokmässan2009 (cropped).jpg",
+      "author": "Fluff",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tomas-ledin",
+      "name": "Tomas Ledin",
+      "aliases": [
+        "Ledin"
+      ],
+      "category": "Artist",
+      "commonsFile": "Tomas Ledin in June 2015.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "darin",
+      "name": "Darin",
+      "aliases": [
+        "Darin Zanyar"
+      ],
+      "category": "Artist",
+      "commonsFile": "Darin Zanyar in 2020 (cropped).jpg",
+      "author": "MyNewsDesk or United Stage Artist.",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pernilla-wahlgren",
+      "name": "Pernilla Wahlgren",
+      "aliases": [
+        "Wahlgren"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Pernilla Wahlgren 2016-05-25 001.jpg",
+      "author": "Magnus Ragnvid / Kanal 5",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "molly-sanden",
+      "name": "Molly Sandén",
+      "aliases": [
+        "Sandén"
+      ],
+      "category": "Artist",
+      "commonsFile": "Molly Sandén På Sommarkrysset 2016.jpg",
+      "author": "Daniel Åhs Karlsson",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kung-carl-xvi-gustaf",
+      "name": "Kung Carl XVI Gustaf",
+      "aliases": [
+        "Kungen",
+        "Carl Gustaf",
+        "Kung Carl Gustaf",
+        "Carl XVI Gustaf",
+        "Knugen"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "06.11.2025 – Recepção Oficial dos Chefes de Delegação da Cúpula do Clima (54906269035) (Carlos XVI Gustavo).jpg",
+      "author": "Lula Oficial",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "drottning-silvia",
+      "name": "Drottning Silvia",
+      "aliases": [
+        "Silvia"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Queen Silvia of Sweden in 2018.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kronprinsessan-victoria",
+      "name": "Kronprinsessan Victoria",
+      "aliases": [
+        "Victoria",
+        "Prinsessan Victoria"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "2025-11-18 Event, Besuch der Kronprinzessin Victoria von Schweden beim deutschen Bundespräsidenten Frank-Walter Steinmeier im November 2025 STP 9817.jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prins-daniel",
+      "name": "Prins Daniel",
+      "aliases": [
+        "Daniel",
+        "Daniel Westling"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Prince Daniel in February 2023.jpg",
+      "author": "DFAT/Michael Godfrey",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prins-carl-philip",
+      "name": "Prins Carl Philip",
+      "aliases": [
+        "Carl Philip"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Prince Carl Philip in January 2014.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prinsessan-sofia",
+      "name": "Prinsessan Sofia",
+      "aliases": [
+        "Sofia",
+        "Sofia Hellqvist"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Princess Sofia, Holocaust Remembrance Day 2016 (cropped).jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prinsessan-madeleine",
+      "name": "Prinsessan Madeleine",
+      "aliases": [
+        "Madeleine"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Princess Madeleine of Sweden 20 2013.jpg",
+      "author": "Bengt Nyman",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "zlatan-ibrahimovic",
+      "name": "Zlatan Ibrahimović",
+      "aliases": [
+        "Zlatan",
+        "Ibrahimović"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Zlatan Ibrahimović nyc.jpg",
+      "author": "Colleen Sturtevant",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "armand-duplantis",
+      "name": "Armand Duplantis",
+      "aliases": [
+        "Mondo",
+        "Mondo Duplantis",
+        "Duplantis"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Armand Duplantis after his 6.0 m jump-1.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sarah-sjostrom",
+      "name": "Sarah Sjöström",
+      "aliases": [
+        "Sjöström"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Sarah Sjöström 2013.jpg",
+      "author": "Larske",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "charlotte-kalla",
+      "name": "Charlotte Kalla",
+      "aliases": [
+        "Kalla"
+      ],
+      "category": "Idrott",
+      "commonsFile": "20190228 FIS NWSC Seefeld Medal Ceremony Team Sweden 850 5868 Charlotte Kalla.jpg",
+      "author": "Granada",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bjorn-borg",
+      "name": "Björn Borg",
+      "aliases": [
+        "Borg"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Björn Borg 2013-11-06 001 (cropped).jpg",
+      "author": "Henrik Mill",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "henrik-lundqvist",
+      "name": "Henrik Lundqvist",
+      "aliases": [
+        "Lundqvist"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Henrik Lundqvist awarded as the best goalie of all time in Swedish hockey-2.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "carolina-kluft",
+      "name": "Carolina Klüft",
+      "aliases": [
+        "Klüft"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Carolina Klüft in 2025-4-2.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "peter-forsberg",
+      "name": "Peter Forsberg",
+      "aliases": [
+        "Forsberg"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Peter Forsberg 2016-03-17 001 (cropped).jpg",
+      "author": "Magnus Ragnvid / Kanal 5",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ingemar-stenmark",
+      "name": "Ingemar Stenmark",
+      "aliases": [
+        "Stenmark"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Ingemar Stenmark, June 2014-P6170012-1.jpg",
+      "author": "Bengt Nyman",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "anja-parson",
+      "name": "Anja Pärson",
+      "aliases": [
+        "Pärson"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Anja Pärson på Idrottsgalan 2013.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "frida-karlsson",
+      "name": "Frida Karlsson",
+      "category": "Idrott",
+      "commonsFile": "20190226 FIS NWSC Seefeld Ladies CC 10km Frida Karlsson 850 4814.jpg",
+      "author": "Granada",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kosovare-asllani",
+      "name": "Kosovare Asllani",
+      "aliases": [
+        "Asllani"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Sweden - Denmark, 8 April 2015 (17086882681; Asllani).jpg",
+      "author": "Anders Henrikson",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "viktor-gyokeres",
+      "name": "Viktor Gyökeres",
+      "aliases": [
+        "Gyökeres"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Viktor Gyokeres France v Sweden 6.30.26-123 (cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "alexander-isak",
+      "name": "Alexander Isak",
+      "aliases": [
+        "Isak"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Alexander Isak - Sweden - Greece21 (cropped).jpg",
+      "author": "Mikael Hervestad",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "jan-ove-waldner",
+      "name": "Jan-Ove Waldner",
+      "aliases": [
+        "Waldner"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Jan-Ove Waldner.JPG",
+      "author": "Kanjitard",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "alexander-skarsgard",
+      "name": "Alexander Skarsgård",
+      "category": "Film",
+      "commonsFile": "Alexander Skarsgard (29485267411) (cropped).jpg",
+      "author": "Thierry Sollerot",
+      "license": "CC0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "stellan-skarsgard",
+      "name": "Stellan Skarsgård",
+      "category": "Film",
+      "commonsFile": "Stellan Skarsgård-9707.jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bill-skarsgard",
+      "name": "Bill Skarsgård",
+      "category": "Film",
+      "commonsFile": "Bill Skarsgard by Gage Skidmore 2.jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "alicia-vikander",
+      "name": "Alicia Vikander",
+      "aliases": [
+        "Vikander"
+      ],
+      "category": "Film",
+      "commonsFile": "Alicia Vikander-7756 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dolph-lundgren",
+      "name": "Dolph Lundgren",
+      "aliases": [
+        "Lundgren"
+      ],
+      "category": "Film",
+      "commonsFile": "Dolph Lundgren Photo Op GalaxyCon Richmond 2024.jpg",
+      "author": "Super Festivals from Ft. Lauderdale, USA",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mikael-persbrandt",
+      "name": "Mikael Persbrandt",
+      "category": "Film",
+      "commonsFile": "Mikael Persbrandt in 2018.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "noomi-rapace",
+      "name": "Noomi Rapace",
+      "aliases": [
+        "Rapace"
+      ],
+      "category": "Film",
+      "commonsFile": "Noomi Rapace PFW 2019.jpg",
+      "author": "Myles Kalus Anak Jihem",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "petra-mede",
+      "name": "Petra Mede",
+      "aliases": [
+        "Mede"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Petra Mede Eurovision Song Contest 2024 Final Malmö press conference presenters 05.jpg",
+      "author": "Arkland",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "filip-hammar",
+      "name": "Filip Hammar",
+      "aliases": [
+        "Hammar"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Filip Hammar 2016-09-13 001.jpg",
+      "author": "Jakob Dahlström / Kanal 5",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fredrik-wikingsson",
+      "name": "Fredrik Wikingsson",
+      "aliases": [
+        "Wikingsson"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Fredrik Wikingsson in August 2013.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "leif-gw-persson",
+      "name": "Leif GW Persson",
+      "aliases": [
+        "GW",
+        "Leif GW",
+        "GW Persson"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Leif GW Persson, Bokmässan 2013 3 (crop).jpg",
+      "author": "Albin Olsson",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gina-dirawi",
+      "name": "Gina Dirawi",
+      "aliases": [
+        "Gina",
+        "Dirawi"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Gina Dirawi 2026 Melodifestivalen (cropped).jpg",
+      "author": "Arkland",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "babben-larsson",
+      "name": "Babben Larsson",
+      "aliases": [
+        "Babben"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Babben Larsson 2020.jpg",
+      "author": "Barbro Larsson",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "robert-gustafsson",
+      "name": "Robert Gustafsson",
+      "category": "Tv & underhållning",
+      "commonsFile": "Robert Gustafsson, 2015.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "johan-glans",
+      "name": "Johan Glans",
+      "aliases": [
+        "Glans"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Johan Glans 2014-09-30 001.jpg",
+      "author": "Magnus Selander / Kanal 5",
+      "license": "CC BY 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ernst-kirchsteiger",
+      "name": "Ernst Kirchsteiger",
+      "aliases": [
+        "Ernst",
+        "Kirchsteiger"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Ernst Kirchsteiger.jpg",
+      "author": "Vogler",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bianca-ingrosso",
+      "name": "Bianca Ingrosso",
+      "aliases": [
+        "Bianca"
+      ],
+      "category": "Influerare",
+      "commonsFile": "Bianca Ingrosso, mars 2021 (cropped).jpg",
+      "author": "Albin Olsson",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "anders-bagge",
+      "name": "Anders Bagge",
+      "aliases": [
+        "Bagge"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Anders Bagge - Melodifestivalen 2022, finalen, torsdagen 60.jpg",
+      "author": "Jonatan Svensson Glad",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "christer-bjorkman",
+      "name": "Christer Björkman",
+      "aliases": [
+        "Björkman"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Christer Björkman 2016.jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "greta-thunberg",
+      "name": "Greta Thunberg",
+      "aliases": [
+        "Greta",
+        "Thunberg"
+      ],
+      "category": "Aktivist",
+      "commonsFile": "Greta Thunberg spricht beim Klimastreik vor dem Reichstag (51511273812).jpg",
+      "author": "Stefan Müller (climate stuff) from Germany",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "astrid-lindgren",
+      "name": "Astrid Lindgren",
+      "aliases": [
+        "Astrid",
+        "Lindgren"
+      ],
+      "category": "Författare",
+      "commonsFile": "Astrid Lindgren (cropped).jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ulf-kristersson",
+      "name": "Ulf Kristersson",
+      "aliases": [
+        "Kristersson"
+      ],
+      "category": "Politik",
+      "commonsFile": "Ulf Kristersson on 29 June 2023.jpg",
+      "author": "European Commission (Christophe Licoppe)",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "magdalena-andersson",
+      "name": "Magdalena Andersson",
+      "category": "Politik",
+      "commonsFile": "Budgetpropositionen för 2022 (1 av 8) (cropped) (1).jpg",
+      "author": "Frankie Fouganthin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "camilla-lackberg",
+      "name": "Camilla Läckberg",
+      "aliases": [
+        "Läckberg"
+      ],
+      "category": "Författare",
+      "commonsFile": "Camilla Läckberg by Christian Ursilva.jpg",
+      "author": "Christian Ursilva from København, Danmark",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    }
+  ]
+}

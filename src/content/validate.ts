@@ -36,6 +36,8 @@ function itemKey(pack: Pack, item: PackItem): string {
     }
     case 'flags':
       return (item as { code: string }).code
+    case 'celebs':
+      return normalizeAnswer((item as { name: string }).name)
     case 'geo': {
       const { commonsFile, imageUrl } = item as { commonsFile?: string; imageUrl?: string }
       return commonsFile ?? imageUrl ?? ''

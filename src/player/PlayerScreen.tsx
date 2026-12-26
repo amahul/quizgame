@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { getHashParam } from '../app/router'
 import { strings } from '../i18n'
 import type { PhoneView } from '../game/game'
+import { CelebsPhone } from '../rounds/celebs/CelebsPhone'
 import { ClosestPhone } from '../rounds/closest/ClosestPhone'
 import { FlagsPhone } from '../rounds/flags/FlagsPhone'
 import { GeoPhone } from '../rounds/geo/GeoPhone'
@@ -133,6 +134,9 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
     case 'flags-guess':
     case 'flags-result':
       return <FlagsPhone view={view} />
+    case 'celebs-guess':
+    case 'celebs-result':
+      return <CelebsPhone view={view} />
     case 'survey-watch':
     case 'survey-wait':
     case 'survey-answer':

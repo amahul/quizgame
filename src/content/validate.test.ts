@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { validatePacks, type RawPack } from './validate'
+import { findLookalikes, isRightCeleb } from '../rounds/celebs/logic'
 import { COUNTRIES } from '../rounds/flags/countries'
 import { flagUrl } from '../rounds/flags/images'
 import { isRightCountry } from '../rounds/flags/logic'
@@ -54,6 +55,18 @@ describe('the bundled content', () => {
       expect(COUNTRIES, item.country).toContain(item.country)
       const accepted = items.filter((other) => [item.country, ...(item.aliases ?? [])].some((name) => isRightCountry(name, other)))
       expect(accepted.map((i) => i.id)).toEqual([item.id])
+    }
+  })
+
+  it('has plenty of celebrities, Swedish ones too, and accepts no answer for two of them', () => {
+    const items = real.packs.flatMap((p) => (p.roundType === 'celebs' ? p.items.map((i) => ({ ...i, region: i.region ?? p.region })) : []))
+    expect(items.filter((i) => i.region === 'sverige').length).toBeGreaterThanOrEqual(40)
+    expect(items.filter((i) => i.region === 'internationellt').length).toBeGreaterThanOrEqual(50)
+    const withLookalikes = items.map((i) => ({ ...i, lookalikes: findLookalikes(i, items) }))
+    for (const item of items) {
+      for (const name of [item.name, ...(item.aliases ?? [])]) {
+        expect(withLookalikes.filter((other) => isRightCeleb(name, other)).map((i) => i.id), name).toEqual([item.id])
+      }
     }
   })
 

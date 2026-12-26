@@ -1,5 +1,5 @@
 // Shared by the rounds where everyone races to one free-text guess per question
-// (Bokstavsjakt and "Gissa flaggan"): who has guessed, who got it, and the phone's result.
+// (Bokstavsjakt, "Gissa flaggan" and "Gissa kändisen"): who has guessed, who got it, and the phone's result.
 import { motion } from 'framer-motion'
 import type { Player } from '../game/lobby'
 import { strings } from '../i18n'

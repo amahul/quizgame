@@ -62,6 +62,19 @@ export const flagItemSchema = z.object({
   aliases: z.array(text).optional(),
 })
 
+export const celebItemSchema = z.object({
+  ...itemBase,
+  name: text,
+  /** Other accepted answers, e.g. a first name or surname that is enough. */
+  aliases: z.array(text).optional(),
+  /** Shown from the start, e.g. "Artist". */
+  category: text,
+  /** A freely licensed photo on Wikimedia Commons. */
+  commonsFile: text,
+  author: text,
+  license: text,
+})
+
 export const closestItemSchema = z.object({
   ...itemBase,
   question: text,
@@ -138,6 +151,7 @@ export const packSchema = z.discriminatedUnion('roundType', [
   z.object({ ...packBase, roundType: z.literal('closest'), items: z.array(closestItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('pass'), items: z.array(passItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('flags'), items: z.array(flagItemSchema).min(1) }),
+  z.object({ ...packBase, roundType: z.literal('celebs'), items: z.array(celebItemSchema).min(1) }),
   z.object({ ...packBase, roundType: z.literal('survey'), items: z.array(surveyItemSchema).min(1) }),
   z.object({
     ...packBase,
@@ -163,6 +177,7 @@ export type TriviaItem = z.infer<typeof triviaItemSchema>
 export type ClosestItem = z.infer<typeof closestItemSchema>
 export type PassItem = z.infer<typeof passItemSchema>
 export type FlagPackItem = z.infer<typeof flagItemSchema>
+export type CelebPackItem = z.infer<typeof celebItemSchema>
 export type SurveyItem = z.infer<typeof surveyItemSchema>
 export type LettersPackItem = z.infer<typeof lettersItemSchema>
 export type MusicItem = z.infer<typeof musicItemSchema>

@@ -1,0 +1,1031 @@
+{
+  "id": "kandisar-varlden",
+  "name": "Världskändisar",
+  "roundType": "celebs",
+  "language": "sv",
+  "region": "internationellt",
+  "difficulty": "easy",
+  "description": "Artister, kungligheter, idrottsstjärnor och filmstjärnor från hela världen.",
+  "items": [
+    {
+      "id": "taylor-swift",
+      "name": "Taylor Swift",
+      "aliases": [
+        "Swift"
+      ],
+      "category": "Artist",
+      "commonsFile": "Taylor Swift at the 2023 MTV Video Music Awards (3).png",
+      "author": "iHeartRadioCA",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "beyonce",
+      "name": "Beyoncé",
+      "aliases": [
+        "Beyoncé Knowles"
+      ],
+      "category": "Artist",
+      "commonsFile": "Beyoncé - Tottenham Hotspur Stadium - 1st June 2023 (10 of 118) (52946364598) (best crop).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ed-sheeran",
+      "name": "Ed Sheeran",
+      "aliases": [
+        "Sheeran"
+      ],
+      "category": "Artist",
+      "commonsFile": "Ed Sheeran-6886 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "adele",
+      "name": "Adele",
+      "category": "Artist",
+      "commonsFile": "Adele 2016.jpg",
+      "author": "Marc E.",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "justin-bieber",
+      "name": "Justin Bieber",
+      "aliases": [
+        "Bieber"
+      ],
+      "category": "Artist",
+      "commonsFile": "P20260719DT-1213 President Donald J. Trump and First Lady Melania Trump attend the FIFA World Cup Final (cropped 2).jpg",
+      "author": "Daniel Torok",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rihanna",
+      "name": "Rihanna",
+      "category": "Artist",
+      "commonsFile": "Rihanna Fenty 2018.png",
+      "author": "SIGMA",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lady-gaga",
+      "name": "Lady Gaga",
+      "aliases": [
+        "Gaga"
+      ],
+      "category": "Artist",
+      "commonsFile": "Lady Gaga at Oscars 2016.jpg",
+      "author": "Office of the Vice President",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "madonna",
+      "name": "Madonna",
+      "category": "Artist",
+      "commonsFile": "MadonnaO2171023 (97 of 133) (53269593787) (cropped).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "elvis-presley",
+      "name": "Elvis Presley",
+      "aliases": [
+        "Elvis",
+        "Presley"
+      ],
+      "category": "Artist",
+      "commonsFile": "Elvis Presley 1973 RCA Records and Tapes publicity 2 - cropped.png",
+      "author": "RCA Records",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "michael-jackson",
+      "name": "Michael Jackson",
+      "aliases": [
+        "Jacko",
+        "Jackson"
+      ],
+      "category": "Artist",
+      "commonsFile": "Michael Jackson 1983 (3x4 cropped) (contrast).jpg",
+      "author": "Matthew Rolston; Distributed by Epic Records",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "freddie-mercury",
+      "name": "Freddie Mercury",
+      "aliases": [
+        "Mercury"
+      ],
+      "category": "Artist",
+      "commonsFile": "Freddie Mercury performing in New Haven, CT, November 1977.jpg",
+      "author": "Carl Lender",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "elton-john",
+      "name": "Elton John",
+      "category": "Artist",
+      "commonsFile": "Elton John 2023.jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "harry-styles",
+      "name": "Harry Styles",
+      "aliases": [
+        "Styles"
+      ],
+      "category": "Artist",
+      "commonsFile": "HarryStylesWembley170623 (14 of 93) (52982076132) (cropped).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "billie-eilish",
+      "name": "Billie Eilish",
+      "aliases": [
+        "Billie",
+        "Eilish"
+      ],
+      "category": "Artist",
+      "commonsFile": "BillieEilishO2140725-39 - 54665577407 (cropped).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ariana-grande",
+      "name": "Ariana Grande",
+      "aliases": [
+        "Grande"
+      ],
+      "category": "Artist",
+      "commonsFile": "ArianaGrande-byPhilipRomano2.jpg",
+      "author": "PhilipRomano",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bruno-mars",
+      "name": "Bruno Mars",
+      "category": "Artist",
+      "commonsFile": "BrunoMars24KMagicWorldTourLive (cropped).jpg",
+      "author": "slgckgc",
+      "license": "CC BY 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eminem",
+      "name": "Eminem",
+      "aliases": [
+        "Slim Shady",
+        "Marshall Mathers"
+      ],
+      "category": "Artist",
+      "commonsFile": "Eminem 2021 Color Corrected.jpg",
+      "author": "Brendan_linden",
+      "license": "CC0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dolly-parton",
+      "name": "Dolly Parton",
+      "aliases": [
+        "Parton"
+      ],
+      "category": "Artist",
+      "commonsFile": "Young-Dolly-Parton.jpg",
+      "author": "David Gahr",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "britney-spears",
+      "name": "Britney Spears",
+      "aliases": [
+        "Britney",
+        "Spears"
+      ],
+      "category": "Artist",
+      "commonsFile": "Britney Spears 2013 (Straighten Crop).jpg",
+      "author": "Glenn Francis",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "miley-cyrus",
+      "name": "Miley Cyrus",
+      "aliases": [
+        "Cyrus"
+      ],
+      "category": "Artist",
+      "commonsFile": "Miley Cyrus Primavera19 -226 (48986293772) (cropped).jpg",
+      "author": "Raphael Pour-Hashemi",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "katy-perry",
+      "name": "Katy Perry",
+      "aliases": [
+        "Perry"
+      ],
+      "category": "Artist",
+      "commonsFile": "Katy Perry 2026 Tribeca Film Festival (cropped 2).jpg",
+      "author": "Colleen Sturtevant",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "shakira",
+      "name": "Shakira",
+      "category": "Artist",
+      "commonsFile": "2023-11-16 Gala de los Latin Grammy, 03 (cropped)01.jpg",
+      "author": "Junta de Andalucía",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "paul-mccartney",
+      "name": "Paul McCartney",
+      "aliases": [
+        "McCartney"
+      ],
+      "category": "Artist",
+      "commonsFile": "ACL18051018-122 (43716152470).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "john-lennon",
+      "name": "John Lennon",
+      "aliases": [
+        "Lennon"
+      ],
+      "category": "Artist",
+      "commonsFile": "John Lennon \"Walls and Bridges\" 1974 press photo 2 (color) (cropped).jpg",
+      "author": "Bob Gruen; Distributed by Capitol Records",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dua-lipa",
+      "name": "Dua Lipa",
+      "aliases": [
+        "Lipa"
+      ],
+      "category": "Artist",
+      "commonsFile": "Dua Lipa-69798 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "snoop-dogg",
+      "name": "Snoop Dogg",
+      "aliases": [
+        "Snoop",
+        "Dogg"
+      ],
+      "category": "Artist",
+      "commonsFile": "Snoop Dogg, WrestleMania XL (cropped) (cropped).jpg",
+      "author": "Diego Serrano",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kung-charles-iii",
+      "name": "Kung Charles III",
+      "aliases": [
+        "Charles",
+        "Kung Charles",
+        "Prins Charles",
+        "King Charles"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "King Charles III (July 2023).jpg",
+      "author": "White House",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "drottning-elizabeth-ii",
+      "name": "Drottning Elizabeth II",
+      "aliases": [
+        "Elizabeth",
+        "Drottning Elizabeth",
+        "Queen Elizabeth"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg",
+      "author": "Donald McKague",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prins-william",
+      "name": "Prins William",
+      "aliases": [
+        "William",
+        "Prince William"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Prince of Wales at State Banquet 2025-09-17 (0.75 crop).jpg",
+      "author": "Daniel Torok/White House",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prinsessan-kate",
+      "name": "Prinsessan Kate",
+      "aliases": [
+        "Kate",
+        "Kate Middleton",
+        "Catherine",
+        "Prinsessan Catherine"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Princess of Wales at State Banquet 2025-09-17 (0.75 crop).jpg",
+      "author": "Daniel Torok/White House",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prins-harry",
+      "name": "Prins Harry",
+      "aliases": [
+        "Harry",
+        "Prince Harry"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Prince Harry Visits Arlington National Cemetery (55476826080) (cropped).jpg",
+      "author": "Flickr: 60564189@N06",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "meghan-markle",
+      "name": "Meghan Markle",
+      "aliases": [
+        "Meghan"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "SXSW-2024-OB7A9986-alih-Meghan, Duchess of Sussex (cropped).jpg",
+      "author": "Fuzheado",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "prinsessan-diana",
+      "name": "Prinsessan Diana",
+      "aliases": [
+        "Diana",
+        "Lady Di",
+        "Lady Diana",
+        "Princess Diana"
+      ],
+      "category": "Kunglighet",
+      "commonsFile": "Diana, Princess of Wales 1997 (2) (cropped).jpg",
+      "author": "John Mathew Smith",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lionel-messi",
+      "name": "Lionel Messi",
+      "aliases": [
+        "Messi"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cristiano-ronaldo",
+      "name": "Cristiano Ronaldo",
+      "aliases": [
+        "CR7",
+        "Ronaldo"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "david-beckham",
+      "name": "David Beckham",
+      "aliases": [
+        "Beckham"
+      ],
+      "category": "Idrott",
+      "commonsFile": "David Beckham UNICEF (cropped2).jpg",
+      "author": "Soccer Aid for Unicef",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "usain-bolt",
+      "name": "Usain Bolt",
+      "aliases": [
+        "Usain",
+        "Bolt"
+      ],
+      "category": "Idrott",
+      "commonsFile": "25th Laureus World Sports Awards - Red Carpet - Usain Bolt - 240422 190142 (cropped).jpg",
+      "author": "Barcex",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "serena-williams",
+      "name": "Serena Williams",
+      "category": "Idrott",
+      "commonsFile": "Serena Williams at 2013 US Open.jpg",
+      "author": "Edwin Martinez",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "roger-federer",
+      "name": "Roger Federer",
+      "aliases": [
+        "Federer"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Roger Federer 2015 (cropped).jpg",
+      "author": "Tatiana from Moscow, Russia",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rafael-nadal",
+      "name": "Rafael Nadal",
+      "aliases": [
+        "Nadal"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Rafael Nadal en 2024 (cropped).jpg",
+      "author": "Barcex",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "neymar",
+      "name": "Neymar",
+      "aliases": [
+        "Neymar Junior"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Neymar Junior Brazil V Morocco 13 June 2026-40.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "kylian-mbappe",
+      "name": "Kylian Mbappé",
+      "aliases": [
+        "Mbappé"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Kylian Mbappe France v Senegal 16 June 2026-391 (cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "erling-haaland",
+      "name": "Erling Haaland",
+      "aliases": [
+        "Haaland"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Erling Haaland France v Norway 26 June 26-008.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lebron-james",
+      "name": "LeBron James",
+      "aliases": [
+        "LeBron"
+      ],
+      "category": "Idrott",
+      "commonsFile": "LeBron James (51959977144) (cropped2).jpg",
+      "author": "Erik Drost",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lewis-hamilton",
+      "name": "Lewis Hamilton",
+      "aliases": [
+        "Hamilton"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Lewis Hamilton 2022 São Paulo Grand Prix (52498120773) (cropped).jpg",
+      "author": "Governo do Estado de São Paulo",
+      "license": "CC BY 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "simone-biles",
+      "name": "Simone Biles",
+      "aliases": [
+        "Biles"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Simone Biles National Team 2024.jpg",
+      "author": "Ocoudis",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "michael-jordan",
+      "name": "Michael Jordan",
+      "category": "Idrott",
+      "commonsFile": "Michael Jordan in 2014.jpg",
+      "author": "D. Myles Cullen",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiger-woods",
+      "name": "Tiger Woods",
+      "category": "Idrott",
+      "commonsFile": "Tiger Woods in May 2019.jpg",
+      "author": "The White House from Washington, DC",
+      "license": "Public domain",
+      "difficulty": "medium"
+    },
+    {
+      "id": "muhammad-ali",
+      "name": "Muhammad Ali",
+      "aliases": [
+        "Cassius Clay"
+      ],
+      "category": "Idrott",
+      "commonsFile": "Muhammad Ali NYWTS.jpg",
+      "author": "Ira Rosenberg",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "leonardo-dicaprio",
+      "name": "Leonardo DiCaprio",
+      "aliases": [
+        "Leo DiCaprio",
+        "DiCaprio"
+      ],
+      "category": "Film",
+      "commonsFile": "Leonardo DiCaprio - BFI Southbank 3 (crop).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "brad-pitt",
+      "name": "Brad Pitt",
+      "aliases": [
+        "Pitt"
+      ],
+      "category": "Film",
+      "commonsFile": "Brad Pitt 2019 by Glenn Francis.jpg",
+      "author": "Toglenn",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "angelina-jolie",
+      "name": "Angelina Jolie",
+      "aliases": [
+        "Jolie"
+      ],
+      "category": "Film",
+      "commonsFile": "Angelina Jolie-643531 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tom-cruise",
+      "name": "Tom Cruise",
+      "aliases": [
+        "Cruise"
+      ],
+      "category": "Film",
+      "commonsFile": "Tom Cruise at 53rd Saturn Awards 2026-01.jpg",
+      "author": "Kevin Paul",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tom-hanks",
+      "name": "Tom Hanks",
+      "aliases": [
+        "Hanks"
+      ],
+      "category": "Film",
+      "commonsFile": "Tom Hanks at the Elvis Premiere 2022.jpg",
+      "author": "Eva Rinaldi from Abbotsford, Australia",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "johnny-depp",
+      "name": "Johnny Depp",
+      "aliases": [
+        "Depp"
+      ],
+      "category": "Film",
+      "commonsFile": "Johnny Depp 2020.jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "julia-roberts",
+      "name": "Julia Roberts",
+      "aliases": [
+        "Roberts"
+      ],
+      "category": "Film",
+      "commonsFile": "Julia Roberts 2025 (cropped).jpg",
+      "author": "Colleen Sturtevant",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "will-smith",
+      "name": "Will Smith",
+      "category": "Film",
+      "commonsFile": "TechCrunch Disrupt San Francisco 2019 - Day 1 (48834070763) (cropped).jpg",
+      "author": "TechCrunch",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "arnold-schwarzenegger",
+      "name": "Arnold Schwarzenegger",
+      "aliases": [
+        "Arnold",
+        "Schwarzenegger"
+      ],
+      "category": "Film",
+      "commonsFile": "Arnold Schwarzenegger - Austrian World Summit 2026 BHO-2906.jpg",
+      "author": "Bernhard Holub",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "emma-watson",
+      "name": "Emma Watson",
+      "category": "Film",
+      "commonsFile": "Emma Watson 2013.jpg",
+      "author": "Georges Biard",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "daniel-radcliffe",
+      "name": "Daniel Radcliffe",
+      "aliases": [
+        "Radcliffe"
+      ],
+      "category": "Film",
+      "commonsFile": "DanielRadcliffe-byPhilipRomano.jpg",
+      "author": "PhilipRomano",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "jennifer-aniston",
+      "name": "Jennifer Aniston",
+      "aliases": [
+        "Aniston"
+      ],
+      "category": "Film",
+      "commonsFile": "JenniferAnistonHWoFFeb2012.jpg",
+      "author": "Angela George",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "dwayne-johnson",
+      "name": "Dwayne Johnson",
+      "aliases": [
+        "The Rock"
+      ],
+      "category": "Film",
+      "commonsFile": "Dwayne Johnson-1809 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "george-clooney",
+      "name": "George Clooney",
+      "aliases": [
+        "Clooney"
+      ],
+      "category": "Film",
+      "commonsFile": "George Clooney Jay Kelly-19 (cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "morgan-freeman",
+      "name": "Morgan Freeman",
+      "category": "Film",
+      "commonsFile": "Academy Award-winning actor Morgan Freeman narrates for the opening ceremony (26904746425) (cropped) 3.jpg",
+      "author": "DoD News Features",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "meryl-streep",
+      "name": "Meryl Streep",
+      "aliases": [
+        "Streep"
+      ],
+      "category": "Film",
+      "commonsFile": "Meryl Streep- Press conference for the film \"The Devil Wears Prada 2\" - 55194765350 (cropped1).jpg",
+      "author": "Lee Jeong-woo",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "margot-robbie",
+      "name": "Margot Robbie",
+      "aliases": [
+        "Robbie"
+      ],
+      "category": "Film",
+      "commonsFile": "SYDNEY, AUSTRALIA - JANUARY 23 Margot Robbie arrives at the Australian Premiere of 'I, Tonya' on January 23, 2018 in Sydney, Australia (25980753838) (cropped).jpg",
+      "author": "Eva Rinaldi from Sydney Australia",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ryan-gosling",
+      "name": "Ryan Gosling",
+      "aliases": [
+        "Gosling"
+      ],
+      "category": "Film",
+      "commonsFile": "GoslingBFI081223 (22 of 30) (53388157347) (cropped).jpg",
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "scarlett-johansson",
+      "name": "Scarlett Johansson",
+      "aliases": [
+        "Johansson"
+      ],
+      "category": "Film",
+      "commonsFile": "Scarlett Johansson-8588.jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "jim-carrey",
+      "name": "Jim Carrey",
+      "aliases": [
+        "Carrey"
+      ],
+      "category": "Film",
+      "commonsFile": "Jim Carrey 2020 cropped.jpg",
+      "author": "SHOWTIME",
+      "license": "CC BY 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "marilyn-monroe",
+      "name": "Marilyn Monroe",
+      "aliases": [
+        "Monroe"
+      ],
+      "category": "Film",
+      "commonsFile": "Marilyn Monroe in How to Marry a Millionaire.jpg",
+      "author": "Sam Shaw",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "zendaya",
+      "name": "Zendaya",
+      "category": "Film",
+      "commonsFile": "Zendaya-byPhilipRomano.jpg",
+      "author": "PhilipRomano",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rowan-atkinson",
+      "name": "Rowan Atkinson",
+      "aliases": [
+        "Mr Bean",
+        "Atkinson"
+      ],
+      "category": "Film",
+      "commonsFile": "Rowan Atkinson, 2011.jpg",
+      "author": "Eva Rinaldi",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "timothee-chalamet",
+      "name": "Timothée Chalamet",
+      "aliases": [
+        "Chalamet"
+      ],
+      "category": "Film",
+      "commonsFile": "Timothée Chalamet-63541 (cropped).jpg",
+      "author": "Harald Krichel",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "oprah-winfrey",
+      "name": "Oprah Winfrey",
+      "aliases": [
+        "Oprah",
+        "Winfrey"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Oprah Winfrey 2016.jpg",
+      "author": "US Embassy South Africa",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "kim-kardashian",
+      "name": "Kim Kardashian",
+      "aliases": [
+        "Kardashian"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "President Trump Meets with Sentencing Commutation Recipients (49624188912) (cropped).jpg",
+      "author": "The White House from Washington, DC",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gordon-ramsay",
+      "name": "Gordon Ramsay",
+      "aliases": [
+        "Gordon Ramsey",
+        "Ramsay"
+      ],
+      "category": "Tv & underhållning",
+      "commonsFile": "Gordon Ramsay (3x4 cropped).jpg",
+      "author": "Dave Pullig",
+      "license": "CC BY 2.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mrbeast",
+      "name": "MrBeast",
+      "aliases": [
+        "Jimmy Donaldson"
+      ],
+      "category": "Youtube",
+      "commonsFile": "MrBeast in 2026 (cropped 4).png",
+      "author": "Tyren Redd",
+      "license": "CC BY 4.0",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pewdiepie",
+      "name": "PewDiePie",
+      "aliases": [
+        "Felix Kjellberg"
+      ],
+      "category": "Youtube",
+      "commonsFile": "Pewdiepie head shot.jpg",
+      "author": "Cold Ones Clips",
+      "license": "CC BY 3.0",
+      "difficulty": "easy",
+      "region": "sverige"
+    },
+    {
+      "id": "barack-obama",
+      "name": "Barack Obama",
+      "aliases": [
+        "Obama"
+      ],
+      "category": "Politik",
+      "commonsFile": "President Barack Obama.jpg",
+      "author": "Pete Souza",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "donald-trump",
+      "name": "Donald Trump",
+      "aliases": [
+        "Trump"
+      ],
+      "category": "Politik",
+      "commonsFile": "Official Presidential Portrait of President Donald J. Trump (2025) (3x4).jpg",
+      "author": "Daniel Torok",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "albert-einstein",
+      "name": "Albert Einstein",
+      "aliases": [
+        "Einstein"
+      ],
+      "category": "Vetenskap",
+      "commonsFile": "Albert Einstein Head cleaned.jpg",
+      "author": "Oren Jack Turner",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk",
+      "aliases": [
+        "Musk"
+      ],
+      "category": "Näringsliv",
+      "commonsFile": "Elon Musk (54816836217) (cropped 2) (b).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bill-gates",
+      "name": "Bill Gates",
+      "aliases": [
+        "Gates"
+      ],
+      "category": "Näringsliv",
+      "commonsFile": "Bill Gates at the European Commission - 2025 - P067383-987995 (cropped).jpg",
+      "author": "Bogdan Hoyaux / European Union",
+      "license": "CC BY 4.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "steve-jobs",
+      "name": "Steve Jobs",
+      "aliases": [
+        "Jobs"
+      ],
+      "category": "Näringsliv",
+      "commonsFile": "Steve Jobs Headshot 2010 (cropped 6).jpg",
+      "author": "Matthew Yohe",
+      "license": "CC BY-SA 3.0",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mark-zuckerberg",
+      "name": "Mark Zuckerberg",
+      "aliases": [
+        "Zuckerberg"
+      ],
+      "category": "Näringsliv",
+      "commonsFile": "P20260929DT-1655 (55561811540) (cropped 2).jpg",
+      "author": "The White House",
+      "license": "Public domain",
+      "difficulty": "easy"
+    },
+    {
+      "id": "nelson-mandela",
+      "name": "Nelson Mandela",
+      "aliases": [
+        "Mandela"
+      ],
+      "category": "Politik",
+      "commonsFile": "Nelson Mandela 1994.jpg",
+      "author": "John Mathew Smith (Kingkongphoto)",
+      "license": "CC BY-SA 2.0",
+      "difficulty": "easy"
+    }
+  ]
+}

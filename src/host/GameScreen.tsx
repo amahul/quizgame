@@ -5,6 +5,7 @@ import { loadClip } from '../audio/music/library'
 import { isFinalRound, standings } from '../game/game'
 import type { RoomState } from '../game/lobby'
 import { strings } from '../i18n'
+import { CelebsHost, preloadCeleb } from '../rounds/celebs/CelebsHost'
 import { ClosestHost } from '../rounds/closest/ClosestHost'
 import { FlagsHost } from '../rounds/flags/FlagsHost'
 import { preloadFlag } from '../rounds/flags/images'
@@ -45,6 +46,8 @@ export function GameScreen() {
   useEffect(() => preloadGeoImage(firstImage), [firstImage])
   const firstFlag = game.stage !== 'round' && upcoming?.type === 'flags' ? upcoming.items[0]?.code : undefined
   useEffect(() => preloadFlag(firstFlag), [firstFlag])
+  const firstCeleb = game.stage !== 'round' && upcoming?.type === 'celebs' ? upcoming.items[0] : undefined
+  useEffect(() => preloadCeleb(firstCeleb), [firstCeleb])
 
   return (
     <>
@@ -73,6 +76,8 @@ function StageView({ room }: { room: RoomState }) {
           return <GeoHost state={round.state} players={room.players} />
         case 'flags':
           return <FlagsHost state={round.state} players={room.players} />
+        case 'celebs':
+          return <CelebsHost state={round.state} players={room.players} />
         case 'pass':
           return <PassHost state={round.state} players={room.players} />
         case 'survey':

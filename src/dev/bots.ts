@@ -43,6 +43,8 @@ function cheatSheet(room: RoomState | null): {
     }
     case 'flags':
       return { text: round.state.items[round.state.index]?.country }
+    case 'celebs':
+      return { text: round.state.items[round.state.index]?.name }
     case 'letters':
       return { text: round.state.items[round.state.index]?.answer }
     case 'musicRace':
@@ -159,6 +161,11 @@ class Bot {
         if (view.status !== 'open' || Math.random() < 0.2) return
         return this.later(between(2500, 14000), () =>
           this.send({ type: 'letters-guess', questionIndex: view.questionIndex, text: this.knows() && answer.text ? answer.text : pick(WRONG) }),
+        )
+      case 'celebs-guess':
+        if (view.status !== 'open' || Math.random() < 0.2) return
+        return this.later(between(6000, 30000), () =>
+          this.send({ type: 'celebs-guess', questionIndex: view.questionIndex, text: this.knows() && answer.text ? answer.text : pick(WRONG) }),
         )
       case 'flags-guess':
         if (view.status !== 'open' || Math.random() < 0.2) return

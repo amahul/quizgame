@@ -212,12 +212,12 @@ describe('buildGamePlan', () => {
 
   it('builds every round of Klassisk kväll from the real catalog', () => {
     const plan = buildGamePlan(presetSetup('classic'), ctx([...catalog]))
-    expect(plan.rounds.map((r) => r.titleKey)).toEqual(['trivia', 'closest', 'geo', 'flags', 'pass', 'survey', 'proverbs', 'themes', 'musicRace', 'musicBuzzer'])
+    expect(plan.rounds.map((r) => r.titleKey)).toEqual(['trivia', 'closest', 'geo', 'flags', 'celebs', 'pass', 'survey', 'proverbs', 'themes', 'musicRace', 'musicBuzzer'])
   })
 
   it('test mode gives every round exactly one question, Skicka vidare included', () => {
     const plan = buildGamePlan(testRunSetup(presetSetup('classic')), ctx([...catalog], { playerCount: 1 }))
-    expect(plan.rounds).toHaveLength(10)
+    expect(plan.rounds).toHaveLength(11)
     const sizes = plan.rounds.map((r) => {
       switch (r.type) {
         case 'trivia':
@@ -227,6 +227,7 @@ describe('buildGamePlan', () => {
         case 'survey':
           return r.questions.length
         case 'flags':
+        case 'celebs':
         case 'letters':
           return r.items.length
         case 'musicRace':
@@ -235,7 +236,7 @@ describe('buildGamePlan', () => {
           return r.tracks.length
       }
     })
-    expect(sizes).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+    expect(sizes).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
   })
 
   it('Bara Sverige only picks Swedish content', () => {

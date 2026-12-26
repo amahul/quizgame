@@ -2,6 +2,7 @@
 // Pure: randomness, the used-question history and player count are passed in.
 import type { RoundSetup } from '../rounds'
 import { normalizeAnswer } from '../game/matcher'
+import { findLookalikes, type CelebItem } from '../rounds/celebs/logic'
 import type { ClosestQuestion } from '../rounds/closest/logic'
 import type { FlagItem } from '../rounds/flags/logic'
 import type { GeoQuestion } from '../rounds/geo/logic'
@@ -11,7 +12,7 @@ import type { MusicTrack } from '../rounds/music/track'
 import type { PassQuestion } from '../rounds/pass/logic'
 import type { SurveyQuestion } from '../rounds/survey/logic'
 import type { TriviaQuestion } from '../rounds/trivia/logic'
-import type { ClosestItem, FlagPackItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
+import type { CelebPackItem, ClosestItem, FlagPackItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
 import { ROUND_INFO, type GameSetup, type RoundConfig } from './setup'
 
 /** What the used-question history stores per item. */
@@ -119,8 +120,10 @@ const toTrivia = ({ question, options, correct, fact }: TriviaItem): TriviaQuest
 const toClosest = ({ question, answer, unit, year, fact }: ClosestItem): ClosestQuestion => ({ question, answer, unit, year, fact })
 /** Commons thumbnails come in fixed widths; this one is sharp on a 1080p screen. */
 const COMMONS_WIDTH = 1920
-export const commonsUrl = (file: string) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}?width=${COMMONS_WIDTH}`
+/** Enough for the celebrity photos, which don't fill the screen. */
+const CELEB_WIDTH = 960
+export const commonsUrl = (file: string, width = COMMONS_WIDTH) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}?width=${width}`
 const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion => ({
   image: { src: item.commonsFile ? commonsUrl(item.commonsFile) : item.imageUrl!, author: item.author, license: item.license },
   answer: { lat: item.lat, lng: item.lng },
@@ -130,6 +133,13 @@ const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion =>
   fact: item.fact,
 })
 const toFlag = ({ country, aliases, code }: FlagPackItem): FlagItem => ({ country, aliases, code })
+const toCeleb = ({ name, aliases, category, commonsFile, author, license }: CelebPackItem, everyone: readonly CelebPackItem[]): CelebItem => ({
+  name,
+  aliases,
+  lookalikes: findLookalikes({ name, aliases }, everyone),
+  category,
+  image: { src: commonsUrl(commonsFile, CELEB_WIDTH), author, license },
+})
 const toPass = ({ category, question, answers, fact }: PassItem): PassQuestion => ({ category, question, answers, fact })
 const toSurvey = ({ question, answers }: SurveyItem): SurveyQuestion => ({ question, answers })
 const toLetters = (pack: Pack & { roundType: 'letters' }, item: LettersPackItem): LettersItem => ({
@@ -260,6 +270,11 @@ export function buildGamePlan(setup: GameSetup, ctx: PlanContext): GamePlan {
       case 'flags':
         rounds.push({ type: 'flags', titleKey, items: items.map(({ item }) => toFlag(item as FlagPackItem)) })
         break
+      case 'celebs': {
+        const everyone = ctx.packs.flatMap((pack) => (pack.roundType === 'celebs' ? pack.items : []))
+        rounds.push({ type: 'celebs', titleKey, items: items.map(({ item }) => toCeleb(item as CelebPackItem, everyone)) })
+        break
+      }
       case 'pass':
         rounds.push({
           type: 'pass',

@@ -161,6 +161,11 @@ export const sv = {
       rules:
         'En flagga gömmer sig bakom rutor som försvinner en i taget. Skriv landet på mobilen – ju tidigare du gissar rätt, desto fler poäng (1000 ner till 100). Du har bara en gissning per flagga!',
     },
+    celebs: {
+      title: 'Gissa kändisen',
+      rules:
+        'En bild på en kändis börjar som några få stora pixlar och blir tydligare och tydligare. Skriv vem det är på mobilen – ju snabbare du svarar rätt, desto fler poäng (1000 ner till 100). Du har bara en gissning per bild!',
+    },
     pass: {
       title: 'Skicka vidare',
       rules:
@@ -293,6 +298,13 @@ export const sv = {
     next: 'Nästa flagga',
     toStandings: 'Visa ställningen',
   },
+  celebs: {
+    who: 'Vem är det?',
+    photoAlt: 'Kändisen att gissa',
+    reveal: 'Visa svar',
+    next: 'Nästa kändis',
+    toStandings: 'Visa ställningen',
+  },
   pass: {
     category: 'Kategori',
     choosing: (name: string) => `${name}: ta den själv eller skicka vidare?`,
@@ -412,7 +424,10 @@ export const sv = {
     flags: {
       which: 'Vilket land?',
       placeholder: 'Skriv landet',
-      guess: 'Gissa',
+    },
+    celebs: {
+      who: 'Vem är det?',
+      placeholder: 'Skriv namnet',
     },
     letters: {
       oneTry: 'En gissning – fel svar låser dig',
