@@ -1,6 +1,6 @@
 // "Var ligger det?": the big screen shows a photo and everyone drops a pin on a map
 // on their phone. Scored like "Närmast vinner": a pin within the map's bullseye
-// radius hits "pricken" (500), the closest pin scores 200 and the next closest 100,
+// radius hits "pricken" (300), the closest pin scores 200 and the next closest 100,
 // with ties sharing a place. It reveals after a drumroll once everyone has guessed,
 // time runs out or the host asks.
 import type { RoundContext, RoundDefinition, RoundUpdate } from '../../game/round'

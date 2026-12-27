@@ -140,7 +140,7 @@ describe('trivia round', () => {
     })
     state = answer(state, 'anna', 1).state
     state = trivia.onTick(trivia.onHostAction(state, { type: 'trivia-reveal' }, ctx()).state, ctx(AUTO_REVEAL_DELAY_MS)).state
-    expect(trivia.playerView(state, 'anna', ctx())).toMatchObject({ kind: 'trivia-reveal', correct: true, points: 100 })
+    expect(trivia.playerView(state, 'anna', ctx())).toMatchObject({ kind: 'trivia-reveal', correct: true, points: 200 })
     expect(trivia.playerView(state, 'bo', ctx())).toMatchObject({ answered: null, correct: false, points: 0 })
   })
 

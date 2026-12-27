@@ -39,7 +39,7 @@ describe('game flow', () => {
     room = handleIntent(room, 'anna', { type: 'trivia-answer', questionIndex: 0, choice: 2 }, 0)
     room = handleIntent(room, 'bo', { type: 'trivia-answer', questionIndex: 0, choice: 1 }, 100)
     room = tick(room, 2000)
-    expect(room.players.map((p) => p.score)).toEqual([100, 0])
+    expect(room.players.map((p) => p.score)).toEqual([200, 0])
 
     room = handleHostAction(room, { type: 'trivia-next' }, 2100)
     expect(room.game?.stage).toBe('standings')
@@ -59,7 +59,7 @@ describe('game flow', () => {
     expect(room.game?.round?.type).toBe('pass')
     room = handleIntent(room, 'anna', { type: 'pass-decide', questionIndex: 0, target: 'self' }, 0)
     room = handleIntent(room, 'anna', { type: 'pass-answer', questionIndex: 0, text: 'argentina' }, 0)
-    expect(room.players[0].score).toBe(200)
+    expect(room.players[0].score).toBe(500)
     room = handleHostAction(room, { type: 'pass-next' }, 0)
 
     expect(room.phase).toBe('finished')
@@ -95,7 +95,7 @@ describe('game flow', () => {
     room = go(room)
     room = handleIntent(room, 'anna', { type: 'pass-decide', questionIndex: 0, target: 'self' }, 0)
     room = handleIntent(room, 'anna', { type: 'pass-answer', questionIndex: 0, text: 'Brasilien' }, 0)
-    expect(room.players[0].score).toBe(-200)
+    expect(room.players[0].score).toBe(-500)
   })
 
   it('goes back to the lobby after the final standings, with fresh scores and only connected players', () => {
@@ -135,7 +135,7 @@ describe('host controls', () => {
     expect(room.game?.pausedAt).toBeNull()
     // The reveal was due at 1600; ten seconds of pause push it to 11600.
     expect(tick(room, 11_599).game?.round?.state).toMatchObject({ stage: 'question' })
-    expect(tick(room, 11_600).players.map((p) => p.score)).toEqual([100, 100])
+    expect(tick(room, 11_600).players.map((p) => p.score)).toEqual([200, 200])
   })
 
   it('can pause a game saved before pausing existed (no pausedAt field)', () => {

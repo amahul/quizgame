@@ -13,7 +13,7 @@ export const ANSWER_MS = 20_000
 /** How long a hit or miss is shown before the next player's turn. */
 export const VERDICT_MS = 2_800
 /** Points by place on the board, most common answer first. */
-export const RANK_POINTS = [200, 160, 130, 100, 80, 60, 50, 40] as const
+export const RANK_POINTS = [400, 320, 260, 200, 160, 120, 100, 80] as const
 export const MAX_ANSWERS = RANK_POINTS.length
 
 export interface SurveyAnswer {

@@ -3,7 +3,7 @@
 // the host asks for it. "Gissa flaggan" is the same round with a flag as the question.
 import type { RoundContext, RoundDefinition, RoundUpdate } from '../../game/round'
 
-export const TRIVIA_POINTS = 100
+export const TRIVIA_POINTS = 200
 export const AUTO_REVEAL_DELAY_MS = 1_500
 export const MAX_OPTIONS = 4
 /** Time to answer each question. */

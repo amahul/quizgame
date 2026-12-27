@@ -12,7 +12,7 @@ export const MAX_REVEAL_MS = 36_000
 export const MIN_FLIP_INTERVAL_MS = 1_000
 /** The gaps grow as more tiles show: the last one is this much longer than the first. */
 export const SLOWDOWN = 1
-export const MAX_POINTS = 1000
+export const MAX_POINTS = 300
 export const MIN_POINTS = 100
 export const MAX_GUESS_LENGTH = 80
 
@@ -139,7 +139,7 @@ export const statusOf = (state: LettersState, playerId: string): LetterStatus =>
 }
 
 /**
- * Points for a correct guess right now: 1000 at the start, falling linearly to 100
+ * Points for a correct guess right now: 300 at the start, falling linearly to 100
  * when only one tile is left hidden.
  */
 export function pointsAt(state: LettersState, now: number): number {

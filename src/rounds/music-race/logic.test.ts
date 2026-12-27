@@ -52,13 +52,13 @@ describe('music race round (multiple choice)', () => {
     expect(s.answers.anna.choice).toBe(1)
     const update = choose(s, 'bo', 3, T0 + CLIP_MS / 2)
     expect(update.state.stage).toBe('reveal')
-    expect(update.scoreDeltas).toEqual({ anna: 1000 })
+    expect(update.scoreDeltas).toEqual({ anna: 300 })
   })
 
   it('gives fewer points for a slow right answer and none for a wrong one', () => {
     let s = choose(playing(), 'anna', 1, T0 + CLIP_MS / 2).state
     s = choose(s, 'bo', 0, T0 + 1000).state
-    expect(musicRace.playerView(s, 'anna', ctx())).toMatchObject({ kind: 'music-choice-result', correct: true, points: 550 })
+    expect(musicRace.playerView(s, 'anna', ctx())).toMatchObject({ kind: 'music-choice-result', correct: true, points: 200 })
     expect(musicRace.playerView(s, 'bo', ctx())).toMatchObject({ correct: false, points: 0, answered: 0 })
   })
 

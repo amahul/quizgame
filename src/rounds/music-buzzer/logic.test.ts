@@ -38,7 +38,7 @@ describe('music buzzer round', () => {
     expect(s.buzzerId).toBe('bo')
   })
 
-  it('artist and title both right: 500 points and the song ends', () => {
+  it('artist and title both right: 300 points and the song ends', () => {
     const s = buzz(playing(), 'bo').state
     expect(answer(s, 'anna', 'Europe', 'x').state).toBe(s) // only the buzzer may answer
     const update = answer(s, 'bo', 'europe', 'final countdown')
@@ -63,7 +63,7 @@ describe('music buzzer round', () => {
     expect(second.state).toMatchObject({ stage: 'reveal', solvedBy: { artist: 'bo', title: 'anna' } })
   })
 
-  it('nothing right costs 250, locks the player and resumes the music', () => {
+  it('nothing right costs 150, locks the player and resumes the music', () => {
     let s = buzz(playing(), 'bo').state
     const update = answer(s, 'bo', 'Roxette', '')
     expect(update.scoreDeltas).toEqual({ bo: BUZZ_WRONG_POINTS })
@@ -139,8 +139,8 @@ describe('music buzzer round', () => {
 
     s = answer(s, 'bo', 'nope', 'nope').state
     s = answer(buzz(s, 'anna').state, 'anna', 'Europe', 'The Final Countdown').state
-    expect(musicBuzzer.playerView(s, 'anna', ctx())).toMatchObject({ gotArtist: true, gotTitle: true, points: 500, title: 'The Final Countdown' })
-    expect(musicBuzzer.playerView(s, 'bo', ctx())).toMatchObject({ gotArtist: false, buzzed: true, points: -250 })
+    expect(musicBuzzer.playerView(s, 'anna', ctx())).toMatchObject({ gotArtist: true, gotTitle: true, points: 300, title: 'The Final Countdown' })
+    expect(musicBuzzer.playerView(s, 'bo', ctx())).toMatchObject({ gotArtist: false, buzzed: true, points: -150 })
     expect(musicBuzzer.playerView(s, 'cilla', ctx())).toMatchObject({ buzzed: false, points: 0 })
   })
 

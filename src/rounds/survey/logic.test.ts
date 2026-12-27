@@ -49,7 +49,7 @@ describe('survey round', () => {
 
   it('a hit gives points by rank, then the turn moves on', () => {
     const update = guess(start(), 'anna', 'katt')
-    expect(update.scoreDeltas).toEqual({ anna: 160 })
+    expect(update.scoreDeltas).toEqual({ anna: 320 })
     expect(update.state).toMatchObject({ stage: 'verdict', finders: [null, 'anna', null, null], out: [] })
     expect(survey.onTick(update.state, ctx(VERDICT_MS - 1)).state.stage).toBe('verdict')
     expect(survey.onTick(update.state, ctx(VERDICT_MS)).state).toMatchObject({ stage: 'answering', activeId: 'bo', turn: 2 })
@@ -115,7 +115,7 @@ describe('survey round', () => {
     s = survey.onHostAction(s, { type: 'survey-reveal' }, ctx()).state
     const credit = { type: 'survey-credit', missIndex: 0, answerIndex: 0 } as const
     const update = survey.onHostAction(s, credit, ctx())
-    expect(update.scoreDeltas).toEqual({ anna: 200 })
+    expect(update.scoreDeltas).toEqual({ anna: 400 })
     expect(update.state).toMatchObject({ finders: ['anna', null, null, null], misses: [] })
     expect(survey.onHostAction(update.state, credit, ctx()).scoreDeltas).toBeUndefined()
   })
@@ -140,7 +140,7 @@ describe('survey round', () => {
     expect(survey.playerView(s, 'anna', ctx(5000))).toMatchObject({ kind: 'survey-answer', msLeft: ANSWER_MS - 5000 })
     expect(survey.playerView(s, 'cilla', ctx())).toEqual({ kind: 'survey-wait', name: 'anna', turnsLeft: 2 })
     for (const p of players) expect(JSON.stringify(survey.playerView(s, p.id, ctx()))).not.toMatch(/hund|hamster/i)
-    expect(survey.playerView(guess(s, 'anna', 'kanin').state, 'anna', ctx())).toMatchObject({ correct: true, points: 130 })
+    expect(survey.playerView(guess(s, 'anna', 'kanin').state, 'anna', ctx())).toMatchObject({ correct: true, points: 260 })
   })
 
   it('parses only well-formed guesses', () => {

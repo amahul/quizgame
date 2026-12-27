@@ -45,7 +45,7 @@ describe('pass round', () => {
     expect(start(players, 5).questions).toHaveLength(10)
   })
 
-  it('keeping it: correct earns 200', () => {
+  it('keeping it: correct earns 500', () => {
     let s = decide(start(), 'bo', 'self').state
     expect(s).toMatchObject({ stage: 'answering', answererId: 'bo' })
     const update = reply(s, 'bo', 'canbera')
@@ -54,12 +54,12 @@ describe('pass round', () => {
     expect(update.scoreDeltas).toEqual({ bo: KEEP_POINTS })
   })
 
-  it('keeping it: wrong costs 200', () => {
+  it('keeping it: wrong costs 500', () => {
     const s = decide(start(), 'bo', 'self').state
     expect(reply(s, 'bo', 'Sydney').scoreDeltas).toEqual({ bo: -KEEP_POINTS })
   })
 
-  it('sending it: the receiver answers for ±100 and becomes active next', () => {
+  it('sending it: the receiver answers for ±250 and becomes active next', () => {
     let s = decide(start(), 'bo', 'anna').state
     expect(s.answererId).toBe('anna')
     expect(reply(s, 'bo', 'Canberra').state).toBe(s) // only the receiver may answer

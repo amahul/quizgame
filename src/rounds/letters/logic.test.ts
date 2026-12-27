@@ -83,17 +83,17 @@ describe('letters round', () => {
     expect(end).toMatchObject({ stage: 'reveal', revealedCount: 9 })
   })
 
-  it('scores 1000 at the start, falling linearly to 100 with one tile left', () => {
+  it('scores 300 at the start, falling linearly to 100 with one tile left', () => {
     const s = start() // 9 tiles: 100 points once 8 have flipped
     expect(pointsAt(s, T0)).toBe(MAX_POINTS)
-    expect(pointsAt(s, T0 + flipAt(s, 8) / 2)).toBe(550)
+    expect(pointsAt(s, T0 + flipAt(s, 8) / 2)).toBe(200)
     expect(pointsAt(s, T0 + flipAt(s, 8))).toBe(MIN_POINTS)
     expect(pointsAt(s, T0 + 100 * FLIP_INTERVAL_MS)).toBe(MIN_POINTS)
   })
 
   it('awards points immediately for a correct guess, accepting aliases', () => {
     const update = guess(start(), 'anna', 'Hemma är bäst', T0 + flipAt(start(), 8) / 4)
-    expect(update.scoreDeltas).toEqual({ anna: 775 })
+    expect(update.scoreDeltas).toEqual({ anna: 250 })
     expect(statusOf(update.state, 'anna')).toBe('correct')
     expect(update.state.stage).toBe('playing')
   })
@@ -173,7 +173,7 @@ describe('letters round', () => {
     expect(JSON.stringify(view)).not.toContain('hemma')
 
     s = guess(s, 'anna', 'hemma bäst').state
-    expect(letters.playerView(s, 'anna', ctx())).toMatchObject({ status: 'correct', points: 1000 })
+    expect(letters.playerView(s, 'anna', ctx())).toMatchObject({ status: 'correct', points: 300 })
     s = letters.onHostAction(s, { type: 'letters-reveal' }, ctx()).state
     expect(letters.playerView(s, 'bo', ctx())).toEqual({ kind: 'letters-result', status: 'open', points: 0, answer: 'hemma bäst' })
   })

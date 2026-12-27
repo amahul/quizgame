@@ -36,8 +36,8 @@ describe('celebs', () => {
   })
 
   it('gives more points the faster the answer', () => {
-    expect(pointsAt(start(), 1000)).toBe(1000)
-    expect(guess(start(), 'anna', 'Zlatan', 1000 + POINTS_MS / 2).scoreDeltas).toEqual({ anna: 550 })
+    expect(pointsAt(start(), 1000)).toBe(300)
+    expect(guess(start(), 'anna', 'Zlatan', 1000 + POINTS_MS / 2).scoreDeltas).toEqual({ anna: 200 })
     // Still falling once the photo is sharp, then flat until the time is up.
     expect(pointsAt(start(), SHARP)).toBeGreaterThan(100)
     expect(guess(start(), 'anna', 'Zlatan', 1000 + POINTS_MS).scoreDeltas).toEqual({ anna: 100 })

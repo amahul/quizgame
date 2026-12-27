@@ -8,8 +8,8 @@ import type { Player } from '../../game/lobby'
 import { activePlayers, type RoundDefinition, type RoundUpdate } from '../../game/round'
 import type { Avatar } from '../../game/avatars'
 
-export const KEEP_POINTS = 200
-export const PASS_POINTS = 100
+export const KEEP_POINTS = 500
+export const PASS_POINTS = 250
 export const DEFAULT_QUESTIONS_PER_PLAYER = 2
 export const MAX_ANSWER_LENGTH = 80
 /** Time to answer once the question has been kept or sent. */

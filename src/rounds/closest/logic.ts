@@ -3,7 +3,7 @@
 // reveals after a drumroll once everyone has guessed, time runs out or the host asks.
 import type { RoundContext, RoundDefinition, RoundUpdate } from '../../game/round'
 
-export const EXACT_POINTS = 500
+export const EXACT_POINTS = 300
 export const CLOSEST_POINTS = 200
 export const RUNNER_UP_POINTS = 100
 export const AUTO_REVEAL_DELAY_MS = 1_500

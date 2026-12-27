@@ -8,9 +8,9 @@ Ett partyquiz i tv-programstil. En dator visar spelet på en stor skärm (tv ell
 
 | Runda | Så går den till |
 |---|---|
-| Allmänbildning | Flervalsfrågor. Rätt svar ger 100 poäng. |
-| Närmast vinner | Gissa en siffra. Exakt rätt ger 500 poäng, närmast 200 och näst närmast 100. |
-| Var ligger det? | En bild visas – sätt ut en nål på kartan där du tror att den är tagen. Mitt i prick ger 500 poäng, närmast 200 och näst närmast 100. |
+| Allmänbildning | Flervalsfrågor. Rätt svar ger 200 poäng. |
+| Närmast vinner | Gissa en siffra. Exakt rätt ger 300 poäng, närmast 200 och näst närmast 100. |
+| Var ligger det? | En bild visas – sätt ut en nål på kartan där du tror att den är tagen. Mitt i prick ger 300 poäng, närmast 200 och näst närmast 100. |
 | Skicka vidare | Ta frågan själv eller skicka den till någon annan. Svaret skrivs fritt. |
 | Vad svarar folk? | Hitta de vanligaste svaren på tavlan. Ni gissar i tur och ordning – svarar du fel är du ute, och frågan pågår tills alla är ute. |
 | Gissa ordspråket | Bokstäverna vänds en i taget – ju tidigare du gissar rätt, desto fler poäng. |

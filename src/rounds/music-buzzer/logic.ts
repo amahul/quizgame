@@ -21,9 +21,9 @@ import {
 } from '../music/track'
 
 /** Per part (artist or title) solved. */
-export const BUZZ_PART_POINTS = 250
+export const BUZZ_PART_POINTS = 150
 /** A buzz where nothing new was right. */
-export const BUZZ_WRONG_POINTS = -250
+export const BUZZ_WRONG_POINTS = -150
 export const ANSWER_MS = 25_000
 export const MAX_ANSWER_LENGTH = 80
 

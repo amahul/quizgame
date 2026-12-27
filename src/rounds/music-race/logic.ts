@@ -14,7 +14,7 @@ import {
   type MusicTrack,
 } from '../music/track'
 
-export const CHOICE_MAX_POINTS = 1000
+export const CHOICE_MAX_POINTS = 300
 export const CHOICE_MIN_POINTS = 100
 export const MAX_OPTIONS = 4
 

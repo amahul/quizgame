@@ -144,57 +144,57 @@ export const sv = {
   rounds: {
     trivia: {
       title: 'Allmänbildning',
-      rules: 'Svara på mobilen inom 20 sekunder. Rätt svar ger 100 poäng – fel svar kostar ingenting.',
+      rules: 'Svara på mobilen inom 20 sekunder. Rätt svar ger 200 poäng – fel svar kostar ingenting.',
     },
     closest: {
       title: 'Närmast vinner',
       rules:
-        'Skriv in din gissning på mobilen – du har 30 sekunder. Exakt rätt ger 500 poäng, närmast ger 200 och näst närmast 100. Alla andra får noll – så våga gissa!',
+        'Skriv in din gissning på mobilen – du har 30 sekunder. Exakt rätt ger 300 poäng, närmast ger 200 och näst närmast 100. Alla andra får noll – så våga gissa!',
     },
     geo: {
       title: 'Var ligger det?',
       rules:
-        'En bild visas på skärmen – var är den tagen? Sätt ut din nål på kartan i mobilen inom 40 sekunder. Mitt i prick ger 500 poäng, närmast ger 200 och näst närmast 100.',
+        'En bild visas på skärmen – var är den tagen? Sätt ut din nål på kartan i mobilen inom 40 sekunder. Mitt i prick ger 300 poäng, närmast ger 200 och näst närmast 100.',
     },
     flags: {
       title: 'Gissa flaggan',
       rules:
-        'En flagga visas på skärmen – välj rätt land bland fyra alternativ på mobilen inom 20 sekunder. Rätt svar ger 100 poäng – fel svar kostar ingenting.',
+        'En flagga visas på skärmen – välj rätt land bland fyra alternativ på mobilen inom 20 sekunder. Rätt svar ger 200 poäng – fel svar kostar ingenting.',
     },
     celebs: {
       title: 'Gissa kändisen',
       rules:
-        'En bild på en kändis börjar som några få stora pixlar och blir tydligare och tydligare. Skriv vem det är på mobilen – ju snabbare du svarar rätt, desto fler poäng (1000 ner till 100). Du har bara en gissning per bild!',
+        'En bild på en kändis börjar som några få stora pixlar och blir tydligare och tydligare. Skriv vem det är på mobilen – ju snabbare du svarar rätt, desto fler poäng (300 ner till 100). Du har bara en gissning per bild!',
     },
     pass: {
       title: 'Skicka vidare',
       rules:
-        'Du ser bara kategorin. Ta frågan själv (±200 poäng) eller skicka den till någon annan (±100 poäng). Den som svarar har 30 sekunder på sig. Alla får välja lika många gånger.',
+        'Du ser bara kategorin. Ta frågan själv (±500 poäng) eller skicka den till någon annan (±250 poäng). Den som svarar har 30 sekunder på sig. Alla får välja lika många gånger.',
     },
     survey: {
       title: 'Vad svarar folk?',
       rules:
-        'Bakom tavlan döljer sig de vanligaste svaren på frågan. Ni gissar i tur och ordning och har 20 sekunder var. Ju vanligare svar du hittar, desto fler poäng (200 ner till 40). Svarar du fel är du ute resten av frågan, som pågår tills alla är ute.',
+        'Bakom tavlan döljer sig de vanligaste svaren på frågan. Ni gissar i tur och ordning och har 20 sekunder var. Ju vanligare svar du hittar, desto fler poäng (400 ner till 80). Svarar du fel är du ute resten av frågan, som pågår tills alla är ute.',
     },
     proverbs: {
       title: 'Gissa ordspråket',
       rules:
-        'Hela ordspråket är dolt – bara betydelsen syns. Bokstäverna vänds en i taget. Skriv hela ordspråket på mobilen – ju tidigare du gissar rätt, desto fler poäng (1000 ner till 100). Gissar du fel är du utelåst resten av frågan.',
+        'Hela ordspråket är dolt – bara betydelsen syns. Bokstäverna vänds en i taget. Skriv hela ordspråket på mobilen – ju tidigare du gissar rätt, desto fler poäng (300 ner till 100). Gissar du fel är du utelåst resten av frågan.',
     },
     themes: {
       title: 'Gissa ordet – teman',
       rules:
-        'Ledtråden och temat syns direkt, bokstäverna vänds en i taget. Ju tidigare du gissar rätt, desto fler poäng (1000 ner till 100). Gissar du fel är du utelåst resten av frågan.',
+        'Ledtråden och temat syns direkt, bokstäverna vänds en i taget. Ju tidigare du gissar rätt, desto fler poäng (300 ner till 100). Gissar du fel är du utelåst resten av frågan.',
     },
     musicRace: {
       title: 'Musik – snabbast vinner',
       rules:
-        'Lyssna och välj rätt artist eller låt bland fyra alternativ på mobilen. Ett svar per låt – ju snabbare rätt svar, desto fler poäng (1000 ner till 100).',
+        'Lyssna och välj rätt artist eller låt bland fyra alternativ på mobilen. Ett svar per låt – ju snabbare rätt svar, desto fler poäng (300 ner till 100).',
     },
     musicBuzzer: {
       title: 'Musik – buzzer',
       rules:
-        'Tryck BUZZ när du känner igen låten! Musiken pausas och du har 25 sekunder på dig att skriva artist och låt. Varje rätt del ger 250 poäng. Det som ingen har klarat än kan nästa person buzza in på. Alla buzzar en gång per låt – helt fel kostar 250 poäng.',
+        'Tryck BUZZ när du känner igen låten! Musiken pausas och du har 25 sekunder på dig att skriva artist och låt. Varje rätt del ger 150 poäng. Det som ingen har klarat än kan nästa person buzza in på. Alla buzzar en gång per låt – helt fel kostar 150 poäng.',
     },
   },
   music: {
@@ -440,9 +440,9 @@ export const sv = {
     pass: {
       category: 'Kategori',
       keep: 'Ta den själv',
-      keepStake: '±200 poäng',
+      keepStake: '±500 poäng',
       sendTo: '…eller skicka till',
-      sendStake: '±100 poäng för den du väljer',
+      sendStake: '±250 poäng för den du väljer',
       noOneToSend: 'Ingen annan är med just nu.',
       yourQuestion: 'Din fråga!',
       stake: (stake: number) => `Det gäller ${stake} poäng`,

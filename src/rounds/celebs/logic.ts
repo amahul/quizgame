@@ -15,7 +15,7 @@ export const LAST_CHANCE_MS = 15_000
 export const QUESTION_MS = SHARPEN_MS + LAST_CHANCE_MS
 /** The points fall for this long, a while into the sharp photo, and then stay at the minimum. */
 export const POINTS_MS = 22_000
-export const MAX_POINTS = 1000
+export const MAX_POINTS = 300
 export const MIN_POINTS = 100
 export const MAX_GUESS_LENGTH = 60
 
@@ -96,7 +96,7 @@ export const statusOf = (state: CelebsState, playerId: string): CelebStatus => {
   return state.guesses[playerId].correct ? 'correct' : 'locked'
 }
 
-/** Points for a right answer right now: 1000 at the start, falling evenly to 100 over POINTS_MS. */
+/** Points for a right answer right now: 300 at the start, falling evenly to 100 over POINTS_MS. */
 export function pointsAt(state: CelebsState, now: number): number {
   const progress = Math.min(1, Math.max(0, (now - state.startedAt) / POINTS_MS))
   return Math.round(MAX_POINTS - (MAX_POINTS - MIN_POINTS) * progress)
