@@ -4,10 +4,11 @@ import { playRevealSound } from '../../audio'
 import type { Player } from '../../game/lobby'
 import { useHostStore } from '../../host/hostStore'
 import { strings } from '../../i18n'
+import { HostCountdown } from '../../ui/Countdown'
 import { GuessStatuses, Solvers } from '../../ui/GuessRace'
 import { HostButton } from '../../ui/HostButton'
 import { useNow } from '../../ui/useNow'
-import { columnsAt, pointsAt, statusOf, type CelebItem, type CelebsState } from './logic'
+import { columnsAt, pointsAt, QUESTION_MS, statusOf, type CelebItem, type CelebsState } from './logic'
 
 /** How the photo is cropped to its 4:5 frame: centered sideways, a bit up where the face is. */
 const CROP_Y = 0.2
@@ -78,6 +79,7 @@ export function CelebsHost({ state, players }: { state: CelebsState; players: Pl
           {playing && (
             <p className="text-5xl font-black text-yellow-300 tabular-nums">{strings.letters.pointsNow(pointsAt(state, now))}</p>
           )}
+          {playing && <HostCountdown deadline={state.startedAt + QUESTION_MS} totalMs={QUESTION_MS} />}
         </motion.div>
       </section>
 

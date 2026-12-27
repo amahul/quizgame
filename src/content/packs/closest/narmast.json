@@ -309,6 +309,647 @@
       "answer": 96,
       "region": "internationellt",
       "unit": "år"
+    },
+    {
+      "id": "tarning-prickar",
+      "question": "Hur många prickar finns det sammanlagt på en vanlig sexsidig tärning?",
+      "answer": 21,
+      "region": "internationellt",
+      "fact": "Motstående sidor blir alltid sju tillsammans."
+    },
+    {
+      "id": "schackrutor",
+      "question": "Hur många rutor har ett schackbräde?",
+      "answer": 64,
+      "region": "internationellt"
+    },
+    {
+      "id": "monopol-rutor",
+      "question": "Hur många rutor går man runt på ett Monopolbräde?",
+      "answer": 40,
+      "region": "internationellt"
+    },
+    {
+      "id": "snookerbollar",
+      "question": "Hur många bollar ligger på bordet när ett snookerparti börjar, den vita inräknad?",
+      "answer": 22,
+      "region": "internationellt",
+      "fact": "15 röda, 6 andra färger och den vita."
+    },
+    {
+      "id": "bowling-max",
+      "question": "Hur många poäng ger en perfekt serie i bowling?",
+      "answer": 300,
+      "region": "internationellt",
+      "unit": "poäng",
+      "fact": "Då krävs tolv strikes i rad."
+    },
+    {
+      "id": "dart-max",
+      "question": "Hur många poäng kan man som mest få med tre pilar i dart?",
+      "answer": 180,
+      "region": "internationellt",
+      "unit": "poäng",
+      "fact": "Tre trippel 20."
+    },
+    {
+      "id": "basketkorg",
+      "question": "Hur många centimeter över golvet sitter en basketkorg?",
+      "answer": 305,
+      "region": "internationellt",
+      "unit": "cm"
+    },
+    {
+      "id": "fotbollsmal-bredd",
+      "question": "Hur många centimeter brett är ett fotbollsmål för elvamannalag?",
+      "answer": 732,
+      "region": "internationellt",
+      "unit": "cm"
+    },
+    {
+      "id": "ironman-cykel",
+      "question": "Hur många kilometer cyklar man i en Ironman-tävling i full distans?",
+      "answer": 180,
+      "region": "internationellt",
+      "unit": "km",
+      "fact": "Dessutom 3,8 km simning och ett helt maraton."
+    },
+    {
+      "id": "bolt-100m",
+      "question": "På hur många sekunder satte Usain Bolt världsrekord på 100 meter 2009?",
+      "answer": 9.58,
+      "region": "internationellt",
+      "unit": "sekunder"
+    },
+    {
+      "id": "forsta-moderna-os",
+      "question": "Vilket år hölls de första moderna olympiska spelen, i Aten?",
+      "answer": 1896,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "forsta-fotbolls-vm",
+      "question": "Vilket år spelades det första fotbolls-VM för herrar?",
+      "answer": 1930,
+      "region": "internationellt",
+      "year": true,
+      "fact": "Uruguay var både värd och vinnare."
+    },
+    {
+      "id": "giraff-halskotor",
+      "question": "Hur många halskotor har en giraff?",
+      "answer": 7,
+      "region": "internationellt",
+      "fact": "Lika många som människan – de är bara mycket längre."
+    },
+    {
+      "id": "kromosomer",
+      "question": "Hur många kromosomer har en människa normalt i varje cell?",
+      "answer": 46,
+      "region": "internationellt",
+      "fact": "23 par."
+    },
+    {
+      "id": "elefant-draktig",
+      "question": "Ungefär hur många månader är en elefant dräktig?",
+      "answer": 22,
+      "region": "internationellt",
+      "unit": "månader"
+    },
+    {
+      "id": "grundamnen",
+      "question": "Hur många grundämnen finns det i det periodiska systemet?",
+      "answer": 118,
+      "region": "internationellt"
+    },
+    {
+      "id": "aldsta-manniskan",
+      "question": "Hur gammal blev Jeanne Calment, som har rekordet som världens äldsta människa?",
+      "answer": 122,
+      "region": "internationellt",
+      "unit": "år"
+    },
+    {
+      "id": "kallaste-temperaturen",
+      "question": "Hur många minusgrader är den kallaste temperatur som uppmätts vid en väderstation?",
+      "answer": 89.2,
+      "region": "internationellt",
+      "unit": "grader",
+      "fact": "Vostok-stationen i Antarktis, 1983."
+    },
+    {
+      "id": "jordens-omkrets",
+      "question": "Hur många kilometer är det runt jorden vid ekvatorn?",
+      "answer": 40075,
+      "region": "internationellt",
+      "unit": "km"
+    },
+    {
+      "id": "solen-avstand",
+      "question": "Ungefär hur många miljoner kilometer är det från jorden till solen?",
+      "answer": 150,
+      "region": "internationellt",
+      "unit": "miljoner km"
+    },
+    {
+      "id": "merkurius-ar",
+      "question": "Hur många jorddygn tar det för Merkurius att gå ett varv runt solen?",
+      "answer": 88,
+      "region": "internationellt",
+      "unit": "dygn"
+    },
+    {
+      "id": "marianergraven",
+      "question": "Ungefär hur många meter djup är Marianergraven där den är som djupast?",
+      "answer": 10935,
+      "region": "internationellt",
+      "unit": "m",
+      "fact": "Mätningarna skiljer sig åt lite, men alla hamnar runt 11 000 meter."
+    },
+    {
+      "id": "kinesiska-muren",
+      "question": "Hur många kilometer lång är Kinesiska muren, om man räknar alla dess delar?",
+      "answer": 21196,
+      "region": "internationellt",
+      "unit": "km",
+      "fact": "Enligt en stor kinesisk mätning som presenterades 2012."
+    },
+    {
+      "id": "burj-khalifa",
+      "question": "Hur många meter hög är Burj Khalifa i Dubai?",
+      "answer": 828,
+      "region": "internationellt",
+      "unit": "m"
+    },
+    {
+      "id": "empire-state-vaningar",
+      "question": "Hur många våningar har Empire State Building?",
+      "answer": 102,
+      "region": "internationellt"
+    },
+    {
+      "id": "eiffeltornet-invigning",
+      "question": "Vilket år stod Eiffeltornet klart?",
+      "answer": 1889,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "frihetsgudinnan",
+      "question": "Vilket år invigdes Frihetsgudinnan i New York?",
+      "answer": 1886,
+      "region": "internationellt",
+      "year": true,
+      "fact": "Den var en gåva från Frankrike."
+    },
+    {
+      "id": "golden-gate",
+      "question": "Vilket år öppnade Golden Gate-bron i San Francisco?",
+      "answer": 1937,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "gotthard-tunneln",
+      "question": "Hur många kilometer lång är Gotthardbastunneln, världens längsta järnvägstunnel?",
+      "answer": 57,
+      "region": "internationellt",
+      "unit": "km"
+    },
+    {
+      "id": "kanaltunneln",
+      "question": "Vilket år invigdes tunneln under Engelska kanalen?",
+      "answer": 1994,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "usa-rander",
+      "question": "Hur många ränder har USA:s flagga?",
+      "answer": 13,
+      "region": "internationellt",
+      "fact": "En för varje ursprunglig koloni."
+    },
+    {
+      "id": "eu-stjarnor",
+      "question": "Hur många stjärnor har EU:s flagga?",
+      "answer": 12,
+      "region": "internationellt",
+      "fact": "Antalet har inget med antalet medlemsländer att göra."
+    },
+    {
+      "id": "afrikas-lander",
+      "question": "Hur många av FN:s medlemsländer ligger i Afrika?",
+      "answer": 54,
+      "region": "internationellt"
+    },
+    {
+      "id": "rysslands-tidszoner",
+      "question": "Hur många tidszoner har Ryssland?",
+      "answer": 11,
+      "region": "internationellt"
+    },
+    {
+      "id": "columbus",
+      "question": "Vilket år kom Christofer Columbus till Amerika för första gången?",
+      "answer": 1492,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "tjernobyl",
+      "question": "Vilket år inträffade kärnkraftsolyckan i Tjernobyl?",
+      "answer": 1986,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "sovjet-upplosning",
+      "question": "Vilket år upplöstes Sovjetunionen?",
+      "answer": 1991,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "schweiz-rostratt",
+      "question": "Vilket år fick kvinnor i Schweiz rösta i nationella val?",
+      "answer": 1971,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "gagarin",
+      "question": "Vilket år blev Jurij Gagarin den första människan i rymden?",
+      "answer": 1961,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "everest-forsta",
+      "question": "Vilket år nådde Edmund Hillary och Tenzing Norgay toppen av Mount Everest?",
+      "answer": 1953,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "forsta-sms",
+      "question": "Vilket år skickades världens första sms?",
+      "answer": 1992,
+      "region": "internationellt",
+      "year": true,
+      "fact": "Det löd ”Merry Christmas”."
+    },
+    {
+      "id": "google",
+      "question": "Vilket år grundades Google?",
+      "answer": 1998,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "wikipedia",
+      "question": "Vilket år startade Wikipedia?",
+      "answer": 2001,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "facebook",
+      "question": "Vilket år startade Facebook?",
+      "answer": 2004,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "youtube",
+      "question": "Vilket år laddades den första videon upp på YouTube?",
+      "answer": 2005,
+      "region": "internationellt",
+      "year": true,
+      "fact": "Den är 19 sekunder lång och heter ”Me at the zoo”."
+    },
+    {
+      "id": "nintendo",
+      "question": "Vilket år grundades Nintendo?",
+      "answer": 1889,
+      "region": "internationellt",
+      "year": true,
+      "fact": "Företaget började med att göra spelkort."
+    },
+    {
+      "id": "coca-cola",
+      "question": "Vilket år började Coca-Cola säljas?",
+      "answer": 1886,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "lego",
+      "question": "Vilket år grundades Lego?",
+      "answer": 1932,
+      "region": "internationellt",
+      "year": true,
+      "fact": "De första leksakerna var av trä."
+    },
+    {
+      "id": "barbie",
+      "question": "Vilket år började Barbiedockan säljas?",
+      "answer": 1959,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "rubiks-kub",
+      "question": "Vilket år uppfanns Rubiks kub?",
+      "answer": 1974,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "harry-potter",
+      "question": "Vilket år kom den första Harry Potter-boken ut i Storbritannien?",
+      "answer": 1997,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "star-wars",
+      "question": "Vilket år hade den första Star Wars-filmen premiär?",
+      "answer": 1977,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "james-bond",
+      "question": "Vilket år kom den första James Bond-filmen på bio, ”Agent 007 med rätt att döda”?",
+      "answer": 1962,
+      "region": "internationellt",
+      "year": true
+    },
+    {
+      "id": "titanic-oscars",
+      "question": "Hur många Oscars vann filmen Titanic?",
+      "answer": 11,
+      "region": "internationellt"
+    },
+    {
+      "id": "game-of-thrones",
+      "question": "Hur många avsnitt av tv-serien Game of Thrones gjordes?",
+      "answer": 73,
+      "region": "internationellt"
+    },
+    {
+      "id": "mozart-alder",
+      "question": "Hur gammal blev Wolfgang Amadeus Mozart?",
+      "answer": 35,
+      "region": "internationellt",
+      "unit": "år"
+    },
+    {
+      "id": "elvis-alder",
+      "question": "Hur gammal blev Elvis Presley?",
+      "answer": 42,
+      "region": "internationellt",
+      "unit": "år"
+    },
+    {
+      "id": "marilyn-alder",
+      "question": "Hur gammal blev Marilyn Monroe?",
+      "answer": 36,
+      "region": "internationellt",
+      "unit": "år"
+    },
+    {
+      "id": "michael-jackson-alder",
+      "question": "Hur gammal blev Michael Jackson?",
+      "answer": 50,
+      "region": "internationellt",
+      "unit": "år"
+    },
+    {
+      "id": "riksdagsledamoter",
+      "question": "Hur många ledamöter har Sveriges riksdag?",
+      "answer": 349,
+      "region": "sverige"
+    },
+    {
+      "id": "hogertrafik",
+      "question": "Vilket år gick Sverige över till högertrafik?",
+      "answer": 1967,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "vasa-sjonk",
+      "question": "Vilket år sjönk regalskeppet Vasa?",
+      "answer": 1628,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "vasa-bargning",
+      "question": "Vilket år bärgades regalskeppet Vasa?",
+      "answer": 1961,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "vasa-kanoner",
+      "question": "Hur många kanoner hade regalskeppet Vasa?",
+      "answer": 64,
+      "region": "sverige"
+    },
+    {
+      "id": "vasaloppet-langd",
+      "question": "Hur många kilometer långt är Vasaloppet?",
+      "answer": 90,
+      "region": "sverige",
+      "unit": "km"
+    },
+    {
+      "id": "vasaloppet-forsta",
+      "question": "Vilket år kördes det första Vasaloppet?",
+      "answer": 1922,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "stockholms-os",
+      "question": "Vilket år hölls de olympiska sommarspelen i Stockholm?",
+      "answer": 1912,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "zlatan-landslagsmal",
+      "question": "Hur många mål gjorde Zlatan Ibrahimović i landslaget?",
+      "answer": 62,
+      "region": "sverige",
+      "unit": "mål"
+    },
+    {
+      "id": "abba-waterloo",
+      "question": "Vilket år vann ABBA Eurovision med ”Waterloo”?",
+      "answer": 1974,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "kalle-anka",
+      "question": "Vilket år visades Kalle Anka på julafton för första gången i svensk tv?",
+      "answer": 1960,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "liseberg",
+      "question": "Vilket år öppnade Liseberg i Göteborg?",
+      "answer": 1923,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "skansen",
+      "question": "Vilket år öppnade Skansen i Stockholm?",
+      "answer": 1891,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "grona-lund",
+      "question": "Vilket år öppnade Gröna Lund i Stockholm?",
+      "answer": 1883,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "systembolaget",
+      "question": "Vilket år bildades Systembolaget?",
+      "answer": 1955,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "hm-grundat",
+      "question": "Vilket år öppnade den första H&M-butiken, i Västerås?",
+      "answer": 1947,
+      "region": "sverige",
+      "year": true,
+      "fact": "Då hette den bara Hennes."
+    },
+    {
+      "id": "volvo",
+      "question": "Vilket år rullade den första Volvobilen ut från fabriken?",
+      "answer": 1927,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "minecraft",
+      "question": "Vilket år släpptes den färdiga versionen av Minecraft?",
+      "answer": 2011,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "nobelpriset",
+      "question": "Vilket år delades Nobelpriset ut för första gången?",
+      "answer": 1901,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "kvinnlig-rostratt",
+      "question": "Vilket år fick kvinnor i Sverige rösta i ett riksdagsval för första gången?",
+      "answer": 1921,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "palme",
+      "question": "Vilket år mördades Olof Palme?",
+      "answer": 1986,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "carl-gustaf-kung",
+      "question": "Vilket år blev Carl XVI Gustaf kung?",
+      "answer": 1973,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "victoria",
+      "question": "Vilket år föddes kronprinsessan Victoria?",
+      "answer": 1977,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "stockholms-blodbad",
+      "question": "Vilket år ägde Stockholms blodbad rum?",
+      "answer": 1520,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "skane-svenskt",
+      "question": "Vilket år blev Skåne svenskt?",
+      "answer": 1658,
+      "region": "sverige",
+      "year": true,
+      "fact": "Genom freden i Roskilde."
+    },
+    {
+      "id": "tio-miljoner",
+      "question": "Vilket år blev Sverige tio miljoner invånare?",
+      "answer": 2017,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "tunnelbana-stationer",
+      "question": "Hur många stationer har Stockholms tunnelbana?",
+      "answer": 100,
+      "region": "sverige"
+    },
+    {
+      "id": "tunnelbana-invigning",
+      "question": "Vilket år invigdes Stockholms tunnelbana?",
+      "answer": 1950,
+      "region": "sverige",
+      "year": true
+    },
+    {
+      "id": "turning-torso",
+      "question": "Hur många meter hög är Turning Torso i Malmö?",
+      "answer": 190,
+      "region": "sverige",
+      "unit": "m"
+    },
+    {
+      "id": "olandsbron",
+      "question": "Hur många meter lång är Ölandsbron?",
+      "answer": 6072,
+      "region": "sverige",
+      "unit": "m"
+    },
+    {
+      "id": "kebnekaise-nordtoppen",
+      "question": "Hur många meter över havet är Kebnekaises nordtopp?",
+      "answer": 2097,
+      "region": "sverige",
+      "unit": "m",
+      "fact": "Nordtoppen är numera högst, eftersom glaciären på sydtoppen smälter."
+    },
+    {
+      "id": "svenska-alfabetet",
+      "question": "Hur många bokstäver har det svenska alfabetet?",
+      "answer": 29,
+      "region": "sverige",
+      "fact": "W räknas som en egen bokstav sedan 2006."
     }
   ]
 }

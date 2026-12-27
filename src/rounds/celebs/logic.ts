@@ -11,6 +11,8 @@ export const STEPS = 20
 export const STEP_MS = SHARPEN_MS / STEPS
 /** Time left to answer once the photo is sharp. */
 export const LAST_CHANCE_MS = 15_000
+/** All the time there is to answer. */
+export const QUESTION_MS = SHARPEN_MS + LAST_CHANCE_MS
 /** The points fall for this long, a while into the sharp photo, and then stay at the minimum. */
 export const POINTS_MS = 22_000
 export const MAX_POINTS = 1000
@@ -57,7 +59,7 @@ export type CelebsAction = { type: 'celebs-reveal' } | { type: 'celebs-next' }
 export type CelebStatus = 'open' | 'correct' | 'locked'
 
 export type CelebsView =
-  | { kind: 'celebs-guess'; questionIndex: number; category: string; status: CelebStatus; points: number }
+  | { kind: 'celebs-guess'; questionIndex: number; category: string; status: CelebStatus; points: number; msLeft: number }
   | { kind: 'celebs-result'; status: CelebStatus; points: number; answer: string }
 
 type Names = Pick<CelebItem, 'name' | 'aliases' | 'lookalikes'>
@@ -115,7 +117,7 @@ function everyoneDone(state: CelebsState, ctx: RoundContext): boolean {
 function settle(state: CelebsState, ctx: RoundContext): RoundUpdate<CelebsState> {
   if (state.stage !== 'playing') return { state }
   const elapsed = ctx.now - state.startedAt
-  if (elapsed >= SHARPEN_MS + LAST_CHANCE_MS || everyoneDone(state, ctx)) return { state: reveal(state) }
+  if (elapsed >= QUESTION_MS || everyoneDone(state, ctx)) return { state: reveal(state) }
   const due = Math.min(STEPS, Math.floor(elapsed / STEP_MS))
   return { state: due > state.step ? { ...state, step: due } : state }
 }
@@ -167,11 +169,11 @@ export const celebs: RoundDefinition<CelebsSetup, CelebsState, CelebsIntent, Cel
 
   isFinished: (state) => state.stage === 'done',
 
-  playerView(state, playerId) {
+  playerView(state, playerId, ctx) {
     const status = statusOf(state, playerId)
     const points = Object.hasOwn(state.guesses, playerId) ? state.guesses[playerId].points : 0
     const { name, category } = state.items[state.index]
     if (state.stage === 'reveal') return { kind: 'celebs-result', status, points, answer: name }
-    return { kind: 'celebs-guess', questionIndex: state.index, category, status, points }
+    return { kind: 'celebs-guess', questionIndex: state.index, category, status, points, msLeft: Math.max(0, state.startedAt + QUESTION_MS - ctx.now) }
   },
 }

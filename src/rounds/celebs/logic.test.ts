@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { RoundContext } from '../../game/round'
-import { celebs, columnsAt, findLookalikes, isRightCeleb, LAST_CHANCE_MS, POINTS_MS, pointsAt, SHARPEN_MS, STEP_MS, STEPS, type CelebsState } from './logic'
+import { celebs, columnsAt, findLookalikes, isRightCeleb, LAST_CHANCE_MS, POINTS_MS, pointsAt, QUESTION_MS, SHARPEN_MS, STEP_MS, STEPS, type CelebsState } from './logic'
 
 const player = (id: string) => ({ id, name: id, avatar: { emoji: '🦊', color: 'red' } as const, score: 0, connected: true })
 const ctx = (now: number): RoundContext => ({ now, players: ['anna', 'bo'].map(player) })
@@ -70,6 +70,11 @@ describe('celebs', () => {
     expect(JSON.stringify(celebs.playerView(start(), 'anna', ctx(1000)))).not.toMatch(/zlatan/i)
     const shown = celebs.onHostAction(start(), { type: 'celebs-reveal' }, ctx(2000)).state
     expect(celebs.playerView(shown, 'anna', ctx(2000))).toMatchObject({ kind: 'celebs-result', answer: 'Zlatan Ibrahimović' })
+  })
+
+  it('tells phones how long is left, also after a pause', () => {
+    expect(celebs.playerView(start(), 'anna', ctx(5000))).toMatchObject({ msLeft: QUESTION_MS - 4000 })
+    expect(celebs.playerView(celebs.shiftTime(start(), 3000), 'anna', ctx(8000))).toMatchObject({ msLeft: QUESTION_MS - 4000 })
   })
 
   it('ignores stale, empty and unknown guesses', () => {

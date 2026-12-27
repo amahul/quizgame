@@ -96,7 +96,8 @@ class Bot {
 
   private receive(message: HostMessage) {
     if (message.type !== 'view') return
-    const key = JSON.stringify(message.view)
+    // The time left is new in every view, but that alone doesn't make it a new screen.
+    const key = JSON.stringify(message.view, (name, value: unknown) => (name === 'msLeft' ? undefined : value))
     if (key === this.lastView) return
     this.lastView = key
     // A new screen: forget whatever we were about to do on the old one.
