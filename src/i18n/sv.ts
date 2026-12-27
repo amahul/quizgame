@@ -159,7 +159,7 @@ export const sv = {
     flags: {
       title: 'Gissa flaggan',
       rules:
-        'En flagga gömmer sig bakom rutor som försvinner en i taget. Skriv landet på mobilen – ju tidigare du gissar rätt, desto fler poäng (1000 ner till 100). Du har bara en gissning per flagga!',
+        'En flagga visas på skärmen – välj rätt land bland fyra alternativ på mobilen inom 20 sekunder. Rätt svar ger 100 poäng – fel svar kostar ingenting.',
     },
     celebs: {
       title: 'Gissa kändisen',
@@ -169,12 +169,12 @@ export const sv = {
     pass: {
       title: 'Skicka vidare',
       rules:
-        'Du ser bara kategorin. Ta frågan själv (±200 poäng) eller skicka den till någon annan (±100 poäng). Den som svarar har 30 sekunder på sig. Den som får frågan väljer härnäst.',
+        'Du ser bara kategorin. Ta frågan själv (±200 poäng) eller skicka den till någon annan (±100 poäng). Den som svarar har 30 sekunder på sig. Alla får välja lika många gånger.',
     },
     survey: {
       title: 'Vad svarar folk?',
       rules:
-        'Bakom tavlan döljer sig de vanligaste svaren på frågan. Ni gissar i tur och ordning och har 20 sekunder var. Ju vanligare svar du hittar, desto fler poäng (200 ner till 40). Efter tre kryss är frågan slut.',
+        'Bakom tavlan döljer sig de vanligaste svaren på frågan. Ni gissar i tur och ordning och har 20 sekunder var. Ju vanligare svar du hittar, desto fler poäng (200 ner till 40). Svarar du fel är du ute resten av frågan, som pågår tills alla är ute.',
     },
     proverbs: {
       title: 'Gissa ordspråket',
@@ -294,9 +294,6 @@ export const sv = {
   flags: {
     which: 'Vilket land?',
     flagAlt: 'Flaggan att gissa',
-    reveal: 'Visa svar',
-    next: 'Nästa flagga',
-    toStandings: 'Visa ställningen',
   },
   celebs: {
     who: 'Vem är det?',
@@ -332,7 +329,7 @@ export const sv = {
     miss: 'Finns inte på tavlan',
     timedOut: (name: string) => `✗ ${name} hann inte svara`,
     alreadySaid: (name: string) => `Redan sagt! Försök igen, ${name}`,
-    strikes: (n: number, max: number) => `${n} av ${max} kryss`,
+    playersLeft: (n: number) => `${n} kvar`,
     passTurn: 'Nästa spelare',
     reveal: 'Visa svar',
     creditHint: 'Borde något ha godkänts? Klicka på det:',
@@ -412,6 +409,8 @@ export const sv = {
       someoneAnswers: (name: string) => `${name} svarar…`,
       nextUp: 'Du är näst på tur!',
       turnsLeft: (n: number) => `Din tur om ${n}`,
+      out: 'Du är ute',
+      outHint: 'Du är med igen på nästa fråga.',
       thinkAhead: 'Titta på skärmen och tänk ut ett svar.',
       yourTurn: 'Din tur!',
       alreadySaid: 'Det är redan sagt – prova något annat!',
@@ -420,10 +419,6 @@ export const sv = {
       hit: 'På tavlan!',
       miss: 'Inte på tavlan',
       timedOut: 'Tiden tog slut',
-    },
-    flags: {
-      which: 'Vilket land?',
-      placeholder: 'Skriv landet',
     },
     celebs: {
       who: 'Vem är det?',

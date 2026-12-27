@@ -5,7 +5,6 @@ import { strings } from '../i18n'
 import type { PhoneView } from '../game/game'
 import { CelebsPhone } from '../rounds/celebs/CelebsPhone'
 import { ClosestPhone } from '../rounds/closest/ClosestPhone'
-import { FlagsPhone } from '../rounds/flags/FlagsPhone'
 import { GeoPhone } from '../rounds/geo/GeoPhone'
 import { LettersPhone } from '../rounds/letters/LettersPhone'
 import { BuzzerPhone } from '../rounds/music-buzzer/BuzzerPhone'
@@ -131,14 +130,12 @@ function PhoneViewBody({ view }: { view: PhoneView }) {
     case 'geo-question':
     case 'geo-result':
       return <GeoPhone view={view} />
-    case 'flags-guess':
-    case 'flags-result':
-      return <FlagsPhone view={view} />
     case 'celebs-guess':
     case 'celebs-result':
       return <CelebsPhone view={view} />
     case 'survey-watch':
     case 'survey-wait':
+    case 'survey-out':
     case 'survey-answer':
     case 'survey-verdict':
       return <SurveyPhone view={view} watch={<Watch />} />

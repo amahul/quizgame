@@ -2,20 +2,18 @@
 // leading articles and small typos; strict about numbers. The host can always
 // override its verdict.
 
-const LEADING_ARTICLES = new Set(['the', 'a', 'an', 'en', 'ett'])
+/** Only when a space follows: the "a" in "a-ha" is part of the name. */
+const LEADING_ARTICLE = /^[^\p{L}\p{N}]*(the|a|an|en|ett)\s+(?=.*[\p{L}\p{N}])/u
 
 /** Lowercases, folds accents (å→a, é→e), drops punctuation and a leading article. */
 export function normalizeAnswer(text: string): string {
-  const words = text
+  return text
     .toLocaleLowerCase('sv')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
+    .replace(LEADING_ARTICLE, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
-    .split(' ')
-    .filter(Boolean)
-  if (words.length > 1 && LEADING_ARTICLES.has(words[0])) words.shift()
-  return words.join(' ')
 }
 
 /** Levenshtein distance. */

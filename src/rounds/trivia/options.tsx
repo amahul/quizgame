@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { strings } from '../../i18n'
 
 // The four answer slots: each has a color and a shape so they can be told apart
 // without reading, and by colorblind players.
@@ -24,5 +26,44 @@ export function OptionShape({ index, className }: { index: number; className?: s
     <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
       {paths[OPTION_STYLES[index].shape]}
     </svg>
+  )
+}
+
+/** The phone's answer buttons: one colored shape per option on the big screen. */
+export function OptionButtons({ questionIndex, count, onChoose }: { questionIndex: number; count: number; onChoose: (choice: number) => void }) {
+  return (
+    <div className="grid flex-1 grid-cols-2 gap-3">
+      {OPTION_STYLES.slice(0, count).map((style, i) => (
+        <motion.button
+          key={`${questionIndex}-${i}`}
+          aria-label={strings.trivia.optionNames[i]}
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: i * 0.05 }}
+          whileTap={{ scale: 0.92 }}
+          onClick={() => onChoose(i)}
+          className={`flex items-center justify-center rounded-3xl shadow-lg ${style.bg} ${style.text}`}
+        >
+          <OptionShape index={i} className="h-20 w-20" />
+        </motion.button>
+      ))}
+    </div>
+  )
+}
+
+/** The phone after an answer, until the reveal: which option was picked, but not if it's right. */
+export function OptionSent({ choice }: { choice: number }) {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        className={`flex h-36 w-36 items-center justify-center rounded-3xl ${OPTION_STYLES[choice].bg} ${OPTION_STYLES[choice].text}`}
+      >
+        <OptionShape index={choice} className="h-20 w-20" />
+      </motion.div>
+      <p className="text-4xl font-black">{strings.phone.trivia.answered}</p>
+      <p className="text-xl text-indigo-200">{strings.phone.trivia.waiting}</p>
+    </div>
   )
 }

@@ -48,4 +48,30 @@ describe('matching', () => {
     expect(matchesTitle('känn ingen sorg', track)).toBe(true)
     expect(matchesTitle('Göteborg', track)).toBe(false)
   })
+
+  it.each([
+    ['blue', 'Blue (Da Ba Dee)'],
+    ['blue da ba dee', 'Blue (Da Ba Dee)'],
+    ['Blue (la la la)', 'Blue (Da Ba Dee)'],
+    ['satisfaction', "(I Can't Get No) Satisfaction"],
+    ['i cant get no satisfaction', "(I Can't Get No) Satisfaction"],
+    ['mambo no 5', 'Mambo No. 5 (A Little Bit of...)'],
+    ['gimme gimme gimme', 'Gimme! Gimme! Gimme! (A Man After Midnight)'],
+    ['another brick in the wall', 'Another Brick in the Wall, Pt. 2'],
+    ['ymca', 'Y.M.C.A.'],
+    ['summer of 69', "Summer of '69"],
+  ])('accepts "%s" for %s', (text, title) => {
+    expect(matchesTitle(text, { ...track, title, titleAliases: [] })).toBe(true)
+  })
+
+  it('still wants the right song', () => {
+    const blue = { ...track, title: 'Blue (Da Ba Dee)', titleAliases: [] }
+    for (const text of ['da ba dee', 'black', '(blue)', '()']) expect(matchesTitle(text, blue)).toBe(text === '(blue)')
+    expect(matchesTitle('mambo no 6', { ...track, title: 'Mambo No. 5 (A Little Bit of...)' })).toBe(false)
+  })
+
+  it('accepts artists without special characters', () => {
+    for (const [text, artist] of [['acdc', 'AC/DC'], ['guns n roses', "Guns N' Roses"], ['simon och garfunkel', 'Simon & Garfunkel'], ['beyonce', 'Beyoncé'], ['aha', 'a-ha']])
+      expect(matchesArtist(text, { ...track, artist, artistAliases: [] }), artist).toBe(true)
+  })
 })

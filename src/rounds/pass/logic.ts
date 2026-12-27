@@ -1,6 +1,7 @@
 // "Skicka vidare": the active player sees only the category, then keeps the
-// question (±200) or sends it to someone else (±100), who becomes the next active
-// player. Answers are free text, judged by the shared matcher with host override.
+// question (±200) or sends it to someone else (±100). The receiver decides next, but
+// only if nobody has had fewer turns to decide: everyone gets a turn before anyone
+// gets another. Answers are free text, judged by the shared matcher with host override.
 // The answerer has ANSWER_MS to reply; running out of time counts as wrong.
 import { matchAnswer } from '../../game/matcher'
 import type { Player } from '../../game/lobby'
@@ -34,6 +35,8 @@ export interface PassState {
   stage: 'choosing' | 'answering' | 'reveal' | 'done'
   /** The player deciding whether to keep or send the current question. */
   activeId: string
+  /** How many times each player has had the decision, so it goes round. */
+  turns: Record<string, number>
   answererId: string | null
   /** The typed answer, or null if the host judged it without one. */
   answer: string | null
@@ -79,6 +82,17 @@ export function lowestScoring(players: readonly Player[], excludeId?: string): P
   return candidates.reduce<Player | undefined>((low, p) => (!low || p.score < low.score ? p : low), undefined)
 }
 
+const turnTaken = (state: PassState): PassState['turns'] => ({ ...state.turns, [state.activeId]: (state.turns[state.activeId] ?? 0) + 1 })
+
+/** Who decides next: among those with the fewest turns, `preferId` or else the lowest scorer. */
+function nextToDecide(players: readonly Player[], turns: PassState['turns'], activeId: string, preferId: string | null): string {
+  const pool = activePlayers(players)
+  const fewest = Math.min(...pool.map((p) => turns[p.id] ?? 0))
+  const due = pool.filter((p) => (turns[p.id] ?? 0) === fewest)
+  if (due.some((p) => p.id === preferId)) return preferId!
+  return lowestScoring(due, activeId)?.id ?? activeId
+}
+
 function judged(
   state: PassState,
   answer: string | null,
@@ -100,6 +114,7 @@ export const pass: RoundDefinition<PassSetup, PassState, PassIntent, PassAction,
       index: 0,
       stage: first && total > 0 ? 'choosing' : 'done',
       activeId: first?.id ?? '',
+      turns: {},
       answererId: null,
       answer: null,
       correct: null,
@@ -128,11 +143,11 @@ export const pass: RoundDefinition<PassSetup, PassState, PassIntent, PassAction,
       if (state.stage !== 'choosing' || playerId !== state.activeId) return { state }
       const deadline = ctx.now + ANSWER_MS
       if (intent.target === 'self') {
-        return { state: { ...state, stage: 'answering', answererId: playerId, answerDeadline: deadline } }
+        return { state: { ...state, stage: 'answering', turns: turnTaken(state), answererId: playerId, answerDeadline: deadline } }
       }
       const target = ctx.players.find((p) => p.id === intent.target)
       if (!target || target.id === playerId || !target.connected) return { state }
-      return { state: { ...state, stage: 'answering', answererId: target.id, answerDeadline: deadline } }
+      return { state: { ...state, stage: 'answering', turns: turnTaken(state), answererId: target.id, answerDeadline: deadline } }
     }
 
     if (state.stage !== 'answering' || playerId !== state.answererId) return { state }
@@ -145,10 +160,11 @@ export const pass: RoundDefinition<PassSetup, PassState, PassIntent, PassAction,
   onHostAction(state, action, ctx) {
     switch (action.type) {
       case 'pass-skip': {
-        // The active player is away or stuck: hand the decision to someone else.
+        // The active player is away or stuck: hand the decision to someone else. It counts
+        // as their turn, so it doesn't come straight back to them.
         if (state.stage !== 'choosing') return { state }
-        const next = lowestScoring(ctx.players, state.activeId)
-        return { state: next ? { ...state, activeId: next.id } : state }
+        const turns = turnTaken(state)
+        return { state: { ...state, turns, activeId: nextToDecide(ctx.players, turns, state.activeId, null) } }
       }
       case 'pass-judge':
         // Answered out loud, or the answerer dropped out.
@@ -165,15 +181,14 @@ export const pass: RoundDefinition<PassSetup, PassState, PassIntent, PassAction,
       }
       case 'pass-next': {
         if (state.stage !== 'reveal') return { state }
-        // A receiver takes over; whoever kept it hands over to the lowest scorer.
-        const nextActive = isKept(state) ? lowestScoring(ctx.players, state.activeId)?.id : state.answererId
+        const nextActive = nextToDecide(ctx.players, state.turns, state.activeId, isKept(state) ? null : state.answererId)
         const index = state.index + 1
         return {
           state: {
             ...state,
             index,
             stage: index < state.questions.length ? 'choosing' : 'done',
-            activeId: nextActive ?? state.activeId,
+            activeId: nextActive,
             answererId: null,
             answer: null,
             correct: null,

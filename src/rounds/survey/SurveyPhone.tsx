@@ -24,6 +24,14 @@ export function SurveyPhone({ view, watch }: { view: SurveyView; watch: ReactNod
           <p className="text-xl text-indigo-200">{t.thinkAhead}</p>
         </div>
       )
+    case 'survey-out':
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+          <p className="rounded-3xl bg-rose-600 px-6 py-5 text-4xl font-black">✗ {t.out}</p>
+          <p className="text-2xl text-indigo-200">{t.someoneAnswers(view.name)}</p>
+          <p className="text-xl text-indigo-200">{t.outHint}</p>
+        </div>
+      )
     case 'survey-answer':
       return <Answer key={view.turn} view={view} />
     case 'survey-verdict':

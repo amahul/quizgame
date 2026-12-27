@@ -50,7 +50,7 @@ describe('survey round', () => {
   it('a hit gives points by rank, then the turn moves on', () => {
     const update = guess(start(), 'anna', 'katt')
     expect(update.scoreDeltas).toEqual({ anna: 160 })
-    expect(update.state).toMatchObject({ stage: 'verdict', finders: [null, 'anna', null, null], strikes: 0 })
+    expect(update.state).toMatchObject({ stage: 'verdict', finders: [null, 'anna', null, null], out: [] })
     expect(survey.onTick(update.state, ctx(VERDICT_MS - 1)).state.stage).toBe('verdict')
     expect(survey.onTick(update.state, ctx(VERDICT_MS)).state).toMatchObject({ stage: 'answering', activeId: 'bo', turn: 2 })
   })
@@ -61,27 +61,46 @@ describe('survey round', () => {
     expect(survey.onIntent(s, 'anna', { type: 'survey-guess', questionIndex: 0, turn: 0, text: 'hund' }, ctx()).state).toBe(s)
   })
 
-  it('repeating a found answer or an earlier miss is no strike', () => {
+  it('repeating a found answer or an earlier miss costs nothing', () => {
     let s = play(play(start(), 'hund'), 'krokodil')
-    expect(s).toMatchObject({ activeId: 'cilla', strikes: 1 })
+    expect(s).toMatchObject({ activeId: 'cilla', out: ['bo'] })
     s = guess(s, 'cilla', 'valp').state
     s = guess(s, 'cilla', 'Krokodil').state
-    expect(s).toMatchObject({ stage: 'answering', activeId: 'cilla', strikes: 1, repeats: 2 })
+    expect(s).toMatchObject({ stage: 'answering', activeId: 'cilla', out: ['bo'], repeats: 2 })
   })
 
-  it('running out of time is a strike, late guesses included', () => {
-    expect(survey.onTick(start(), ctx(ANSWER_MS)).state).toMatchObject({ stage: 'verdict', strikes: 1, misses: [] })
+  it('running out of time puts the player out, late guesses included', () => {
+    expect(survey.onTick(start(), ctx(ANSWER_MS)).state).toMatchObject({ stage: 'verdict', out: ['anna'], misses: [] })
     const late = guess(start(), 'anna', 'hund', ANSWER_MS)
     expect(late.scoreDeltas).toBeUndefined()
-    expect(late.state.strikes).toBe(1)
+    expect(late.state.out).toEqual(['anna'])
   })
 
-  it('three strikes end the question; the next one continues the turn order', () => {
-    let s = play(play(play(play(start(), 'hund'), 'x1'), 'x2'), 'x3')
-    expect(s).toMatchObject({ stage: 'reveal', strikes: 3, activeId: 'anna' })
+  it('goes on without those who missed until everyone is out, then the next player starts', () => {
+    let s = play(play(start(), 'x1'), 'hund')
+    expect(s).toMatchObject({ activeId: 'cilla', out: ['anna'] })
+    s = play(s, 'x2')
+    // Only bo is left, and keeps going alone.
+    expect(s).toMatchObject({ stage: 'answering', activeId: 'bo', out: ['anna', 'cilla'] })
+    s = play(s, 'katt')
+    expect(s).toMatchObject({ stage: 'answering', activeId: 'bo' })
+    s = play(s, 'x3')
+    expect(s).toMatchObject({ stage: 'reveal', out: ['anna', 'cilla', 'bo'] })
     s = survey.onHostAction(s, { type: 'survey-next' }, ctx()).state
-    expect(s).toMatchObject({ stage: 'answering', index: 1, activeId: 'bo', strikes: 0, misses: [] })
+    expect(s).toMatchObject({ stage: 'answering', index: 1, activeId: 'bo', starterId: 'bo', out: [], misses: [] })
     expect(s.finders).toEqual([null, null, null, null])
+  })
+
+  it('does not wait for players who have left', () => {
+    const left = [player('anna'), player('bo', 0, false), player('cilla', 0, false)]
+    const missed = guess(start(), 'anna', 'x1').state
+    expect(survey.onTick(missed, ctx(VERDICT_MS, left)).state.stage).toBe('reveal')
+  })
+
+  it('tells phones who is out, and counts turns without them', () => {
+    const s = play(play(start(), 'x1'), 'hund')
+    expect(survey.playerView(s, 'anna', ctx())).toEqual({ kind: 'survey-out', name: 'cilla' })
+    expect(survey.playerView(s, 'bo', ctx())).toEqual({ kind: 'survey-wait', name: 'cilla', turnsLeft: 1 })
   })
 
   it('finding everything ends the question, and the last question ends the round', () => {
@@ -101,8 +120,8 @@ describe('survey round', () => {
     expect(survey.onHostAction(update.state, credit, ctx()).scoreDeltas).toBeUndefined()
   })
 
-  it('the host can pass the turn on without a strike', () => {
-    expect(survey.onHostAction(start(), { type: 'survey-pass-turn' }, ctx()).state).toMatchObject({ activeId: 'bo', strikes: 0 })
+  it('the host can pass the turn on without putting anyone out', () => {
+    expect(survey.onHostAction(start(), { type: 'survey-pass-turn' }, ctx()).state).toMatchObject({ activeId: 'bo', out: [] })
   })
 
   it('skip before an answer lets the same player start the next question', () => {

@@ -1,6 +1,6 @@
 // "Allmänbildning": multiple choice with a time limit per question. Reveals after a
 // short drumroll once every connected player has answered, the time runs out, or
-// the host asks for it.
+// the host asks for it. "Gissa flaggan" is the same round with a flag as the question.
 import type { RoundContext, RoundDefinition, RoundUpdate } from '../../game/round'
 
 export const TRIVIA_POINTS = 100
@@ -10,7 +10,10 @@ export const MAX_OPTIONS = 4
 export const QUESTION_MS = 20_000
 
 export interface TriviaQuestion {
-  question: string
+  /** Left out when a flag is the question. */
+  question?: string
+  /** Country code of the flag to show (src/rounds/flags/images). */
+  flag?: string
   /** 2–4 options. */
   options: string[]
   correct: number

@@ -11,6 +11,8 @@ describe('normalizeAnswer', () => {
     expect(normalizeAnswer('The Beatles')).toBe('beatles')
     expect(normalizeAnswer('en älg')).toBe('alg')
     expect(normalizeAnswer('A')).toBe('a')
+    expect(normalizeAnswer('a-ha')).toBe('a ha')
+    expect(normalizeAnswer('1 a b')).toBe('1 a b')
   })
 })
 

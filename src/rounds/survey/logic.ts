@@ -1,14 +1,13 @@
 // "Vad svarar folk?" (Family Feud for individuals): a board of hidden answers, most
 // common first. Players take turns in join order, one guess each. A guess on the board
-// earns that answer's points; a miss or running out of time is a strike. Strikes are
-// shared, and MAX_STRIKES of them end the question. The turn order carries on into the
-// next question, so everyone gets equally many turns.
+// earns that answer's points; a miss or running out of time puts the player out for the
+// rest of the question. It goes on until everyone is out or the whole board is found.
+// The player after the one who started a question starts the next one.
 import type { Player } from '../../game/lobby'
 import { matchAnswer, normalizeAnswer } from '../../game/matcher'
 import { activePlayers, type RoundContext, type RoundDefinition, type RoundUpdate } from '../../game/round'
 import { lowestScoring } from '../pass/logic'
 
-export const MAX_STRIKES = 3
 export const MAX_ANSWER_LENGTH = 80
 export const ANSWER_MS = 20_000
 /** How long a hit or miss is shown before the next player's turn. */
@@ -45,10 +44,13 @@ export interface SurveyState {
   /** Counts every turn of the round, so a late guess never lands on someone's next turn. */
   turn: number
   activeId: string
+  /** Who had the first turn on this question. */
+  starterId: string
   /** Per answer: who found it, or null while it's hidden. */
   finders: (string | null)[]
-  strikes: number
-  /** Typed guesses that weren't on the board (timeouts are strikes, but not listed here). */
+  /** Players who missed or ran out of time on this question, in that order. */
+  out: string[]
+  /** Typed guesses that weren't on the board (timeouts aren't listed here). */
   misses: SurveyMiss[]
   /** The turn being shown in the verdict stage. `text` is null after a timeout. */
   last: { text: string | null; answerIndex: number | null } | null
@@ -63,7 +65,7 @@ export interface SurveyState {
 export type SurveyIntent = { type: 'survey-guess'; questionIndex: number; turn: number; text: string }
 
 export type SurveyAction =
-  /** Hand the turn to the next player without a strike. */
+  /** Hand the turn to the next player without putting anyone out. */
   | { type: 'survey-pass-turn' }
   | { type: 'survey-reveal' }
   /** Host override on the reveal: a miss that should have counted as an answer nobody found. */
@@ -73,6 +75,7 @@ export type SurveyAction =
 export type SurveyView =
   | { kind: 'survey-watch' }
   | { kind: 'survey-wait'; name: string; turnsLeft: number }
+  | { kind: 'survey-out'; name: string }
   | { kind: 'survey-answer'; questionIndex: number; turn: number; question: string; repeats: number; msLeft: number }
   | { kind: 'survey-verdict'; correct: boolean; timedOut: boolean; points: number }
 
@@ -88,9 +91,13 @@ export function findAnswer(text: string, answers: readonly SurveyAnswer[]): numb
   return close === -1 ? null : close
 }
 
-/** The next player in join order after `id`, skipping disconnected ones. */
-export function nextPlayer(players: readonly Player[], id: string): Player | undefined {
-  const pool = new Set(activePlayers(players).map((p) => p.id))
+/** The players who can still answer this question. */
+export const playersLeft = (players: readonly Player[], out: readonly string[]): Player[] =>
+  activePlayers(players).filter((p) => !out.includes(p.id))
+
+/** The next player in join order after `id`, skipping disconnected ones and those who are out. */
+export function nextPlayer(players: readonly Player[], id: string, out: readonly string[] = []): Player | undefined {
+  const pool = new Set(playersLeft(players, out).map((p) => p.id))
   const from = players.findIndex((p) => p.id === id)
   for (let step = 1; step <= players.length; step++) {
     const candidate = players[(from + step) % players.length]
@@ -100,16 +107,17 @@ export function nextPlayer(players: readonly Player[], id: string): Player | und
 }
 
 /** Turns until `playerId` is up, counting from `activeId`. */
-function turnsUntil(players: readonly Player[], activeId: string, playerId: string): number {
+function turnsUntil(players: readonly Player[], { activeId, out }: SurveyState, playerId: string): number {
   let id = activeId
   for (let turns = 1; turns <= players.length; turns++) {
-    id = nextPlayer(players, id)?.id ?? id
+    id = nextPlayer(players, id, out)?.id ?? id
     if (id === playerId) return turns
   }
   return players.length
 }
 
-const isOver = (state: SurveyState) => state.strikes >= MAX_STRIKES || state.finders.every((f) => f !== null)
+const isOver = (state: SurveyState, players: readonly Player[]) =>
+  playersLeft(players, state.out).length === 0 || state.finders.every((f) => f !== null)
 
 const reveal = (state: SurveyState): SurveyState => ({ ...state, stage: 'reveal', deadline: null, verdictUntil: null })
 
@@ -128,17 +136,20 @@ function startTurn(state: SurveyState, activeId: string, now: number): SurveySta
 
 function startQuestion(state: SurveyState, index: number, activeId: string, now: number): SurveyState {
   if (index >= state.questions.length) return { ...state, index, stage: 'done', deadline: null, verdictUntil: null }
-  const fresh = { ...state, index, finders: state.questions[index].answers.map(() => null), strikes: 0, misses: [] }
+  const fresh = { ...state, index, starterId: activeId, finders: state.questions[index].answers.map(() => null), out: [], misses: [] }
   return startTurn(fresh, activeId, now)
 }
 
-const afterActive = (state: SurveyState, ctx: RoundContext) => nextPlayer(ctx.players, state.activeId)?.id ?? state.activeId
+const afterActive = (state: SurveyState, ctx: RoundContext) => nextPlayer(ctx.players, state.activeId, state.out)?.id ?? state.activeId
 
-function strike(state: SurveyState, text: string | null, now: number): SurveyState {
+const nextStarter = (state: SurveyState, ctx: RoundContext) => nextPlayer(ctx.players, state.starterId)?.id ?? state.starterId
+
+/** A miss or a timeout (`text` null): the active player is out for the rest of the question. */
+function knockOut(state: SurveyState, text: string | null, now: number): SurveyState {
   return {
     ...state,
     stage: 'verdict',
-    strikes: state.strikes + 1,
+    out: [...state.out, state.activeId],
     misses: text === null ? state.misses : [...state.misses, { playerId: state.activeId, text }],
     last: { text, answerIndex: null },
     deadline: null,
@@ -155,8 +166,9 @@ export const survey: RoundDefinition<SurveySetup, SurveyState, SurveyIntent, Sur
       stage: 'done',
       turn: 0,
       activeId: first?.id ?? '',
+      starterId: first?.id ?? '',
       finders: [],
-      strikes: 0,
+      out: [],
       misses: [],
       last: null,
       repeats: 0,
@@ -182,9 +194,9 @@ export const survey: RoundDefinition<SurveySetup, SurveyState, SurveyIntent, Sur
     const answerIndex = findAnswer(text, state.questions[state.index].answers)
     const alreadySaid =
       answerIndex === null ? state.misses.some((m) => normalizeAnswer(m.text) === given) : state.finders[answerIndex] !== null
-    // Said before: no strike, try again while there's time.
+    // Said before: costs nothing, try again while there's time.
     if (alreadySaid) return { state: { ...state, repeats: state.repeats + 1 } }
-    if (answerIndex === null) return { state: strike(state, text, ctx.now) }
+    if (answerIndex === null) return { state: knockOut(state, text, ctx.now) }
     return {
       state: {
         ...state,
@@ -219,7 +231,7 @@ export const survey: RoundDefinition<SurveySetup, SurveyState, SurveyIntent, Sur
       }
       case 'survey-next':
         if (state.stage !== 'reveal') return { state }
-        return { state: startQuestion(state, state.index + 1, afterActive(state, ctx), ctx.now) }
+        return { state: startQuestion(state, state.index + 1, nextStarter(state, ctx), ctx.now) }
       default:
         return { state }
     }
@@ -227,17 +239,18 @@ export const survey: RoundDefinition<SurveySetup, SurveyState, SurveyIntent, Sur
 
   onTick(state, ctx) {
     if (state.stage === 'answering' && state.deadline !== null && ctx.now >= state.deadline) {
-      return { state: strike(state, null, ctx.now) }
+      return { state: knockOut(state, null, ctx.now) }
     }
     if (state.stage === 'verdict' && state.verdictUntil !== null && ctx.now >= state.verdictUntil) {
-      return { state: isOver(state) ? reveal(state) : startTurn(state, afterActive(state, ctx), ctx.now) }
+      return { state: isOver(state, ctx.players) ? reveal(state) : startTurn(state, afterActive(state, ctx), ctx.now) }
     }
     return { state }
   },
 
   skip(state, ctx) {
-    // Whoever hadn't answered yet gets the first turn on the next question.
-    const next = state.stage === 'answering' ? state.activeId : afterActive(state, ctx)
+    // A starter who hadn't answered yet gets the first turn on the next question instead.
+    const untouched = state.stage === 'answering' && state.activeId === state.starterId && state.finders.every((f) => f === null)
+    const next = untouched ? state.starterId : nextStarter(state, ctx)
     return { state: startQuestion(state, state.index + 1, next, ctx.now) }
   },
 
@@ -266,7 +279,8 @@ export const survey: RoundDefinition<SurveySetup, SurveyState, SurveyIntent, Sur
       return { kind: 'survey-verdict', correct: hit !== null, timedOut: state.last?.text == null, points: hit === null ? 0 : pointsFor(hit) }
     }
     const active = ctx.players.find((p) => p.id === state.activeId)
-    if (!active || isOver(state)) return { kind: 'survey-watch' }
-    return { kind: 'survey-wait', name: active.name, turnsLeft: turnsUntil(ctx.players, state.activeId, playerId) }
+    if (!active || isOver(state, ctx.players)) return { kind: 'survey-watch' }
+    if (state.out.includes(playerId)) return { kind: 'survey-out', name: active.name }
+    return { kind: 'survey-wait', name: active.name, turnsLeft: turnsUntil(ctx.players, state, playerId) }
   },
 }

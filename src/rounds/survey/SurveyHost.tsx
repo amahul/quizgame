@@ -8,7 +8,7 @@ import { AvatarBadge } from '../../ui/AvatarBadge'
 import { HostCountdown } from '../../ui/Countdown'
 import { formatPoints, formatScore } from '../../ui/format'
 import { HostButton } from '../../ui/HostButton'
-import { ANSWER_MS, MAX_STRIKES, pointsFor, type SurveyState } from './logic'
+import { ANSWER_MS, playersLeft, pointsFor, type SurveyState } from './logic'
 
 export function SurveyHost({ state, players }: { state: SurveyState; players: Player[] }) {
   const act = useHostStore((s) => s.act)
@@ -20,9 +20,12 @@ export function SurveyHost({ state, players }: { state: SurveyState; players: Pl
   const revealed = state.stage === 'reveal'
   const active = players.find((p) => p.id === state.activeId)
   const nameOf = (id: string) => players.find((p) => p.id === id)?.name ?? ''
-  // Shown as a queue: whoever is answering first, then those next in turn.
+  // Shown as a queue: whoever is answering first, then those next in turn, and last those who are out.
   const activeIndex = Math.max(0, players.findIndex((p) => p.id === state.activeId))
-  const queue = [...players.slice(activeIndex), ...players.slice(0, activeIndex)]
+  const isOut = (p: Player) => state.out.includes(p.id)
+  const inTurn = [...players.slice(activeIndex), ...players.slice(0, activeIndex)]
+  const stillIn = (p: Player) => !isOut(p) || (!revealed && p.id === state.activeId)
+  const queue = [...inTurn.filter(stillIn), ...inTurn.filter((p) => !stillIn(p))]
 
   const verdict = state.stage === 'verdict' ? state.last : null
   const hit = verdict ? verdict.answerIndex !== null : null
@@ -75,20 +78,15 @@ export function SurveyHost({ state, players }: { state: SurveyState; players: Pl
           {hit === false && (
             <motion.div
               aria-hidden
-              className="pointer-events-none absolute inset-0 flex items-center justify-center gap-10"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
               initial={{ scale: 2, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ type: 'spring', bounce: 0.5, duration: 0.5 }}
             >
-              {Array.from({ length: state.strikes }, (_, i) => (
-                <span
-                  key={i}
-                  className="flex h-56 w-56 items-center justify-center rounded-[2.5rem] border-8 border-white bg-rose-600 text-[10rem] leading-none font-black shadow-2xl"
-                >
-                  ✗
-                </span>
-              ))}
+              <span className="flex h-56 w-56 items-center justify-center rounded-[2.5rem] border-8 border-white bg-rose-600 text-[10rem] leading-none font-black shadow-2xl">
+                ✗
+              </span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -117,13 +115,17 @@ export function SurveyHost({ state, players }: { state: SurveyState; players: Pl
         )}
         <div className="flex shrink-0 items-center gap-8">
           {state.deadline !== null && <HostCountdown deadline={state.deadline} totalMs={ANSWER_MS} />}
-          <Strikes count={state.strikes} />
+          {!revealed && (
+            <span className="rounded-2xl bg-white/10 px-5 py-2 text-3xl font-bold whitespace-nowrap">
+              {t.playersLeft(playersLeft(players, state.out).length)}
+            </span>
+          )}
         </div>
       </section>
 
       <footer className="flex items-end justify-between gap-8">
         {/* One row high: players who don't fit wrap out of sight, and come into view as their turn nears. */}
-        <ul className="flex h-29 min-w-0 flex-1 flex-wrap gap-x-4 overflow-hidden">
+        <ul className="flex h-29 min-w-0 flex-1 flex-wrap gap-4 overflow-hidden">
           {queue.map((p) => {
             const isActive = !revealed && p.id === state.activeId
             return (
@@ -131,10 +133,10 @@ export function SurveyHost({ state, players }: { state: SurveyState; players: Pl
                 key={p.id}
                 layout="position"
                 className={`flex h-29 flex-col items-center rounded-2xl px-2 py-1 ${isActive ? 'bg-yellow-300 text-amber-950' : ''} ${
-                  p.connected ? '' : 'opacity-35'
+                  p.connected && stillIn(p) ? '' : 'opacity-40'
                 }`}
               >
-                <AvatarBadge avatar={p.avatar} size={48} />
+                <AvatarBadge avatar={p.avatar} size={48} result={isOut(p) ? 'wrong' : undefined} />
                 <span className="max-w-28 truncate text-xl leading-snug font-bold">{p.name}</span>
                 <span className="text-2xl leading-tight font-black tabular-nums">{formatScore(p.score)}</span>
               </motion.li>
@@ -208,23 +210,6 @@ function Tile({
   )
 }
 
-function Strikes({ count }: { count: number }) {
-  return (
-    <div role="img" aria-label={strings.survey.strikes(count, MAX_STRIKES)} className="flex gap-3">
-      {Array.from({ length: MAX_STRIKES }, (_, i) => (
-        <span
-          key={i}
-          className={`flex h-14 w-14 items-center justify-center rounded-xl text-4xl font-black ${
-            i < count ? 'bg-rose-600' : 'border-4 border-white/25'
-          }`}
-        >
-          {i < count ? '✗' : ''}
-        </span>
-      ))}
-    </div>
-  )
-}
-
 /** On the reveal: guesses that missed. The host can pick one and click the answer it should count as. */
 function Misses({
   state,
@@ -241,15 +226,15 @@ function Misses({
   // Nothing to correct without both a miss and an answer nobody found.
   if (state.misses.length === 0 || state.finders.every((f) => f !== null)) return <div />
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span className="text-2xl text-indigo-200">{selected === null ? t.creditHint : t.creditPick}</span>
+    <div className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto p-1 pb-2">
+      <span className="shrink-0 text-2xl text-indigo-200">{selected === null ? t.creditHint : t.creditPick}</span>
       {state.misses.map((miss, i) => (
         <button
           key={`${miss.playerId}-${miss.text}`}
           type="button"
           aria-pressed={selected === i}
           onClick={() => onSelect(selected === i ? null : i)}
-          className={`max-w-md truncate rounded-2xl px-5 py-2 text-2xl font-bold ${
+          className={`max-w-md shrink-0 truncate rounded-2xl px-5 py-2 text-2xl font-bold ${
             selected === i ? 'bg-yellow-300 text-amber-950' : 'bg-white/15 hover:bg-white/25'
           }`}
         >

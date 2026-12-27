@@ -4,14 +4,14 @@ import type { RoundSetup } from '../rounds'
 import { normalizeAnswer } from '../game/matcher'
 import { findLookalikes, type CelebItem } from '../rounds/celebs/logic'
 import type { ClosestQuestion } from '../rounds/closest/logic'
-import type { FlagItem } from '../rounds/flags/logic'
+import { flagSimilarity } from '../rounds/flags/looks'
 import type { GeoQuestion } from '../rounds/geo/logic'
 import type { LettersItem } from '../rounds/letters/logic'
 import { MAX_OPTIONS, type MusicChoiceQuestion, type MusicField } from '../rounds/music-race/logic'
 import type { MusicTrack } from '../rounds/music/track'
 import type { PassQuestion } from '../rounds/pass/logic'
 import type { SurveyQuestion } from '../rounds/survey/logic'
-import type { TriviaQuestion } from '../rounds/trivia/logic'
+import { MAX_OPTIONS as MAX_TRIVIA_OPTIONS, type TriviaQuestion } from '../rounds/trivia/logic'
 import type { CelebPackItem, ClosestItem, FlagPackItem, GeoItem, LettersPackItem, MusicItem, Pack, PackItem, PassItem, SurveyItem, TriviaItem } from './schema'
 import { ROUND_INFO, type GameSetup, type RoundConfig } from './setup'
 
@@ -132,7 +132,6 @@ const toGeo = (pack: Pack & { roundType: 'geo' }, item: GeoItem): GeoQuestion =>
   hint: item.hint,
   fact: item.fact,
 })
-const toFlag = ({ country, aliases, code }: FlagPackItem): FlagItem => ({ country, aliases, code })
 const toCeleb = ({ name, aliases, category, commonsFile, author, license }: CelebPackItem, everyone: readonly CelebPackItem[]): CelebItem => ({
   name,
   aliases,
@@ -183,7 +182,7 @@ export function looksSwedish(text: string): boolean {
   return /[åäö]/i.test(text) || text.toLowerCase().split(/\s+/).some((w) => SWEDISH_WORDS.has(w))
 }
 
-/** Random spread added to the similarity, so a song doesn't get the same options every game. */
+/** Random spread added to the similarity, so a song or flag doesn't get the same options every game. */
 const OPTION_VARIETY = 1.5
 
 /**
@@ -215,6 +214,23 @@ export function musicChoiceQuestions(
     }
     const options = shuffle([right, ...wrong], random)
     return { track, field, options, correct: options.indexOf(right) }
+  })
+}
+
+/**
+ * Turns flags into four-option questions. Wrong options come from `pool`, flags that look
+ * alike first, but never one that is also a right answer (an alias, such as a twin flag).
+ */
+export function flagQuestions(items: readonly FlagPackItem[], pool: readonly FlagPackItem[], random: () => number): TriviaQuestion[] {
+  return items.map((item) => {
+    const right = new Set([item.country, ...(item.aliases ?? [])].map(normalizeAnswer))
+    const wrong = pool
+      .filter((other) => ![other.country, ...(other.aliases ?? [])].some((name) => right.has(normalizeAnswer(name))))
+      .map((other) => ({ country: other.country, score: flagSimilarity(item.code, other.code) + random() * OPTION_VARIETY }))
+      .sort((a, b) => b.score - a.score)
+      .map(({ country }) => country)
+    const options = shuffle([item.country, ...[...new Set(wrong)].slice(0, MAX_TRIVIA_OPTIONS - 1)], random)
+    return { flag: item.code, options, correct: options.indexOf(item.country) }
   })
 }
 
@@ -267,9 +283,12 @@ export function buildGamePlan(setup: GameSetup, ctx: PlanContext): GamePlan {
           questions: items.map(({ pack, item }) => toGeo(pack as Pack & { roundType: 'geo' }, item as GeoItem)),
         })
         break
-      case 'flags':
-        rounds.push({ type: 'flags', titleKey, items: items.map(({ item }) => toFlag(item as FlagPackItem)) })
+      case 'flags': {
+        const everyFlag = ctx.packs.flatMap((pack) => (pack.roundType === 'flags' ? pack.items : []))
+        const questions = flagQuestions(items.map(({ item }) => item as FlagPackItem), everyFlag, ctx.random)
+        rounds.push({ type: 'trivia', titleKey, questions })
         break
+      }
       case 'celebs': {
         const everyone = ctx.packs.flatMap((pack) => (pack.roundType === 'celebs' ? pack.items : []))
         rounds.push({ type: 'celebs', titleKey, items: items.map(({ item }) => toCeleb(item as CelebPackItem, everyone)) })

@@ -91,7 +91,8 @@ function PinForm({ view }: { view: Extract<GeoView, { kind: 'geo-question' }> })
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-3">
+    // Scrolls but doesn't pinch: a zoomed-in page around a map that takes every touch is a trap.
+    <div className="flex flex-1 touch-pan-y flex-col gap-3">
       <PhoneCountdown msLeft={view.msLeft} />
       <p className="text-center text-2xl font-black">
         {t.where}

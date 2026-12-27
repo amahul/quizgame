@@ -144,6 +144,11 @@ describe('trivia round', () => {
     expect(trivia.playerView(state, 'bo', ctx())).toMatchObject({ answered: null, correct: false, points: 0 })
   })
 
+  it('never tells phones who is right before the reveal', () => {
+    const state = answer(trivia.start({ questions }, ctx()), 'anna', 1).state
+    expect(trivia.playerView(state, 'anna', ctx())).toEqual({ kind: 'trivia-question', questionIndex: 0, optionCount: 4, answered: 1, msLeft: QUESTION_MS })
+  })
+
   it('parses intents strictly', () => {
     expect(trivia.parseIntent({ type: 'trivia-answer', questionIndex: 0, choice: 2 })).not.toBeNull()
     expect(trivia.parseIntent({ type: 'trivia-answer', questionIndex: 0, choice: 4 })).toBeNull()

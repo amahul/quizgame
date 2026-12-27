@@ -4,7 +4,7 @@ const files = import.meta.glob<string>('./images/*.svg', { eager: true, query: '
 
 export const flagUrl = (code: string): string | undefined => files[`./images/${code}.svg`]
 
-/** Starts downloading a flag so it is there, under its tiles, when its question comes up. */
+/** Starts downloading a flag so it shows at once when its question comes up. */
 export function preloadFlag(code: string | undefined) {
   const url = code && flagUrl(code)
   if (url) new Image().src = url

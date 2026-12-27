@@ -76,6 +76,35 @@ describe('pass round', () => {
     expect(s.activeId).toBe('cilla')
   })
 
+  it('gives everyone the decision before anyone gets it again, however often one player is picked', () => {
+    let s = start()
+    const deciders: string[] = []
+    while (!pass.isFinished(s)) {
+      deciders.push(s.activeId)
+      // Everybody sends to anna; anna sends to bo.
+      s = decide(s, s.activeId, s.activeId === 'anna' ? 'bo' : 'anna').state
+      s = reply(s, s.answererId!, 'Oslo').state
+      s = pass.onHostAction(s, { type: 'pass-next' }, ctx()).state
+    }
+    expect(deciders).toEqual(['bo', 'anna', 'cilla', 'anna', 'bo', 'cilla'])
+  })
+
+  it('does not wait for a player who left, and lets a newcomer decide', () => {
+    let s = decide(start(), 'bo', 'anna').state
+    s = reply(s, 'anna', 'Oslo').state
+    const next = (ps: Player[], from = s) => pass.onHostAction(from, { type: 'pass-next' }, ctx(ps)).state
+    s = next(players)
+    s = reply(decide(s, 'anna', 'bo').state, 'bo', 'Oslo').state
+    expect(next([player('anna', 300), player('bo', 100), player('cilla', 100, false)]).activeId).toBe('bo')
+    expect(next([player('anna'), player('bo'), player('cilla', 0, false), player('dag', 900)]).activeId).toBe('dag')
+  })
+
+  it('counts a skipped decision as a turn', () => {
+    const skip = (st: PassState) => pass.onHostAction(st, { type: 'pass-skip' }, ctx()).state
+    const once = skip(start())
+    expect([once.activeId, skip(once).activeId]).toEqual(['cilla', 'anna'])
+  })
+
   it('rejects decisions from non-active players and sends to self-id or disconnected players', () => {
     const s = start()
     expect(decide(s, 'anna', 'self').state).toBe(s)

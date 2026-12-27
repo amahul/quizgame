@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { validatePacks, type RawPack } from './validate'
 import { findLookalikes, isRightCeleb } from '../rounds/celebs/logic'
-import { COUNTRIES } from '../rounds/flags/countries'
 import { flagUrl } from '../rounds/flags/images'
-import { isRightCountry } from '../rounds/flags/logic'
+import { LOOKS } from '../rounds/flags/looks'
+import { matchesArtist, matchesTitle, shortName } from '../rounds/music/track'
 
 const modules = import.meta.glob('./**/*.json', { eager: true, import: 'default' })
 const real = validatePacks(Object.entries(modules).map(([source, data]) => ({ source, data })))
@@ -47,15 +47,24 @@ describe('the bundled content', () => {
     }
   })
 
-  it('has an image for every flag, and no flag where another one in the pack would be accepted', () => {
+  it('accepts every song and artist typed without special characters or parentheses', () => {
+    const plain = (text: string) => shortName(text).replace(/[^\p{L}\p{N} ]/gu, '')
+    for (const item of real.packs.flatMap((p) => (p.roundType === 'music' ? p.items : []))) {
+      const track = { id: item.id, artist: item.artist, title: item.title, source: { kind: 'deezer' } as const }
+      expect(matchesTitle(plain(item.title), track), item.title).toBe(true)
+      expect(matchesArtist(plain(item.artist), track), item.artist).toBe(true)
+    }
+  })
+
+  it('has an image and a look for every flag, and every country once', () => {
     const items = real.packs.flatMap((p) => (p.roundType === 'flags' ? p.items : []))
     expect(items.length).toBeGreaterThanOrEqual(50)
     for (const item of items) {
       expect(flagUrl(item.code), item.code).toBeDefined()
-      expect(COUNTRIES, item.country).toContain(item.country)
-      const accepted = items.filter((other) => [item.country, ...(item.aliases ?? [])].some((name) => isRightCountry(name, other)))
-      expect(accepted.map((i) => i.id)).toEqual([item.id])
+      expect(LOOKS[item.code], item.code).toBeDefined()
     }
+    const names = items.flatMap((item) => [item.country, ...(item.aliases ?? [])])
+    expect(new Set(names).size).toBe(names.length)
   })
 
   it('has plenty of celebrities, Swedish ones too, and accepts no answer for two of them', () => {

@@ -59,6 +59,7 @@ export const flagItemSchema = z.object({
   country: text,
   /** Names the image: src/rounds/flags/images/<code>.svg. */
   code: z.string().regex(/^[a-z]{2}$/, 'two-letter country code'),
+  /** Other names, and countries with an identical flag: never used as wrong options. */
   aliases: z.array(text).optional(),
 })
 

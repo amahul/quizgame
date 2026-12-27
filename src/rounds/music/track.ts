@@ -48,11 +48,22 @@ export function speedPoints(elapsedMs: number, max: number, min: number, duratio
   return Math.round(max - (max - min) * progress)
 }
 
-export const matchesArtist = (text: string, track: MusicTrack) =>
-  matchAnswer(text, [track.artist, ...(track.artistAliases ?? [])]).correct
+/** Without what's in parentheses and without a part number: "Blue (Da Ba Dee)" → "Blue". */
+export const shortName = (name: string): string =>
+  name
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+    .replace(/,?\s+(pt|part)\.?\s*\d+\s*$/i, '')
+    .trim()
 
-export const matchesTitle = (text: string, track: MusicTrack) =>
-  matchAnswer(text, [track.title, ...(track.titleAliases ?? [])]).correct
+/** Parentheses are optional, and wrong text inside them doesn't matter. The matcher ignores punctuation. */
+function matchesName(text: string, names: readonly string[]): boolean {
+  const accepted = [...names, ...names.map(shortName)]
+  return matchAnswer(text, accepted).correct || matchAnswer(shortName(text), accepted).correct
+}
+
+export const matchesArtist = (text: string, track: MusicTrack) => matchesName(text, [track.artist, ...(track.artistAliases ?? [])])
+
+export const matchesTitle = (text: string, track: MusicTrack) => matchesName(text, [track.title, ...(track.titleAliases ?? [])])
 
 /** Host actions shared by both music rounds. `index` guards against stale callbacks. */
 export type MusicPlaybackAction =

@@ -7,7 +7,6 @@ import type { RoomState } from '../game/lobby'
 import { strings } from '../i18n'
 import { CelebsHost, preloadCeleb } from '../rounds/celebs/CelebsHost'
 import { ClosestHost } from '../rounds/closest/ClosestHost'
-import { FlagsHost } from '../rounds/flags/FlagsHost'
 import { preloadFlag } from '../rounds/flags/images'
 import { GeoHost, preloadGeoImage } from '../rounds/geo/GeoHost'
 import { LettersHost } from '../rounds/letters/LettersHost'
@@ -44,7 +43,7 @@ export function GameScreen() {
   // Likewise the first photo of an upcoming "Var ligger det?" round.
   const firstImage = game.stage !== 'round' && upcoming?.type === 'geo' ? upcoming.questions[0]?.image : undefined
   useEffect(() => preloadGeoImage(firstImage), [firstImage])
-  const firstFlag = game.stage !== 'round' && upcoming?.type === 'flags' ? upcoming.items[0]?.code : undefined
+  const firstFlag = game.stage !== 'round' && upcoming?.type === 'trivia' ? upcoming.questions[0]?.flag : undefined
   useEffect(() => preloadFlag(firstFlag), [firstFlag])
   const firstCeleb = game.stage !== 'round' && upcoming?.type === 'celebs' ? upcoming.items[0] : undefined
   useEffect(() => preloadCeleb(firstCeleb), [firstCeleb])
@@ -69,13 +68,11 @@ function StageView({ room }: { room: RoomState }) {
       const round = game.round!
       switch (round.type) {
         case 'trivia':
-          return <TriviaHost state={round.state} players={room.players} />
+          return <TriviaHost state={round.state} players={room.players} title={strings.rounds[game.rounds[game.roundIndex].titleKey].title} />
         case 'closest':
           return <ClosestHost state={round.state} players={room.players} />
         case 'geo':
           return <GeoHost state={round.state} players={room.players} />
-        case 'flags':
-          return <FlagsHost state={round.state} players={room.players} />
         case 'celebs':
           return <CelebsHost state={round.state} players={room.players} />
         case 'pass':
@@ -129,13 +126,13 @@ function RoundIntro({ room }: { room: RoomState }) {
   }, [game.roundIndex])
 
   return (
-    <main className="flex h-dvh flex-col items-center justify-center gap-12 p-16 text-center">
+    <main className="flex h-dvh flex-col items-center justify-center gap-[min(3rem,4.4vh)] p-16 text-center">
       <motion.p className="text-4xl text-indigo-200" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         {strings.game.roundOf(game.roundIndex + 1, game.rounds.length)}
       </motion.p>
       <motion.h1
         key={game.roundIndex}
-        className="text-[10rem] leading-none font-black drop-shadow-2xl"
+        className="text-[min(10rem,14.8vh)] leading-none font-black drop-shadow-2xl"
         initial={{ scale: 0.2, rotate: -8, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         transition={{ type: 'spring', bounce: 0.55, duration: 0.9 }}
@@ -143,7 +140,7 @@ function RoundIntro({ room }: { room: RoomState }) {
         {title}
       </motion.h1>
       <motion.p
-        className="max-w-5xl text-4xl leading-snug"
+        className="max-w-5xl text-[min(2.25rem,3.8vh)] leading-snug"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}

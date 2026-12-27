@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { MusicTrack } from '../rounds/music/track'
 import { catalog } from './catalog'
+import { flagSimilarity } from '../rounds/flags/looks'
 import {
   availableCount,
-  buildGamePlan,
+  buildGamePlan, flagQuestions,
   looksSwedish,
   musicChoiceQuestions,
   optionSimilarity,
@@ -226,7 +227,6 @@ describe('buildGamePlan', () => {
         case 'pass':
         case 'survey':
           return r.questions.length
-        case 'flags':
         case 'celebs':
         case 'letters':
           return r.items.length
@@ -237,6 +237,19 @@ describe('buildGamePlan', () => {
       }
     })
     expect(sizes).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+  })
+
+  it('gives every flag three wrong options, similar ones often, but never a twin', () => {
+    const pool = catalog.flatMap((p) => (p.roundType === 'flags' ? p.items : []))
+    const questions = Array.from({ length: 20 }, () => flagQuestions(pool, pool, Math.random)).flat()
+    for (const q of questions) {
+      expect(new Set(q.options).size).toBe(4)
+      expect(q.options[q.correct]).toBe(pool.find((f) => f.code === q.flag)!.country)
+    }
+    const flag = (id: string, country: string, code: string, aliases?: string[]) => ({ id, country, code, aliases })
+    const small = [flag('a', 'Rumänien', 'ro', ['Tchad']), flag('b', 'Tchad', 'td'), flag('c', 'Norge', 'no')]
+    expect(flagQuestions([small[0]], small, () => 0.5)[0].options.sort()).toEqual(['Norge', 'Rumänien'])
+    expect(flagSimilarity('no', 'is')).toBeGreaterThan(flagSimilarity('no', 'br'))
   })
 
   it('Bara Sverige only picks Swedish content', () => {
