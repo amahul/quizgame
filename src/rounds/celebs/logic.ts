@@ -1,16 +1,18 @@
 // "Gissa kändisen": a photo starts out as a few big pixels that get smaller and smaller.
 // Guess who it is early for more points; a wrong guess locks you out of the photo. Once
-// it is sharp there are a few more seconds to answer for the minimum points.
+// it is sharp there is more time to answer, the last of it for the minimum points.
 import { matchAnswer, normalizeAnswer } from '../../game/matcher'
 import type { RoundContext, RoundDefinition, RoundUpdate } from '../../game/round'
 
 /** From a few big pixels to the sharp photo. */
-export const SHARPEN_MS = 20_000
+export const SHARPEN_MS = 15_000
 /** The photo gets more pixels this many times; the last step is the photo itself. */
 export const STEPS = 20
 export const STEP_MS = SHARPEN_MS / STEPS
 /** Time left to answer once the photo is sharp. */
-export const LAST_CHANCE_MS = 8_000
+export const LAST_CHANCE_MS = 15_000
+/** The points fall for this long, a while into the sharp photo, and then stay at the minimum. */
+export const POINTS_MS = 22_000
 export const MAX_POINTS = 1000
 export const MIN_POINTS = 100
 export const MAX_GUESS_LENGTH = 60
@@ -92,9 +94,9 @@ export const statusOf = (state: CelebsState, playerId: string): CelebStatus => {
   return state.guesses[playerId].correct ? 'correct' : 'locked'
 }
 
-/** Points for a right answer right now: 1000 at the start, falling evenly to 100 when the photo is sharp. */
+/** Points for a right answer right now: 1000 at the start, falling evenly to 100 over POINTS_MS. */
 export function pointsAt(state: CelebsState, now: number): number {
-  const progress = Math.min(1, Math.max(0, (now - state.startedAt) / SHARPEN_MS))
+  const progress = Math.min(1, Math.max(0, (now - state.startedAt) / POINTS_MS))
   return Math.round(MAX_POINTS - (MAX_POINTS - MIN_POINTS) * progress)
 }
 

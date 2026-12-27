@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { RoundContext } from '../../game/round'
-import { celebs, columnsAt, findLookalikes, isRightCeleb, LAST_CHANCE_MS, pointsAt, SHARPEN_MS, STEP_MS, STEPS, type CelebsState } from './logic'
+import { celebs, columnsAt, findLookalikes, isRightCeleb, LAST_CHANCE_MS, POINTS_MS, pointsAt, SHARPEN_MS, STEP_MS, STEPS, type CelebsState } from './logic'
 
 const player = (id: string) => ({ id, name: id, avatar: { emoji: '🦊', color: 'red' } as const, score: 0, connected: true })
 const ctx = (now: number): RoundContext => ({ now, players: ['anna', 'bo'].map(player) })
@@ -37,8 +37,11 @@ describe('celebs', () => {
 
   it('gives more points the faster the answer', () => {
     expect(pointsAt(start(), 1000)).toBe(1000)
-    expect(guess(start(), 'anna', 'Zlatan', 1000 + SHARPEN_MS / 2).scoreDeltas).toEqual({ anna: 550 })
-    expect(guess(start(), 'anna', 'Zlatan', SHARP + 100).scoreDeltas).toEqual({ anna: 100 })
+    expect(guess(start(), 'anna', 'Zlatan', 1000 + POINTS_MS / 2).scoreDeltas).toEqual({ anna: 550 })
+    // Still falling once the photo is sharp, then flat until the time is up.
+    expect(pointsAt(start(), SHARP)).toBeGreaterThan(100)
+    expect(guess(start(), 'anna', 'Zlatan', 1000 + POINTS_MS).scoreDeltas).toEqual({ anna: 100 })
+    expect(guess(start(), 'anna', 'Zlatan', SHARP + LAST_CHANCE_MS - 1).scoreDeltas).toEqual({ anna: 100 })
   })
 
   it('locks a player out after a wrong guess, at no cost', () => {

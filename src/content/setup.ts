@@ -25,7 +25,7 @@ export const ROUND_INFO: Record<RoundKey, RoundInfo> = {
   closest: { packType: 'closest', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 35 },
   geo: { packType: 'geo', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 45 },
   flags: { packType: 'flags', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 30 },
-  celebs: { packType: 'celebs', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 30 },
+  celebs: { packType: 'celebs', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 35 },
   pass: { packType: 'pass', defaultCount: 2, minCount: 1, maxCount: 4, perPlayer: true, secondsPerItem: 40 },
   survey: { packType: 'survey', defaultCount: 4, minCount: 2, maxCount: 10, secondsPerItem: 150 },
   proverbs: { packType: 'letters', variant: 'proverbs', defaultCount: 8, minCount: 3, maxCount: 20, secondsPerItem: 50 },
